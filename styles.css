@@ -623,6 +623,14 @@ a {
   align-items: start;
 }
 
+/* Guide pages with a Free tools column: All guides | article | Free tools.
+   The article stays at least 32rem so the line length stays comfortable.
+   Law, blog, and other two-column pages do not have this column. */
+.guide-layout:has(.guide-tools-side) {
+  grid-template-columns: minmax(13rem, 15rem) minmax(32rem, 1fr) minmax(13rem, 15rem);
+  gap: clamp(20px, 2.2vw, 36px);
+}
+
 .guide-nav {
   position: sticky;
   top: 96px;
@@ -647,11 +655,9 @@ a {
   color: var(--leaf-dark);
 }
 
-/* All Guides and Free tools share one sidebar column and stick together.
-   Only the wrapper is sticky. The bars inside are normal blocks, so they
-   cannot stack on the same top offset while the page scrolls. When the
-   pair is taller than the space under the header, the wrapper scrolls
-   instead of clipping a bar or letting one cover the other. */
+/* Each side column sticks on its own. The bar inside is a normal block, so
+   it cannot cover the article. When a column is taller than the space under
+   the header, that column scrolls instead of overlapping the page. */
 .guide-side {
   position: sticky;
   top: 96px;
@@ -667,10 +673,44 @@ a {
   overscroll-behavior: contain;
 }
 
+.guide-layout:has(.guide-tools-side) > .guide-content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.guide-tools-side {
+  grid-column: 3;
+  grid-row: 1;
+}
+
 .guide-side .guide-nav {
   position: static;
   top: auto;
   min-width: 0;
+}
+
+/* Below this width the right column no longer fits beside a readable article.
+   It sits under the article, still on the right, and stops sticking so it
+   cannot cover the text. */
+@media (max-width: 1040px) {
+  .guide-layout:has(.guide-tools-side) {
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+  }
+
+  .guide-layout:has(.guide-tools-side) > .guide-content {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .guide-tools-side {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    width: min(100%, 15rem);
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
 }
 
 .guide-nav-heading {
@@ -894,6 +934,7 @@ a {
   .law-layout,
   .next-steps,
   .guide-layout,
+  .guide-layout:has(.guide-tools-side),
   .tier-summary,
   .supplies-layout {
     grid-template-columns: 1fr;
@@ -1640,9 +1681,25 @@ main:focus {
 
 @media (max-width: 960px) {
   .guide-layout,
+  .guide-layout:has(.guide-tools-side),
   .law-layout,
   .supplies-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Both bars sit above the article, in the same order as before. */
+  .guide-layout:has(.guide-tools-side) > .guide-content {
+    grid-column: auto;
+    grid-row: auto;
+    order: 2;
+  }
+
+  .guide-tools-side {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: stretch;
+    width: auto;
+    order: 1;
   }
 }
 
@@ -1660,8 +1717,8 @@ main:focus {
     flex: 0 0 auto;
   }
 
-  /* Two bars, one under the other. The Free tools heading sits above its links
-     so it does not scroll away with the chips. */
+  /* Two bars, one under the other, above the article. The Free tools heading
+     sits above its links so it does not scroll away with the chips. */
   .guide-side {
     gap: 10px;
   }

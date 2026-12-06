@@ -123,7 +123,7 @@ NAV_CTA = ("index.html#zip-lookup", "Check your ZIP")
 
 # Required All Guides sidebar order, top to bottom. This list is the order.
 # It follows guides.html: Before you buy, then Keep them healthy. Free tools
-# are the separate bar in FREE_TOOLS_NAV, directly under this one. Pages in
+# are the separate bar in FREE_TOOLS_NAV, in the right column. Pages in
 # the sidebar but not on the hub (currently Predators) come after.
 # New guide pages must use this same order. If the order ever changes, update
 # GUIDE_NAV and every page that has this sidebar in the same change, never
@@ -143,7 +143,7 @@ GUIDE_NAV = [
     ("predators.html", "Predators"),
 ]
 
-# Second sidebar bar, directly under All Guides, on the same pages.
+# Right-hand column beside the article, on the same pages as All Guides.
 # guides.html keeps its own Free tools panel and does not use this bar.
 FREE_TOOLS_NAV = [
     ("breed-quiz.html", "Breed quiz"),
@@ -255,12 +255,21 @@ FREE_TOOLS_NAV_BLOCK = re.compile(
     r'^([ \t]*)<nav class="guide-nav guide-nav-tools"([^>]*)>(.*?)</nav>',
     re.M | re.S,
 )
-# Wrapper written by guide_sidebars(): All Guides bar, then Free tools bar.
+# Left column written by guide_column(). The optional tools nav is the previous
+# layout (Free tools directly under All Guides). sync_layout strips it and
+# writes that bar into the right column instead.
 GUIDE_SIDE_BLOCK = re.compile(
     r'^([ \t]*)<div class="guide-side">\s*'
-    r'<nav class="guide-nav"([^>]*)>.*?</nav>\s*'
-    r'<nav class="guide-nav guide-nav-tools"[^>]*>.*?</nav>\s*'
+    r'(<nav class="guide-nav"[^>]*>.*?</nav>)\s*'
+    r'(?:<nav class="guide-nav guide-nav-tools"[^>]*>.*?</nav>\s*)?'
     r'</div>',
+    re.M | re.S,
+)
+# Right column written by guide_tools_column().
+GUIDE_TOOLS_SIDE_BLOCK = re.compile(
+    r'^([ \t]*)<div class="guide-side guide-tools-side">\s*'
+    r'<nav class="guide-nav guide-nav-tools"[^>]*>.*?</nav>\s*'
+    r'</div>[ \t]*\n?',
     re.M | re.S,
 )
 _ANCHOR = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
@@ -329,17 +338,23 @@ def guide_nav(
         </nav>"""
 
 
-def guide_sidebars(current: str, prefix: str = "", label: str = "Guide pages") -> str:
-    """All Guides bar with the Free tools bar directly under it.
+def guide_column(current: str, prefix: str = "", label: str = "Guide pages") -> str:
+    """Left column: the All Guides bar by itself."""
+    nav = guide_nav(current, prefix, label, GUIDE_NAV)
+    return f"""<div class="guide-side">
+        {nav}
+        </div>"""
+
+
+def guide_tools_column(current: str, prefix: str = "") -> str:
+    """Right column: the Free tools bar, same card as the left-hand bars.
 
     Both bars highlight the current page. guides.html is not rewritten by
     sync_layout (it has no All Guides sidebar); its Free tools panel stays.
     """
-    guides = guide_nav(current, prefix, label, GUIDE_NAV)
-    tools = guide_nav(current, prefix, FREE_TOOLS_LABEL, FREE_TOOLS_NAV, heading=FREE_TOOLS_LABEL)
-    return f"""<div class="guide-side">
-        {guides}
-        {tools}
+    nav = guide_nav(current, prefix, FREE_TOOLS_LABEL, FREE_TOOLS_NAV, heading=FREE_TOOLS_LABEL)
+    return f"""<div class="guide-side guide-tools-side">
+        {nav}
         </div>"""
 
 
