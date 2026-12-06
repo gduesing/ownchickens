@@ -254,9 +254,8 @@ function setupAnalytics() {
  * a fixed path and title, with event: true. The events themselves are not
  * saved in the browser, and nothing the visitor typed is included (no ZIP
  * code, city, flock size, email, or license key).
- * Course links use course-click-zip, course-click-checklist,
- * course-click-calculator, or course-click-other. A click on the ZIP result
- * link to starter.html uses starter-click-zip. No other starter link is counted.
+ * A click on the ZIP result link to starter.html uses starter-click-zip.
+ * No other starter link is counted.
  * A premium buy click uses premium-buy. A premium unlock click uses
  * premium-unlock. The license key is not part of either event.
  * The one thing this site writes to local storage is a buyer's license key
@@ -319,28 +318,8 @@ function pageFileFromHref(href, pageOrigin) {
   return path.split("#")[0].split("?")[0].split("/").pop().toLowerCase();
 }
 
-function isCourseHref(href, pageOrigin) {
-  return pageFileFromHref(href, pageOrigin) === "course.html";
-}
-
 function isStarterHref(href, pageOrigin) {
   return pageFileFromHref(href, pageOrigin) === "starter.html";
-}
-
-function courseClickEvent(href, pagePath, inZipResults, pageOrigin) {
-  if (!isCourseHref(href, pageOrigin)) return null;
-  let page = "other";
-  if (inZipResults) page = "zip";
-  else if (/(^|\/)checklist\.html$/i.test(pagePath || "")) page = "checklist";
-  else if (/(^|\/)cost-calculator\.html$/i.test(pagePath || "")) page = "calculator";
-  const path = `course-click-${page}`;
-  const titles = {
-    "course-click-zip": "Course link from ZIP results",
-    "course-click-checklist": "Course link from checklist",
-    "course-click-calculator": "Course link from cost calculator",
-    "course-click-other": "Course link",
-  };
-  return { path: path, title: titles[path] };
 }
 
 function starterClickEvent(href, _pagePath, inZipResults, pageOrigin) {
@@ -377,9 +356,7 @@ function onCountedLinkClick(event) {
   const pagePath = window.location.pathname || "";
   const inZipResults = Boolean(link.closest("#zipResults"));
   const pageOrigin = window.location.origin || "";
-  const info =
-    courseClickEvent(href, pagePath, inZipResults, pageOrigin) ||
-    starterClickEvent(href, pagePath, inZipResults, pageOrigin);
+  const info = starterClickEvent(href, pagePath, inZipResults, pageOrigin);
   if (!info) return;
   countGoatcounterEvent(info.path, info.title);
 }
@@ -478,9 +455,7 @@ setupAnalytics();
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     countGoatcounterEvent: countGoatcounterEvent,
-    isCourseHref: isCourseHref,
     isStarterHref: isStarterHref,
-    courseClickEvent: courseClickEvent,
     starterClickEvent: starterClickEvent,
     checklistDownloadEvent: checklistDownloadEvent,
     premiumClickEvent: premiumClickEvent,
