@@ -154,10 +154,12 @@ def _check_current(rel: str, name: str, links: list[tuple[str, str, bool]], curr
 
 
 def check_all_guides_sidebars(pages: list[str]) -> None:
-    """Every All Guides sidebar matches GUIDE_NAV, with Free tools directly below.
+    """Every All Guides sidebar matches GUIDE_NAV, with Free tools on the right.
 
-    Both bars mark the current page when it is one of their links. guides.html
-    has no All Guides sidebar, so its Free tools panel is not part of this check.
+    All Guides stays in the left column. Free tools is the column after the
+    article. Both bars mark the current page when it is one of their links.
+    guides.html has no All Guides sidebar, so its Free tools panel is not
+    part of this check.
     """
     guides_required = ", ".join(label for _href, label in layout.GUIDE_NAV)
     tools_required = ", ".join(label for _href, label in layout.FREE_TOOLS_NAV)
@@ -182,21 +184,28 @@ def check_all_guides_sidebars(pages: list[str]) -> None:
                 )
             _check_current(rel, "All Guides", links, current)
             if not re.search(r'<div class="guide-side">\s*$', text[: match.start()]):
-                errors.append(f"{rel}: All Guides sidebar is not grouped with the Free tools bar")
+                errors.append(f"{rel}: All Guides sidebar is not in the left column")
         tools_matches = list(layout.FREE_TOOLS_NAV_BLOCK.finditer(text))
         if len(guides_matches) > 1:
             errors.append(f"{rel}: more than one All Guides sidebar")
         if len(tools_matches) > 1:
             errors.append(f"{rel}: more than one Free tools sidebar")
         if guides_matches and not tools_matches:
-            errors.append(f"{rel}: Free tools bar is missing below the All Guides sidebar")
+            errors.append(f"{rel}: Free tools bar is missing from the right column")
         elif tools_matches and not guides_matches:
             errors.append(f"{rel}: Free tools sidebar appears without the All Guides sidebar")
         elif guides_matches and tools_matches:
             guides_end = guides_matches[0].end()
             tools_match = tools_matches[0]
-            if text[guides_end : tools_match.start()].strip():
-                errors.append(f"{rel}: Free tools bar is not directly below the All Guides bar")
+            if not re.search(
+                r'<div class="guide-side guide-tools-side">\s*$',
+                text[: tools_match.start()],
+            ):
+                errors.append(f"{rel}: Free tools bar is not in the right column")
+            content_at = text.find('<div class="guide-content"', guides_end)
+            between = text[guides_end:content_at] if content_at != -1 else ""
+            if content_at == -1 or not (guides_end < content_at < tools_match.start()) or "</div>" not in between:
+                errors.append(f"{rel}: Free tools bar is not to the right of the article")
             attrs, inner = tools_match.group(2), tools_match.group(3)
             label_m = re.search(r'\baria-label="([^"]*)"', attrs)
             aria = label_m.group(1) if label_m else ""

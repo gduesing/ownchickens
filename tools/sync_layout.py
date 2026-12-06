@@ -10,7 +10,7 @@ path in the title. Re-running this script keeps that config in place.
 The All Guides sidebar is any nav.guide-nav that links to "All guides".
 On-this-page, buying-guide, blog, and short related-link navs are left alone.
 GUIDE_NAV in tools/layout.py is the required order. FREE_TOOLS_NAV is the
-second bar, placed directly under All Guides. guides.html has no All Guides
+right-hand column beside the article. guides.html has no All Guides
 sidebar, so this script does not touch its Free tools panel. Change either
 list and run this script so every page that has the sidebar updates together.
 """
@@ -87,36 +87,74 @@ def _nav_label(attrs: str) -> str:
     return label_m.group(1) if label_m else "Guide pages"
 
 
-def replace_all_guides_nav(text: str, rel: str, prefix: str) -> str:
-    """Rewrite All Guides sidebars, with the Free tools bar directly below.
+def _insert_after_guide_content(text: str, indent: str, tools_html: str) -> str:
+    """Place the Free tools column after the article, as the right-hand cell."""
+    marker = re.search(r'<div class="guide-content"[^>]*>', text)
+    if marker is None:
+        return text
+    depth = 1
+    pos = marker.end()
+    for token in re.finditer(r"<div\b[^>]*>|</div>", text[pos:]):
+        if token.group(0).startswith("</"):
+            depth -= 1
+            if depth == 0:
+                end = pos + token.end()
+                return text[:end] + f"\n{indent}{tools_html}" + text[end:]
+        else:
+            depth += 1
+    return text
 
-    Re-running replaces the whole guide-side wrapper, so the second bar stays
-    in sync with FREE_TOOLS_NAV. Other guide-navs are left alone. The current
-    page is marked in whichever bar contains it.
+
+def replace_all_guides_nav(text: str, rel: str, prefix: str) -> str:
+    """Rewrite All Guides into the left column and Free tools into the right.
+
+    Re-running replaces both columns, so the bars stay in sync with GUIDE_NAV
+    and FREE_TOOLS_NAV. A page that still has Free tools inside the left
+    column is rewritten into the two-column shape. Other guide-navs are left
+    alone. The current page is marked in whichever bar contains it.
     """
     key = current_key(rel)
+    found = False
+    label = "Guide pages"
 
-    def render(label: str) -> str:
-        return layout.guide_sidebars(key, prefix, label)
-
-    def side_repl(match: re.Match) -> str:
-        indent, attrs = match.group(1), match.group(2)
-        inner_m = re.search(r'<nav class="guide-nav"[^>]*>(.*?)</nav>', match.group(0), re.S)
+    def left_repl(match: re.Match) -> str:
+        nonlocal found, label
+        indent, nav = match.group(1), match.group(2)
+        inner_m = re.search(r"<nav class=\"guide-nav\"[^>]*>(.*?)</nav>", nav, re.S)
+        attrs_m = re.search(r"<nav class=\"guide-nav\"([^>]*)>", nav)
         if inner_m is None or layout.all_guides_sidebar_links(inner_m.group(1), rel) is None:
             return match.group(0)
-        return f"{indent}{render(_nav_label(attrs))}"
+        found = True
+        if attrs_m:
+            label = _nav_label(attrs_m.group(1))
+        return f"{indent}{layout.guide_column(key, prefix, label)}"
 
-    updated, count = layout.GUIDE_SIDE_BLOCK.subn(side_repl, text)
+    text = layout.GUIDE_SIDE_BLOCK.sub(left_repl, text)
+    if not found:
+        def nav_repl(match: re.Match) -> str:
+            nonlocal found, label
+            indent, attrs, inner = match.group(1), match.group(2), match.group(3)
+            if layout.all_guides_sidebar_links(inner, rel) is None:
+                return match.group(0)
+            found = True
+            label = _nav_label(attrs)
+            return f"{indent}{layout.guide_column(key, prefix, label)}"
+
+        text = layout.GUIDE_NAV_BLOCK.sub(nav_repl, text)
+    if not found:
+        return text
+
+    tools = layout.guide_tools_column(key, prefix)
+
+    def tools_repl(match: re.Match) -> str:
+        return f"{match.group(1)}{tools}\n"
+
+    text, count = layout.GUIDE_TOOLS_SIDE_BLOCK.subn(tools_repl, text)
     if count:
-        return updated
-
-    def nav_repl(match: re.Match) -> str:
-        indent, attrs, inner = match.group(1), match.group(2), match.group(3)
-        if layout.all_guides_sidebar_links(inner, rel) is None:
-            return match.group(0)
-        return f"{indent}{render(_nav_label(attrs))}"
-
-    return layout.GUIDE_NAV_BLOCK.sub(nav_repl, text)
+        return text
+    indent_m = re.search(r'^([ \t]*)<div class="guide-side">', text, re.M)
+    indent = indent_m.group(1) if indent_m else "        "
+    return _insert_after_guide_content(text, indent, tools)
 
 
 def ensure_security_meta(text: str) -> str:
