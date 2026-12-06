@@ -1,6 +1,6 @@
 """Site sanity checks: HTML structure, internal links and anchors, images,
 JSON files, JSON-LD blocks, per-page meta, referrer and CSP meta tags,
-and sitemap coverage.
+sidebar order for All guides and Free tools, and sitemap coverage.
 
 Run:  python3 tools/check_site.py      (exit code 1 on any error)
 """
@@ -141,29 +141,77 @@ def expected_canonical(rel: str) -> str:
     return f"{layout.SITE}/{rel}"
 
 
+def _expected_links(items: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    return [(layout.normalize_site_href("index.html", href), label) for href, label in items]
+
+
+def _check_current(rel: str, name: str, links: list[tuple[str, str, bool]], current: str) -> None:
+    for href, label, is_current in links:
+        if is_current and href != current:
+            errors.append(f"{rel}: {name} sidebar marks {label} as the current page")
+        elif href == current and not is_current:
+            errors.append(f"{rel}: {name} sidebar does not mark {label} as the current page")
+
+
 def check_all_guides_sidebars(pages: list[str]) -> None:
-    """Every All Guides sidebar must match GUIDE_NAV, including which link is current."""
-    required = ", ".join(label for _href, label in layout.GUIDE_NAV)
-    expected = [(layout.normalize_site_href("index.html", href), label) for href, label in layout.GUIDE_NAV]
+    """Every All Guides sidebar matches GUIDE_NAV, with Free tools directly below.
+
+    Both bars mark the current page when it is one of their links. guides.html
+    has no All Guides sidebar, so its Free tools panel is not part of this check.
+    """
+    guides_required = ", ".join(label for _href, label in layout.GUIDE_NAV)
+    tools_required = ", ".join(label for _href, label in layout.FREE_TOOLS_NAV)
+    guides_expected = _expected_links(layout.GUIDE_NAV)
+    tools_expected = _expected_links(layout.FREE_TOOLS_NAV)
+    heading = f'<h2 class="guide-nav-heading">{layout.FREE_TOOLS_LABEL}</h2>'
     for rel in pages:
         with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
             text = fh.read()
         current = current_key(rel)
+        guides_matches = []
         for match in layout.GUIDE_NAV_BLOCK.finditer(text):
             links = layout.all_guides_sidebar_links(match.group(3), rel)
             if links is None:
                 continue
+            guides_matches.append(match)
             actual = [(href, label) for href, label, _current in links]
-            if actual != expected:
+            if actual != guides_expected:
                 got = ", ".join(label for _href, label in actual)
                 errors.append(
-                    f"{rel}: All Guides sidebar order is {got}; required order is {required}"
+                    f"{rel}: All Guides sidebar order is {got}; required order is {guides_required}"
                 )
-            for href, label, is_current in links:
-                if is_current and href != current:
-                    errors.append(f"{rel}: All Guides sidebar marks {label} as the current page")
-                elif href == current and not is_current:
-                    errors.append(f"{rel}: All Guides sidebar does not mark {label} as the current page")
+            _check_current(rel, "All Guides", links, current)
+            if not re.search(r'<div class="guide-side">\s*$', text[: match.start()]):
+                errors.append(f"{rel}: All Guides sidebar is not grouped with the Free tools bar")
+        tools_matches = list(layout.FREE_TOOLS_NAV_BLOCK.finditer(text))
+        if len(guides_matches) > 1:
+            errors.append(f"{rel}: more than one All Guides sidebar")
+        if len(tools_matches) > 1:
+            errors.append(f"{rel}: more than one Free tools sidebar")
+        if guides_matches and not tools_matches:
+            errors.append(f"{rel}: Free tools bar is missing below the All Guides sidebar")
+        elif tools_matches and not guides_matches:
+            errors.append(f"{rel}: Free tools sidebar appears without the All Guides sidebar")
+        elif guides_matches and tools_matches:
+            guides_end = guides_matches[0].end()
+            tools_match = tools_matches[0]
+            if text[guides_end : tools_match.start()].strip():
+                errors.append(f"{rel}: Free tools bar is not directly below the All Guides bar")
+            attrs, inner = tools_match.group(2), tools_match.group(3)
+            label_m = re.search(r'\baria-label="([^"]*)"', attrs)
+            aria = label_m.group(1) if label_m else ""
+            if aria != layout.FREE_TOOLS_LABEL:
+                errors.append(f"{rel}: Free tools sidebar aria-label is {aria!r}")
+            if heading not in inner:
+                errors.append(f"{rel}: Free tools sidebar is missing its heading")
+            links = layout.sidebar_links(inner, rel)
+            actual = [(href, label) for href, label, _current in links]
+            if actual != tools_expected:
+                got = ", ".join(label for _href, label in actual)
+                errors.append(
+                    f"{rel}: Free tools sidebar order is {got}; required order is {tools_required}"
+                )
+            _check_current(rel, "Free tools", links, current)
 
 
 def main() -> int:

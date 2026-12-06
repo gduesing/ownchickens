@@ -1,4 +1,4 @@
-"""Rewrite the shared header, footer, and All Guides sidebar from tools/layout.py.
+"""Rewrite the shared header, footer, and guide sidebars from tools/layout.py.
 
 Run after adding a page or changing navigation:  python3 tools/sync_layout.py
 It also makes sure site-config.js loads before script.js, that every page
@@ -9,8 +9,10 @@ path in the title. Re-running this script keeps that config in place.
 
 The All Guides sidebar is any nav.guide-nav that links to "All guides".
 On-this-page, buying-guide, blog, and short related-link navs are left alone.
-GUIDE_NAV in tools/layout.py is the required order: change it and run this
-script so every page that has the sidebar updates in the same change.
+GUIDE_NAV in tools/layout.py is the required order. FREE_TOOLS_NAV is the
+second bar, placed directly under All Guides. guides.html has no All Guides
+sidebar, so this script does not touch its Free tools panel. Change either
+list and run this script so every page that has the sidebar updates together.
 """
 
 from __future__ import annotations
@@ -80,19 +82,41 @@ def current_key(rel: str) -> str:
     return rel[: -len("index.html")] if rel.endswith("index.html") else rel
 
 
+def _nav_label(attrs: str) -> str:
+    label_m = re.search(r'\baria-label="([^"]*)"', attrs)
+    return label_m.group(1) if label_m else "Guide pages"
+
+
 def replace_all_guides_nav(text: str, rel: str, prefix: str) -> str:
-    """Rewrite All Guides sidebars to GUIDE_NAV, keeping each page's current marker."""
+    """Rewrite All Guides sidebars, with the Free tools bar directly below.
+
+    Re-running replaces the whole guide-side wrapper, so the second bar stays
+    in sync with FREE_TOOLS_NAV. Other guide-navs are left alone. The current
+    page is marked in whichever bar contains it.
+    """
     key = current_key(rel)
 
-    def repl(match: re.Match) -> str:
+    def render(label: str) -> str:
+        return layout.guide_sidebars(key, prefix, label)
+
+    def side_repl(match: re.Match) -> str:
+        indent, attrs = match.group(1), match.group(2)
+        inner_m = re.search(r'<nav class="guide-nav"[^>]*>(.*?)</nav>', match.group(0), re.S)
+        if inner_m is None or layout.all_guides_sidebar_links(inner_m.group(1), rel) is None:
+            return match.group(0)
+        return f"{indent}{render(_nav_label(attrs))}"
+
+    updated, count = layout.GUIDE_SIDE_BLOCK.subn(side_repl, text)
+    if count:
+        return updated
+
+    def nav_repl(match: re.Match) -> str:
         indent, attrs, inner = match.group(1), match.group(2), match.group(3)
         if layout.all_guides_sidebar_links(inner, rel) is None:
             return match.group(0)
-        label_m = re.search(r'\baria-label="([^"]*)"', attrs)
-        label = label_m.group(1) if label_m else "Guide pages"
-        return f"{indent}{layout.guide_nav(key, prefix, label)}"
+        return f"{indent}{render(_nav_label(attrs))}"
 
-    return layout.GUIDE_NAV_BLOCK.sub(repl, text)
+    return layout.GUIDE_NAV_BLOCK.sub(nav_repl, text)
 
 
 def ensure_security_meta(text: str) -> str:

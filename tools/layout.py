@@ -3,7 +3,7 @@
 The site is plain static HTML. These helpers exist so the shared chrome
 (navigation and footer) stays identical on every page.
 
-  python3 tools/sync_layout.py      # rewrite header, footer, and All Guides sidebars
+  python3 tools/sync_layout.py      # rewrite header, footer, All Guides, and Free tools sidebars
   python3 tools/build_city_pages.py # regenerate laws/<city>.html from data
   python3 tools/build_sitemap.py    # regenerate sitemap.xml
   python3 tools/check_site.py       # link, JSON, JSON-LD, and sidebar-order checks
@@ -122,8 +122,9 @@ MAIN_NAV = [
 NAV_CTA = ("index.html#zip-lookup", "Check your ZIP")
 
 # Required All Guides sidebar order, top to bottom. This list is the order.
-# It follows guides.html: Before you buy, Free tools, then Keep them healthy.
-# Pages in the sidebar but not on the hub (currently Predators) come after.
+# It follows guides.html: Before you buy, then Keep them healthy. Free tools
+# are the separate bar in FREE_TOOLS_NAV, directly under this one. Pages in
+# the sidebar but not on the hub (currently Predators) come after.
 # New guide pages must use this same order. If the order ever changes, update
 # GUIDE_NAV and every page that has this sidebar in the same change, never
 # one page alone. python3 tools/sync_layout.py rewrites those sidebars from
@@ -134,10 +135,6 @@ GUIDE_NAV = [
     ("housing.html", "Housing"),
     ("breeds.html", "Breeds"),
     ("flock.html", "Get Your Flock"),
-    ("breed-quiz.html", "Breed quiz"),
-    ("cost-calculator.html", "Cost calculator"),
-    ("checklist.html", "Starter checklist"),
-    ("supplies.html", "Starter supplies"),
     ("feeding.html", "Feeding"),
     ("care.html", "Daily Care"),
     ("health.html", "Health"),
@@ -145,6 +142,16 @@ GUIDE_NAV = [
     ("blog/", "Seasonal blog"),
     ("predators.html", "Predators"),
 ]
+
+# Second sidebar bar, directly under All Guides, on the same pages.
+# guides.html keeps its own Free tools panel and does not use this bar.
+FREE_TOOLS_NAV = [
+    ("breed-quiz.html", "Breed quiz"),
+    ("cost-calculator.html", "Cost calculator"),
+    ("checklist.html", "Starter checklist"),
+    ("supplies.html", "Starter supplies"),
+]
+FREE_TOOLS_LABEL = "Free tools"
 
 FOOTER_LINKS = [
     ("guides.html", "Guides"),
@@ -238,8 +245,22 @@ REVIEW_NAV = [
 
 # A nav.guide-nav is the All Guides sidebar when it links to guides.html
 # with the label "All guides". On-this-page, buying-guide, and blog navs do not.
+# The class attribute must be exactly "guide-nav" (quote right after the name)
+# so this does not also match the Free tools bar (guide-nav guide-nav-tools).
 GUIDE_NAV_BLOCK = re.compile(
     r'^([ \t]*)<nav class="guide-nav"([^>]*)>(.*?)</nav>',
+    re.M | re.S,
+)
+FREE_TOOLS_NAV_BLOCK = re.compile(
+    r'^([ \t]*)<nav class="guide-nav guide-nav-tools"([^>]*)>(.*?)</nav>',
+    re.M | re.S,
+)
+# Wrapper written by guide_sidebars(): All Guides bar, then Free tools bar.
+GUIDE_SIDE_BLOCK = re.compile(
+    r'^([ \t]*)<div class="guide-side">\s*'
+    r'<nav class="guide-nav"([^>]*)>.*?</nav>\s*'
+    r'<nav class="guide-nav guide-nav-tools"[^>]*>.*?</nav>\s*'
+    r'</div>',
     re.M | re.S,
 )
 _ANCHOR = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
@@ -260,12 +281,8 @@ def normalize_site_href(page_rel: str, href: str) -> str:
     return target
 
 
-def all_guides_sidebar_links(inner_html: str, page_rel: str) -> list[tuple[str, str, bool]] | None:
-    """Links in an All Guides sidebar as (root href, label, aria-current).
-
-    Returns None when this nav is some other guide-nav (a page outline,
-    buying guides, blog posts, or a short related-links list).
-    """
+def sidebar_links(inner_html: str, page_rel: str) -> list[tuple[str, str, bool]]:
+    """Anchors in a sidebar as (root href, label, aria-current)."""
     links: list[tuple[str, str, bool]] = []
     for attrs, text in _ANCHOR.findall(inner_html):
         href_m = _HREF_ATTR.search(attrs)
@@ -274,20 +291,56 @@ def all_guides_sidebar_links(inner_html: str, page_rel: str) -> list[tuple[str, 
         label = " ".join(text.split())
         href = normalize_site_href(page_rel, href_m.group(1))
         links.append((href, label, 'aria-current="page"' in attrs))
+    return links
+
+
+def all_guides_sidebar_links(inner_html: str, page_rel: str) -> list[tuple[str, str, bool]] | None:
+    """Links in an All Guides sidebar as (root href, label, aria-current).
+
+    Returns None when this nav is some other guide-nav (a page outline,
+    buying guides, blog posts, the Free tools bar, or a short related-links list).
+    """
+    links = sidebar_links(inner_html, page_rel)
     if any(href == "guides.html" and label == "All guides" for href, label, _current in links):
         return links
     return None
 
 
-def guide_nav(current: str, prefix: str = "", label: str = "Guide pages", items=None) -> str:
-    """Render a guide sidebar. The All Guides sidebar always uses GUIDE_NAV."""
+def guide_nav(
+    current: str,
+    prefix: str = "",
+    label: str = "Guide pages",
+    items=None,
+    heading: str | None = None,
+) -> str:
+    """Render one sidebar bar. The All Guides bar uses GUIDE_NAV."""
+    nav_items = GUIDE_NAV if items is None else items
     links = "".join(
         f"\n          {_link(prefix, href, text, current)}"
-        for href, text in (items or GUIDE_NAV)
+        for href, text in nav_items
         if target_exists(href)
     )
-    return f"""<nav class="guide-nav" aria-label="{esc(label)}">{links}
+    css = "guide-nav"
+    heading_html = ""
+    if heading:
+        css = "guide-nav guide-nav-tools"
+        heading_html = f'\n          <h2 class="guide-nav-heading">{esc(heading)}</h2>'
+    return f"""<nav class="{css}" aria-label="{esc(label)}">{heading_html}{links}
         </nav>"""
+
+
+def guide_sidebars(current: str, prefix: str = "", label: str = "Guide pages") -> str:
+    """All Guides bar with the Free tools bar directly under it.
+
+    Both bars highlight the current page. guides.html is not rewritten by
+    sync_layout (it has no All Guides sidebar); its Free tools panel stays.
+    """
+    guides = guide_nav(current, prefix, label, GUIDE_NAV)
+    tools = guide_nav(current, prefix, FREE_TOOLS_LABEL, FREE_TOOLS_NAV, heading=FREE_TOOLS_LABEL)
+    return f"""<div class="guide-side">
+        {guides}
+        {tools}
+        </div>"""
 
 
 def jsonld(obj: dict) -> str:
