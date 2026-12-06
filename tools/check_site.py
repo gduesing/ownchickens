@@ -144,7 +144,7 @@ def expected_canonical(rel: str) -> str:
 def check_all_guides_sidebars(pages: list[str]) -> None:
     """Every All Guides sidebar must match GUIDE_NAV, including which link is current."""
     required = ", ".join(label for _href, label in layout.GUIDE_NAV)
-    expected = [(href, label) for href, label in layout.GUIDE_NAV]
+    expected = [(layout.normalize_site_href("index.html", href), label) for href, label in layout.GUIDE_NAV]
     for rel in pages:
         with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
             text = fh.read()
