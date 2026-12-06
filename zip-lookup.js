@@ -487,7 +487,7 @@
 
   function starterPromoHtml() {
     return `
-      <aside class="course-promo" aria-labelledby="starter-promo-zip">
+      <aside class="starter-promo" aria-labelledby="starter-promo-zip">
         <h2 id="starter-promo-zip">Hens look allowed here. A starter packet for first-time keepers is coming soon.</h2>
         <a href="starter.html">See what's coming</a>
       </aside>`;

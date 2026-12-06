@@ -161,7 +161,6 @@ FOOTER_LINKS = [
     ("supplies.html", "Supplies"),
     ("checklist.html", "Starter checklist"),
     ("starter.html", "Starter (coming soon)"),
-    ("course.html", "Course (coming soon)"),
     ("reviews/", "Buying guides"),
     ("blog/", "Blog"),
     ("privacy.html", "Privacy"),
