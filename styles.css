@@ -1554,7 +1554,26 @@ main:focus {
   .guide-card {
     padding: 10px 0;
     border: 0;
+  }
+
+  /* A whole .guide-card can be taller than the space left under the
+     page hero, so break-inside: avoid on the card pushed the first-year
+     checklist (one large card) and some guide sections onto page 2,
+     leaving page 1 almost blank. Keep only small blocks together. */
+  .guide-card.print-sheet {
+    display: block;
+  }
+
+  .check-group,
+  .guide-card li,
+  .guide-card tr,
+  .callout {
     break-inside: avoid;
+  }
+
+  .guide-card h2,
+  .guide-card h3 {
+    break-after: avoid;
   }
 
   .check-group li {
