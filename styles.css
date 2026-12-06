@@ -647,6 +647,31 @@ a {
   color: var(--leaf-dark);
 }
 
+/* All Guides and Free tools share one sidebar column and stick together. */
+.guide-side {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 14px;
+  align-self: start;
+  min-width: 0;
+}
+
+.guide-side .guide-nav {
+  position: static;
+  min-width: 0;
+}
+
+.guide-nav-heading {
+  margin: 0;
+  padding: 2px 12px 0;
+  color: var(--leaf-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
 .guide-content {
   display: grid;
   gap: 20px;
@@ -870,7 +895,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .guide-nav {
+  .guide-nav,
+  .guide-side {
     position: static;
   }
 
@@ -1507,7 +1533,8 @@ main:focus {
   .site-footer,
   .skip-link,
   .no-print,
-  .guide-nav {
+  .guide-nav,
+  .guide-side {
     display: none !important;
   }
 
@@ -1618,6 +1645,28 @@ main:focus {
 
   .guide-nav a {
     flex: 0 0 auto;
+  }
+
+  /* Two bars, one under the other. The Free tools heading sits above its links
+     so it does not scroll away with the chips. */
+  .guide-side {
+    gap: 10px;
+  }
+
+  .guide-nav-tools {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .guide-nav-heading {
+    flex: 1 0 100%;
+    padding: 2px 12px 4px;
+  }
+
+  .guide-nav-tools a {
+    white-space: nowrap;
   }
 }
 
