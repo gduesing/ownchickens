@@ -122,20 +122,28 @@ MAIN_NAV = [
 NAV_CTA = ("index.html#zip-lookup", "Check your ZIP")
 
 # Required All Guides sidebar order, top to bottom. This list is the order.
+# It follows guides.html: Before you buy, Free tools, then Keep them healthy.
+# Pages in the sidebar but not on the hub (currently Predators) come after.
 # New guide pages must use this same order. If the order ever changes, update
 # GUIDE_NAV and every page that has this sidebar in the same change, never
 # one page alone. python3 tools/sync_layout.py rewrites those sidebars from
 # this list, and python3 tools/check_site.py rejects a mismatch.
 GUIDE_NAV = [
     ("guides.html", "All guides"),
-    ("flock.html", "Get Your Flock"),
+    ("laws.html", "Local laws"),
     ("housing.html", "Housing"),
+    ("breeds.html", "Breeds"),
+    ("flock.html", "Get Your Flock"),
+    ("breed-quiz.html", "Breed quiz"),
+    ("cost-calculator.html", "Cost calculator"),
+    ("checklist.html", "Starter checklist"),
+    ("supplies.html", "Starter supplies"),
     ("feeding.html", "Feeding"),
     ("care.html", "Daily Care"),
-    ("breeds.html", "Breeds"),
-    ("predators.html", "Predators"),
     ("health.html", "Health"),
     ("biosecurity.html", "Biosecurity"),
+    ("blog/", "Seasonal blog"),
+    ("predators.html", "Predators"),
 ]
 
 FOOTER_LINKS = [
