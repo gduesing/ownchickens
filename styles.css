@@ -647,18 +647,29 @@ a {
   color: var(--leaf-dark);
 }
 
-/* All Guides and Free tools share one sidebar column and stick together. */
+/* All Guides and Free tools share one sidebar column and stick together.
+   Only the wrapper is sticky. The bars inside are normal blocks, so they
+   cannot stack on the same top offset while the page scrolls. When the
+   pair is taller than the space under the header, the wrapper scrolls
+   instead of clipping a bar or letting one cover the other. */
 .guide-side {
   position: sticky;
   top: 96px;
   display: grid;
   gap: 14px;
   align-self: start;
+  align-content: start;
   min-width: 0;
+  min-height: 0;
+  max-height: calc(100vh - 96px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .guide-side .guide-nav {
   position: static;
+  top: auto;
   min-width: 0;
 }
 
@@ -898,6 +909,8 @@ a {
   .guide-nav,
   .guide-side {
     position: static;
+    max-height: none;
+    overflow: visible;
   }
 
   .shopping-card {
