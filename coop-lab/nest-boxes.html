@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://ownchickens.goatcounter.com; font-src 'self'; connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="description" content="Coop Lab lesson: set up nest boxes in a 3D coop, play a laying morning, and see why boxes go below the roost and why hens all want the same one." />
+    <title>Nest Boxes | Coop Lab | Own Chickens</title>
+    <link rel="canonical" href="https://ownchickens.com/coop-lab/nest-boxes.html" />
+    <meta property="og:site_name" content="Own Chickens" />
+    <meta property="og:title" content="Nest Boxes | Coop Lab | Own Chickens" />
+    <meta property="og:description" content="Coop Lab lesson: set up nest boxes in a 3D coop, play a laying morning, and see why boxes go below the roost and why hens all want the same one." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://ownchickens.com/coop-lab/nest-boxes.html" />
+    <meta property="og:image" content="https://ownchickens.com/assets/backyard-coop-hero-1200.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="600" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nest Boxes | Coop Lab | Own Chickens" />
+    <meta name="twitter:description" content="Coop Lab lesson: set up nest boxes in a 3D coop, play a laying morning, and see why boxes go below the roost and why hens all want the same one." />
+    <meta name="twitter:image" content="https://ownchickens.com/assets/backyard-coop-hero-1200.jpg" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="lab.css" />
+      <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body class="lab-body">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" aria-label="Primary">
+      <a class="brand" href="../index.html" aria-label="Own Chickens home">
+        <span class="brand-mark" aria-hidden="true">OC</span>
+        <span>Own Chickens</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="../guides.html">Guides</a>
+        <a href="../laws.html">Laws</a>
+        <a href="../cost-calculator.html">Costs</a>
+        <a href="../coop-lab/">Coop Lab</a>
+        <a href="../index.html#zip-lookup" class="nav-cta">Check your ZIP</a>
+      </nav>
+    </header>
+
+    <main id="main" class="lab-main">
+      <section class="lab-intro" aria-labelledby="lessonTitle">
+        <p class="lab-crumbs"><a href="index.html">Coop Lab</a> <span aria-hidden="true">/</span> Chapter 1: The coop, piece by piece <span aria-hidden="true">/</span> Lesson 3</p>
+        <h1 id="lessonTitle">Nest boxes</h1>
+        <p class="lab-lede">Set up the nest boxes, play a laying morning and see where the eggs end up. Then play the night and see who sleeps where.</p>
+      </section>
+
+      <section class="lab-app" id="lab" aria-label="Interactive lesson">
+        <div class="lab-stage" id="labStage">
+          <canvas id="labCanvas" aria-label="3D view for this lesson. Use the panel to change the setup and play it out." role="img"></canvas>
+          <div class="lab-hud" aria-hidden="true">
+            <span class="lab-clock" id="labClock">07:00</span>
+            <span class="lab-hens" id="labHens" hidden></span>
+          </div>
+          <div class="lab-toast" id="labToast" role="status" aria-live="polite"></div>
+          <div class="lab-stage-tools">
+            <button class="lab-chip" type="button" id="cutawayBtn" aria-pressed="false" hidden>Cutaway</button>
+            <button class="lab-chip" type="button" id="viewBtn">Reset view</button>
+          </div>
+          <p class="lab-help" id="labHelp">Drag to turn · Scroll or pinch to zoom · Right-drag or WASD to move · Q/E to rotate · Click a part to name it</p>
+          <div class="lab-fallback" id="labFallback" hidden>
+            <p><strong>Your browser couldn't start the 3D view.</strong> Turning on hardware acceleration or trying another browser usually fixes it. The panel still works, and the lesson plays out in words below the controls.</p>
+          </div>
+        </div>
+
+        <aside class="lab-panel" aria-label="Lesson panel">
+          <div class="lab-tabs" role="tablist" aria-label="Lesson sections">
+            <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+            <button role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false" tabindex="-1">Parts</button>
+            <button role="tab" id="tab-numbers" aria-controls="panel-numbers" aria-selected="false" tabindex="-1">Numbers</button>
+          </div>
+
+          <div class="lab-tabpanels">
+            <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+              <div class="lab-progress">
+                <span>Challenges</span>
+                <strong id="stepCount">0/0</strong>
+              </div>
+              <p class="lab-small">Change the boxes, then press <strong>Play a laying morning</strong> or <strong>Play the night</strong>.</p>
+              <ol class="lab-steps" id="stepList"></ol>
+            </div>
+
+            <div role="tabpanel" id="panel-parts" aria-labelledby="tab-parts" tabindex="0" hidden>
+              <p class="lab-small">Pick a part to fly to it.</p>
+              <div class="lab-part-detail" id="partDetail">
+                <h3>Pick a part</h3>
+                <p>A nest box only has to be dark, quiet, lower than the roost and easy for you to reach.</p>
+              </div>
+              <ul class="lab-parts" id="partList"></ul>
+            </div>
+
+            <div role="tabpanel" id="panel-numbers" aria-labelledby="tab-numbers" tabindex="0" hidden>
+              <dl class="lab-numbers">
+                <div><dt>1 per 3 to 4 hens</dt><dd>Nest boxes. More than that just gives them somewhere to sleep.</dd></div>
+                <div><dt>About 12 x 12 inches</dt><dd>A comfortable box for a standard hen.</dd></div>
+                <div><dt>Below the roost</dt><dd>Hens sleep on the highest spot. Boxes above the roost fill with droppings.</dd></div>
+                <div><dt>Dark and quiet</dt><dd>A box out of the main light, or with a curtain, feels safe to lay in.</dd></div>
+                <div><dt>1 favorite</dt><dd>Most flocks pick one box and line up for it, even with empty ones next door.</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <h2 class="lab-controls-title">Nest boxes</h2>
+            <dl class="lab-readout" id="labReadout" hidden></dl>
+            <ul class="lab-defenses lab-ctl-list" id="controlList"></ul>
+            <div class="lab-play-row" id="actionRow"></div>
+            <ol class="lab-log" id="labLog" aria-label="What happened" aria-live="polite"></ol>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section lab-notes" aria-labelledby="notesTitle">
+        <div class="section-heading">
+          <p class="eyebrow">What this lesson shows</p>
+          <h2 id="notesTitle">Boxes go low, dark and fewer than you think</h2>
+        </div>
+        <div class="lab-notes-grid">
+          <p>Hens look for a dark, enclosed spot to lay and the highest spot to sleep. Put the boxes lower than the roost and somewhere dim, and give clean bedding. A fake egg or a golf ball shows young hens where to lay.</p>
+          <p>Our <a href="../housing.html">housing guide</a> covers layout, and <a href="../blog/why-hens-stopped-laying.html">why hens stop laying</a> helps when eggs go missing.</p>
+        </div>
+        <p class="lab-next">
+          <a class="button primary" href="lock-up-for-the-night.html">Next lesson: Lock up for the night</a>
+          <a class="button secondary-dark" href="index.html">All Coop Lab lessons</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer site-footer-slim">
+      <nav aria-label="Footer">
+          <a href="../guides.html">Guides</a>
+          <a href="../laws.html">Local laws</a>
+          <a href="../breeds.html">Breeds</a>
+          <a href="../cost-calculator.html">Costs</a>
+          <a href="../coop-lab/">Coop Lab</a>
+          <a href="../supplies.html">Supplies</a>
+          <a href="../checklist.html">Starter checklist</a>
+          <a href="../starter.html">Starter (coming soon)</a>
+          <a href="../reviews/">Buying guides</a>
+          <a href="../blog/">Blog</a>
+          <a href="../privacy.html">Privacy</a>
+      </nav>
+      <p>Own Chickens is an educational starting point. Always verify current rules with your city or county before buying birds or building a coop.</p>
+    </footer>
+    <script src="../site-config.js"></script>
+    <script src="../script.js"></script>
+    <script type="module" src="nest-boxes.js"></script>
+  </body>
+</html>
