@@ -118,6 +118,7 @@ MAIN_NAV = [
     ("guides.html", "Guides"),
     ("laws.html", "Laws"),
     ("cost-calculator.html", "Costs"),
+    ("coop-lab/", "Coop Lab"),
 ]
 NAV_CTA = ("index.html#zip-lookup", "Check your ZIP")
 
@@ -158,6 +159,7 @@ FOOTER_LINKS = [
     ("laws.html", "Local laws"),
     ("breeds.html", "Breeds"),
     ("cost-calculator.html", "Costs"),
+    ("coop-lab/", "Coop Lab"),
     ("supplies.html", "Supplies"),
     ("checklist.html", "Starter checklist"),
     ("starter.html", "Starter (coming soon)"),
