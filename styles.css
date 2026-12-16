@@ -2240,4 +2240,5 @@ a.premium-forget {
 .pc-fit { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; font-size: 0.93rem; line-height: 1.45; }
 .pc-fit.is-good { background: #e9f3e3; }
 .pc-fit.is-bad { background: #fbe6e1; }
+.pc-more { margin: 0; font-weight: 600; }
 .pc-small { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }

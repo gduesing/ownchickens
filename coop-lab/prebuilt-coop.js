@@ -193,6 +193,22 @@ export function describe(d, parts) {
 /* 3D                                                                  */
 /* ------------------------------------------------------------------ */
 
+// Opens the builder with this coop, flock and yard already filled in.
+export function builderLink(d) {
+  const params = new URLSearchParams();
+  const zip = (d.city.zips || [])[0];
+  if (zip) {
+    params.set("zip", zip);
+    params.set("city", d.city.id);
+  }
+  Object.entries(d.ans).forEach(([k, v]) => params.set(`y${k}`, v));
+  params.set("hens", String(d.hens));
+  params.set("coop", d.coop);
+  params.set("run", d.run);
+  params.set("nests", String(d.nests));
+  return `${new URL("build-your-coop.html", import.meta.url).href}#${params}`;
+}
+
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -494,6 +510,11 @@ async function mount(box) {
   });
   panel.append(dl);
   panel.append(el("p", `pc-fit ${info.good ? "is-good" : "is-bad"}`, info.fit));
+  const more = el("p", "pc-more");
+  const link = el("a", "", "Change it in the coop builder");
+  link.href = builderLink(d);
+  more.append(link, document.createTextNode(" to try other sizes, parts or yard answers."));
+  panel.append(more);
   panel.append(el("p", "pc-small", "A starting point, not legal advice. Rules change, and HOAs, leases and county rules can add more. Check with the city before you build."));
   box.append(stage, panel);
 
