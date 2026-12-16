@@ -10,6 +10,7 @@ laws.html (between the city-cards markers). Then run:
 
 from __future__ import annotations
 
+import functools
 import json
 import re
 import os
@@ -83,8 +84,103 @@ def render_item(item: str) -> str:
     return "".join(parts)
 
 
-def city_page(rec: dict, all_recs: list[dict]) -> str:
+# The biggest lot the ready-made coop tries (coop-lab/prebuilt-coop.js).
+PREBUILT_MAX_LOT_SQFT = 150 * 291
+
+
+def coop_rules() -> dict[str, dict]:
+    """City id -> its entry in data/coop-rules.json, or {} when the file is missing."""
+    path = os.path.join(layout.ROOT_DIR, "data", "coop-rules.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return {c["id"]: c for c in json.load(fh)["cities"]}
+
+
+def allows_prebuilt(rules: dict | None) -> bool:
+    """True when the city allows hens on at least one lot the ready-made coop tries."""
+    if not rules:
+        return False
+    hens = rules.get("hens", {})
+    tiers = hens.get("tiers")
+    if not tiers:
+        return hens.get("max") != 0
+    return any(t["minSqft"] <= PREBUILT_MAX_LOT_SQFT and (t.get("hens") or t.get("perAcre")) for t in tiers)
+
+
+# Same pick as pickStarters() in zip-lookup.js: the usual four beginners,
+# filtered and ranked by the breed file's cold/heat scores for a climate.
+STARTER_IDS = ["rhode-island-red", "barred-rock", "buff-orpington", "australorp"]
+
+
+@functools.lru_cache(maxsize=1)
+def load_breeds() -> list[dict]:
+    path = os.path.join(layout.ROOT_DIR, "data", "breeds.js")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    return json.loads(text[text.index("["): text.rindex("]") + 1])
+
+
+def pick_starters(breeds: list[dict], band: str) -> list[dict]:
+    mode = band if band in ("hot", "cold") else "mixed"
+    by_id = {b["id"]: b for b in breeds}
+    starters = [by_id[i] for i in STARTER_IDS if i in by_id]
+    if mode in ("hot", "mixed"):
+        pool = [b for b in starters if int(b.get("heat") or 0) >= 2]
+    else:
+        pool = [b for b in starters if int(b.get("cold") or 0) >= 2]
+
+    def score(b: dict) -> int:
+        cold, heat = int(b.get("cold") or 0), int(b.get("heat") or 0)
+        if mode == "hot":
+            return heat * 10 + cold
+        if mode == "cold":
+            return cold * 10 + heat
+        return cold + heat
+
+    ranked = sorted(enumerate(pool), key=lambda row: (-score(row[1]), row[0]))
+    return [b for _, b in ranked[:3]]
+
+
+def suggested_breeds(breeds: list[dict]) -> list[dict]:
+    """The starter breeds the ZIP lookup suggests in every climate band.
+
+    City pages have no coordinates, so they show the breeds the lookup would
+    suggest whatever the climate. If the bands ever disagree, keep the ones
+    they share, or the mixed-climate pick when they share none."""
+    picks = [pick_starters(breeds, band) for band in ("hot", "mixed", "cold")]
+    shared = [b for b in picks[1] if all(b in p for p in picks)]
+    return shared or picks[1]
+
+
+def name_list(names: list[str]) -> str:
+    if len(names) < 2:
+        return "".join(names)
+    return f"{', '.join(names[:-1])} and {names[-1]}"
+
+
+def prebuilt_card(rec: dict, breeds: list[dict] | None = None) -> str:
+    picks = suggested_breeds(breeds if breeds is not None else load_breeds())
+    ids = ",".join(b["id"] for b in picks)
+    hens = (
+        f" The hens are {esc(name_list([b['name'] for b in picks]))}, the beginner breeds we suggest."
+        if picks
+        else ""
+    )
+    return f"""
+          <article class="guide-card" id="coop">
+            <h2>A coop that fits {esc(rec['city'])}'s rules</h2>
+            <p>A ready-made coop, run and flock sized to the limits above and set in a yard. The green area is where the city's distances allow a coop.{hens} Turn it, zoom in, or look inside.</p>
+            <div class="zip-prebuilt" data-prebuilt-coop="{esc(rec['id'])}" data-breeds="{esc(ids)}" aria-live="polite"></div>
+          </article>
+"""
+
+
+def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str:
     path = rec["page"]
+    show_coop = allows_prebuilt(rules)
     place = f"{rec['city']}, {rec['state']}"
     title = f"{place} Backyard Chicken Laws: Limits, Roosters, Permits | Own Chickens"
     checked = rec["sourceLastChecked"]
@@ -115,7 +211,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
       <section class="section guide-layout">
         <nav class="guide-nav" aria-label="On this page">
           <a href="#facts">Quick facts</a>
-          <a href="#before">Before you apply</a>
+{'          <a href="#coop">Ready-made coop</a>\n' if show_coop else ''}          <a href="#before">Before you apply</a>
           <a href="#rules">Key rules</a>
           <a href="#sources">Official sources</a>
           <a href="#correction">Report a correction</a>
@@ -132,7 +228,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
             </dl>
             <p class="callout">This applies inside {esc(rec['city'])} city limits. ZIP codes and mailing addresses can cross city lines, and nearby towns, villages, and counties have their own rules. HOA rules and leases can be stricter.</p>
           </article>
-
+{prebuilt_card(rec) if show_coop else ''}
           <article class="guide-card" id="before">
             <h2>Before you apply</h2>
             <ul>{lis(rec['prerequisites'])}
@@ -185,6 +281,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
         title=title,
         description=desc,
         main=main,
+        extra_scripts=('\n    <script type="module" src="../coop-lab/prebuilt-coop.js"></script>' if show_coop else ""),
         jsonlds=[
             breadcrumb([("Home", f"{SITE}/"), ("Local Laws", f"{SITE}/laws.html"), (f"{place}", url)]),
             article,
@@ -196,10 +293,11 @@ def main() -> None:
     with open(os.path.join(layout.ROOT_DIR, "data", "local-laws.json"), encoding="utf-8") as fh:
         recs = json.load(fh)
     os.makedirs(os.path.join(layout.ROOT_DIR, "laws"), exist_ok=True)
+    rules = coop_rules()
     for rec in recs:
         rec.setdefault("page", f"laws/{rec['id']}.html")
         with open(os.path.join(layout.ROOT_DIR, rec["page"]), "w", encoding="utf-8") as fh:
-            fh.write(city_page(rec, recs))
+            fh.write(city_page(rec, recs, rules.get(rec["id"])))
     print(f"Built {len(recs)} city pages")
     refresh_laws_cards(recs)
 

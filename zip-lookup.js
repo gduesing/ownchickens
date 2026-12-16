@@ -683,6 +683,7 @@
           <strong>${esc(coop.title)}</strong>
           <p>${coop.body}</p>
         </div>
+        ${rec.id ? `<div class="zip-prebuilt" data-prebuilt-coop="${esc(rec.id)}" data-breeds="${esc(breeds.map((b) => b.id).join(","))}" aria-live="polite"></div>` : ""}
         <p class="zip-starter-links"><a href="breeds.html">See all breeds</a><a href="housing.html">Housing guide</a></p>
         ${multi}
         ${coop.amazon ? DISCLOSURE_HTML : ""}

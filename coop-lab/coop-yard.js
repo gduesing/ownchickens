@@ -124,7 +124,7 @@ export function hensFor(city, lotSqft) {
 }
 
 // The numbers the yard is drawn from, with where each came from.
-function activeRules(state) {
+export function activeRules(state) {
   const c = state.city;
   const lot = LOTS[state.ans.lot];
   const lotSqft = lot.w * lot.d;
@@ -173,7 +173,7 @@ function rectDist(u, v, r) {
   return Math.hypot(du, dv);
 }
 
-function layout(ans) {
+export function layout(ans) {
   const lot = LOTS[ans.lot];
   const W = lot.w;
   const D = lot.d;
@@ -192,7 +192,7 @@ function layout(ans) {
   return { W, D, house, neighbors };
 }
 
-function zone(rules, lay) {
+export function zone(rules, lay) {
   const { W, D, house, neighbors } = lay;
   const side = rules.line.ft;
   const back = rules.rear ? rules.rear.ft : side;
@@ -222,7 +222,7 @@ function zone(rules, lay) {
 
 // Where the coop and run fit, preferring a spot with room around it and
 // close to the house. fp is the footprint size in feet: { l, w }.
-function place(grid, lay, fp) {
+export function place(grid, lay, fp) {
   const { W, D, house } = lay;
   const S = new Int32Array((W + 1) * (D + 1));
   for (let j = 0; j < D; j++) {
@@ -325,7 +325,7 @@ function nearest(r1, r2) {
   return { a: [u1, v1], b: [u2, v2], d: Math.hypot(u2 - u1, v2 - v1) };
 }
 
-function buildYard3D(view) {
+export function buildYard3D(view) {
   const { lay, grid, spot, rules, fpRect } = view;
   const { W, D, house, neighbors } = lay;
   const g = new THREE.Group();
