@@ -2,11 +2,13 @@
 // Pick a flock size, a coop and run, and the parts you want. The 3D coop
 // changes as you go, the Check tab says what works and what doesn't, and
 // "Play a day" shows the parts doing their jobs. Parts live in
-// builder-parts.js, so adding one is a single entry there.
+// builder-parts.js, so adding one is a single entry there. The "Your yard"
+// tab (coop-yard.js) sets the coop in a yard drawn from your city's rules.
 
-import { createLab, THREE, rand, mat, clockText, COLORS } from "./engine.js";
+import { createLab, THREE, rand, mat, clockText, COLORS, makeTree } from "./engine.js";
 import { makeHen, HEN_COLORS, updateHen, wanderIn, makeCoop, makeRun, makeEgg, makeOutletPost, setWatererLevel } from "./models.js";
 import { SETUP, PARTS, COOPS, RUNS, CLIMATES, RULES, nestsNeeded, setupChecks, gearSpots, costRange } from "./builder-parts.js";
+import { initYard } from "./coop-yard.js";
 
 const $ = (id) => document.getElementById(id);
 const SPACING = 0.75; // 9 inches of roost per hen
@@ -16,6 +18,14 @@ const SPACING = 0.75; // 9 inches of roost per hen
 /* ------------------------------------------------------------------ */
 
 const CONTROLS = [...SETUP.map((c) => ({ ...c })), ...PARTS.map((p) => ({ key: p.key, name: p.name, ...p.control }))];
+const HENS = CONTROLS.find((c) => c.key === "hens");
+const HENS_MAX = HENS.max;
+let yard = null;
+HENS.note = () => {
+  const cap = yard?.hensCap();
+  if (cap == null) return "";
+  return cap === 0 ? "Your city's rules don't allow hens on this lot." : `Your city allows up to ${cap} on this lot.`;
+};
 
 function readHash() {
   const params = new URLSearchParams(location.hash.slice(1));
@@ -35,6 +45,7 @@ function readHash() {
 
 function writeHash() {
   const params = new URLSearchParams();
+  yard?.writeParams(params);
   CONTROLS.forEach((c) => {
     const v = lab.values[c.key];
     params.set(c.key, c.type === "toggle" ? (v ? "1" : "0") : String(v));
@@ -47,6 +58,8 @@ function writeHash() {
   }
 }
 
+// read before the first build rewrites the address
+const START_PARAMS = new URLSearchParams(location.hash.slice(1));
 readHash();
 
 /* ------------------------------------------------------------------ */
@@ -57,9 +70,16 @@ const lab = createLab({
   env: "yard",
   hour: 13,
   clock: false,
+  trees: [],
   view: { target: [2.5, 2.6, 0], radius: 27, theta: 0.55, phi: 1.06, minRadius: 5 },
 });
 const { scene } = lab;
+
+// the usual trees around the coop, hidden while a yard is drawn
+const trees = new THREE.Group();
+[[-16, -14, 1.3], [16, -16, 1.1], [-22, 6, 1.2], [21, 9, 1.0], [2, -22, 1.4], [-6, 20, 0.9]].forEach(([x, z, s]) => trees.add(makeTree(x, z, s)));
+scene.add(trees);
+const VIEW0 = { maxRadius: lab.maxRadius, panLimit: lab.panLimit, far: lab.camera.far, fog: scene.fog ? [scene.fog.near, scene.fog.far] : null };
 
 const state = { built: [], coop: null, run: null, ctx: null, hens: [], eggs: [], playing: false, cutaway: true, bounds: null };
 
@@ -150,6 +170,7 @@ function build() {
   coop.setCutaway(state.cutaway);
   coop.setDoor(true);
   state.ctx = ctx;
+  updateYard();
   clearEggs();
   showChecks();
   showCost();
@@ -196,7 +217,55 @@ lab.onFrame((dt, t) => state.hens.forEach((h) => updateHen(h, dt, t, state.bound
 
 function allChecks() {
   const ctx = state.ctx;
-  return [...setupChecks(ctx), ...PARTS.flatMap((p) => p.check(ctx))];
+  return [...(yard ? yard.checks(ctx.v) : []), ...setupChecks(ctx), ...PARTS.flatMap((p) => p.check(ctx))];
+}
+
+/* ------------------------------------------------------------------ */
+/* Your yard                                                            */
+/* ------------------------------------------------------------------ */
+
+// The ground the coop, run and power post cover, in feet.
+function footprint() {
+  const v = lab.values;
+  const c = COOPS[v.coop];
+  const r = RUNS[v.run];
+  const half = Math.max(c.d, r.l ? r.d : 0) / 2 + 0.5;
+  return { x0: -c.w - (state.ctx?.needsPower ? 2.5 : 0.5), x1: r.l ? r.l + 0.5 : 3, z0: -half, z1: half };
+}
+
+function updateYard() {
+  if (!yard) return;
+  yard.update(footprint());
+  const on = yard.active;
+  trees.visible = !on;
+  const v = on ? yard.lotView() : null;
+  const extent = v ? v.extent : 0;
+  lab.maxRadius = v ? Math.max(VIEW0.maxRadius, v.radius * 1.6) : VIEW0.maxRadius;
+  lab.panLimit = v ? Math.max(VIEW0.panLimit, extent) : VIEW0.panLimit;
+  lab.camera.far = v ? Math.max(VIEW0.far, extent * 4) : VIEW0.far;
+  lab.camera.updateProjectionMatrix();
+  lab.ground.scale.setScalar(v ? Math.max(1, (extent * 1.6) / 90) : 1);
+  if (scene.fog && VIEW0.fog) {
+    scene.fog.near = v ? Math.max(VIEW0.fog[0], extent * 1.1) : VIEW0.fog[0];
+    scene.fog.far = v ? Math.max(VIEW0.fog[1], extent * 2.6) : VIEW0.fog[1];
+  }
+  $("yardViewBtn").hidden = !on;
+}
+
+function yardView() {
+  const v = yard?.lotView();
+  if (v) lab.flyTo(v);
+}
+
+// Keep the hen slider inside the local limit.
+function applyHenCap() {
+  const cap = yard?.hensCap();
+  const max = cap != null && cap >= 1 && cap < HENS_MAX ? cap : HENS_MAX;
+  HENS.max = max;
+  const input = document.querySelector('[data-ctl="hens"] input');
+  if (input) input.max = String(max);
+  if (lab.values.hens > max) lab.set("hens", max, false);
+  else lab.set("hens", lab.values.hens, false);
 }
 
 function showChecks() {
@@ -588,6 +657,20 @@ const STRUCT_PARTS = [
   { key: "run", name: "Run", text: () => (RUNS[lab.values.run].l ? `A fenced, wire-roofed yard. Plan on about 10 sq ft per hen. Yours is ${RUNS[lab.values.run].label}.` : "No run picked. A covered run keeps hens safe from hawks and dogs while you're away.") },
 ];
 
+yard = initYard({
+  lab,
+  onChange: (why) => {
+    const before = lab.values.hens;
+    applyHenCap();
+    build();
+    if (lab.values.hens !== before) buildHens();
+    if (why === "rules" && yard.active) {
+      yardView();
+      $("yardTip").hidden = false;
+    }
+  },
+});
+
 lab.start({
   steps: [],
   parts: [
@@ -637,10 +720,15 @@ lab.start({
   li.before(h);
 });
 
+$("yardViewBtn").addEventListener("click", yardView);
+
 build();
 buildHens();
 lab.setCutaway(true);
 idleHud();
+
+// a shared link can carry a ZIP and yard answers
+yard.readParams(START_PARAMS);
 
 // share link
 $("shareBtn").addEventListener("click", async () => {
