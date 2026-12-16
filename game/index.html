@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://ownchickens.goatcounter.com; font-src 'self'; connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Own Chicken Simulator: a backyard chicken game that follows your ZIP's real rules. Get a permit, build a coop, raise chicks, do the chores and sell your first dozen eggs." />
+    <meta name="theme-color" content="#2fa39a" />
+    <title>Own Chicken Simulator | Own Chickens</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="game.css" />
+    <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body class="ocs">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="ocs-top">
+      <a class="ocs-home" href="../index.html" aria-label="Own Chickens home">OC</a>
+      <h1 class="ocs-title">Own Chicken Simulator</h1>
+      <div class="ocs-hud" aria-label="Game status">
+        <span class="ocs-chip"><span id="hudDay">Day 1</span> <span id="hudClock" class="clock">7:00 AM</span></span>
+        <span class="ocs-chip money" id="hudMoney">$0 spent</span>
+        <span class="ocs-chip"><span aria-hidden="true">🥚</span> <span id="hudEggs">0</span><span class="sr-only"> eggs</span></span>
+        <button type="button" class="ocs-chip btn" data-act="menu" aria-label="Menu and achievements"><span aria-hidden="true">🏆</span> <span id="hudAch">0/18</span></button>
+      </div>
+    </header>
+    <main id="main" class="ocs-main">
+      <section class="ocs-stage" aria-label="Your backyard">
+        <canvas id="scene" class="ocs-canvas" role="img" aria-label="Your backyard, with the house, the brooder table, the coop and run, and a farm stand by the street"></canvas>
+        <div class="ocs-views" role="group" aria-label="Camera">
+          <button type="button" data-act="view" data-arg="yard">Yard</button>
+          <button type="button" data-act="view" data-arg="coop">Coop</button>
+          <button type="button" data-act="view" data-arg="brooder">Brooder</button>
+          <button type="button" data-act="view" data-arg="stand">Stand</button>
+        </div>
+        <div class="ocs-toasts" id="toasts" aria-live="polite"></div>
+      </section>
+      <section class="ocs-panel" aria-label="What to do next">
+        <nav class="ocs-steps" id="steps" aria-label="Steps"></nav>
+        <div class="ocs-step" id="step"><p class="ocs-loading">Loading the game…</p></div>
+      </section>
+    </main>
+    <div class="ocs-modal" id="modal" hidden>
+      <div class="ocs-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="ocs-dialog-head">
+          <h2 id="modalTitle">…</h2>
+          <button type="button" class="ocs-btn" id="modalClose" data-act="closeModal">Close</button>
+        </div>
+        <div class="ocs-dialog-body" id="modalBody"></div>
+      </div>
+    </div>
+    <noscript><p class="ocs-noscript">Own Chicken Simulator needs JavaScript to run.</p></noscript>
+    <script src="../site-config.js"></script>
+    <script src="../script.js"></script>
+    <script src="../data/cost-assumptions.js"></script>
+    <script src="data/permit-fees.js"></script>
+    <script src="data/game-prices.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

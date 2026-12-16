@@ -401,17 +401,22 @@ export function createWorld(canvas, opts = {}) {
   };
 
   /* ----- fixed camera, with a few set views ----- */
-  const view = { target: new THREE.Vector3(0, 2, 0), radius: 60, theta: 0.5, phi: 1.0 };
+  // fitW: the width in feet that must stay in view, so a tall phone screen
+  // backs the camera up instead of cutting off the sides.
+  const view = { target: new THREE.Vector3(0, 2, 0), radius: 60, theta: 0.5, phi: 1.0, fitW: 0 };
   function applyView() {
     const s = Math.sin(view.phi);
-    camera.position.set(view.target.x + view.radius * s * Math.sin(view.theta), view.target.y + view.radius * Math.cos(view.phi), view.target.z + view.radius * s * Math.cos(view.theta));
+    const halfH = Math.tan((camera.fov * Math.PI) / 360);
+    const need = view.fitW ? view.fitW / 2 / Math.max(0.05, halfH * camera.aspect) : 0;
+    const radius = Math.max(view.radius, need);
+    camera.position.set(view.target.x + radius * s * Math.sin(view.theta), view.target.y + radius * Math.cos(view.phi), view.target.z + radius * s * Math.cos(view.theta));
     camera.lookAt(view.target);
   }
   world.setView = (v, seconds = 0.8) => {
-    const from = { target: view.target.clone(), radius: view.radius, theta: view.theta, phi: view.phi };
-    const to = { target: new THREE.Vector3(...v.target), radius: v.radius, theta: v.theta ?? from.theta, phi: v.phi ?? from.phi };
+    const from = { target: view.target.clone(), radius: view.radius, theta: view.theta, phi: view.phi, fitW: view.fitW };
+    const to = { target: new THREE.Vector3(...v.target), radius: v.radius, theta: v.theta ?? from.theta, phi: v.phi ?? from.phi, fitW: v.fitW ?? 0 };
     if (!seconds) {
-      Object.assign(view, { target: to.target, radius: to.radius, theta: to.theta, phi: to.phi });
+      Object.assign(view, { target: to.target, radius: to.radius, theta: to.theta, phi: to.phi, fitW: to.fitW });
       applyView();
       ticker.invalidate();
       return Promise.resolve();
@@ -421,6 +426,7 @@ export function createWorld(canvas, opts = {}) {
       view.radius = from.radius + (to.radius - from.radius) * k;
       view.theta = lerpAngle(from.theta, to.theta, k);
       view.phi = from.phi + (to.phi - from.phi) * k;
+      view.fitW = from.fitW + (to.fitW - from.fitW) * k;
       applyView();
     });
   };
@@ -435,6 +441,7 @@ export function createWorld(canvas, opts = {}) {
     // keep the whole yard in view on a tall phone screen
     camera.fov = w / h < 0.9 ? 52 : 40;
     camera.updateProjectionMatrix();
+    applyView();
     ticker.invalidate();
   }
   world.resize = resize;

@@ -6,7 +6,7 @@ import { dayOf } from "./util.js";
 export const ACHIEVEMENTS = [
   { id: "rules", icon: "📍", name: "Know the rules", text: "Looked up what your ZIP allows." },
   { id: "practice", icon: "🧪", name: "Practice run", text: "Started a practice yard where hens aren't allowed." },
-  { id: "permit", icon: "📝", name: "Permit approved", text: "Got your permit, or found you don't need one." },
+  { id: "permit", icon: "📝", name: "Paperwork done", text: "Got your permit, or checked that you don't need one." },
   { id: "legal", icon: "📏", name: "Legal spot", text: "Designed a coop that fits your yard's rules." },
   { id: "built", icon: "🔨", name: "Coop built", text: "Finished the coop." },
   { id: "budget", icon: "💵", name: "Set a budget", text: "Decided what you can spend." },

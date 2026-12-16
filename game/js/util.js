@@ -35,5 +35,5 @@ export const dayPart = (hours) => {
   if (h >= 17 && h < 21) return "evening";
   return "night";
 };
-// The next morning at 6, in game hours.
-export const nextMorning = (hours) => (dayOf(hours) - 1) * 24 + 24 + 6;
+// The next 6 AM, in game hours (today's if it's still before 6).
+export const nextMorning = (hours) => (dayOf(hours) - 1) * 24 + (hourOf(hours) < 6 ? 6 : 30);
