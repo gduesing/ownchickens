@@ -173,6 +173,11 @@ FOOTER_NOTE = (
     "city or county before buying birds or building a coop."
 )
 
+# External donation link. Not a site page, so it is not in FOOTER_LINKS
+# (those are filtered with target_exists and would be dropped).
+COFFEE_HREF = "https://buymeacoffee.com/driftlessworks"
+COFFEE_LABEL = "Buy me a coffee"
+
 
 def esc(value: str) -> str:
     return html.escape(value, quote=True)
@@ -225,9 +230,14 @@ def footer(current: str, prefix: str = "") -> str:
         for href, label in FOOTER_LINKS
         if target_exists(href)
     )
+    coffee = (
+        f'<a href="{esc(COFFEE_HREF)}" target="_blank" rel="noopener noreferrer">'
+        f'<span aria-hidden="true">☕</span> {esc(COFFEE_LABEL)}</a>'
+    )
     return f"""<footer class="site-footer site-footer-slim">
       <nav aria-label="Footer">
           {links}
+          {coffee}
       </nav>
       <p>{esc(FOOTER_NOTE)}</p>
     </footer>"""
