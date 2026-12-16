@@ -747,3 +747,78 @@ export function makeGhostHen(color = 0xd9a777, opacity = 0.2) {
   h.userData.ghost = true;
   return h;
 }
+
+/* ------------------------------------------------------------------ */
+/* Extra coop gear, used by the coop builder                          */
+/* ------------------------------------------------------------------ */
+
+// An automatic door kit: a motor box above the pop door and two side rails.
+// x, y, z is the middle of the door opening on the outside of the wall; the
+// door slides up between the rails. Faces +x.
+export function makeAutoDoorKit(doorH = 1.3, doorW = 1.2) {
+  const g = new THREE.Group();
+  const railH = doorH * 2 + 0.1;
+  [-1, 1].forEach((s) => g.add(box(0.1, railH, 0.08, 0x8f8b82, 0.05, railH / 2 - doorH / 2, s * (doorW / 2 + 0.04))));
+  const motor = box(0.32, 0.42, doorW + 0.3, 0x3d3f3c, 0.14, doorH * 1.5 + 0.3, 0);
+  g.add(motor);
+  // a little status light on the front of the motor box
+  const led = new THREE.Mesh(new THREE.IcosahedronGeometry(0.04, 0), ownMat(0x6ccf6a, { emissive: 0x3fbf3a, emissiveIntensity: 0.8 }));
+  led.position.set(0.31, doorH * 1.5 + 0.38, doorW / 2 - 0.1);
+  g.add(led);
+  // a small solar panel tilted on top
+  const panel = box(0.5, 0.04, 0.7, 0x24324a, 0.2, doorH * 1.5 + 0.62, 0);
+  panel.rotation.z = 0.5;
+  g.add(panel);
+  g.userData = { motor, led };
+  return g;
+}
+
+// A flat radiant panel heater for a coop wall. Faces +x.
+export function makePanelHeater() {
+  const g = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 1.05), ownMat(0xcfc9bb, { emissive: 0xff6a2a, emissiveIntensity: 0 }));
+  face.castShadow = true;
+  g.add(face);
+  g.add(box(0.1, 0.08, 1.1, 0x6b6860, 0.01, 0.78, 0));
+  g.add(box(0.1, 0.08, 1.1, 0x6b6860, 0.01, -0.78, 0));
+  g.userData = { face };
+  return g;
+}
+
+export function setHeater(h, on) {
+  h.userData.face.material.emissiveIntensity = on ? 0.55 : 0;
+}
+
+// A treadle feeder: a hopper with a step plate that opens the lid. Faces +z.
+export function makeTreadleFeeder() {
+  const g = new THREE.Group();
+  g.add(box(1.0, 1.3, 0.9, 0x9fa3a0, 0, 0.85, -0.1, { metalness: 0.4, roughness: 0.5 }));
+  g.add(box(1.04, 0.08, 0.94, 0x7d817e, 0, 1.54, -0.1));
+  const trough = box(0.9, 0.18, 0.35, 0x8a8e8b, 0, 0.3, 0.45);
+  g.add(trough);
+  const feed = box(0.8, 0.04, 0.28, COLORS.feed, 0, 0.4, 0.45);
+  g.add(feed);
+  const lid = box(0.92, 0.04, 0.38, 0x8a8e8b, 0, 0.44, 0.45);
+  g.add(lid);
+  g.add(box(0.9, 0.05, 0.6, 0x8a8e8b, 0, 0.06, 1.0));
+  [-0.42, 0.42].forEach((x) => g.add(box(0.05, 0.5, 0.05, 0x6f736f, x, 0.25, 0.7)));
+  g.userData = { lid, feed };
+  return g;
+}
+
+// A weatherproof outlet on a short post, with a cord running toward the coop.
+export function makeOutletPost(to) {
+  const g = new THREE.Group();
+  g.add(box(0.25, 2.2, 0.25, COLORS.woodDark, 0, 1.1, 0));
+  g.add(box(0.32, 0.45, 0.2, 0x3b5a7a, 0, 1.7, 0.2));
+  g.add(box(0.2, 0.12, 0.04, 0xe6e2d6, 0, 1.75, 0.31));
+  if (to) {
+    const end = to.clone();
+    const mid = new THREE.Vector3(end.x / 2, 0.05, end.z / 2);
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.55, 0.25), new THREE.Vector3(0, 0.08, 0.35), mid, new THREE.Vector3(end.x, 0.08, end.z), end]);
+    const cord = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.035, 6, false), mat(0x2b2b2b));
+    cord.castShadow = true;
+    g.add(cord);
+  }
+  return g;
+}

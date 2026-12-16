@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://ownchickens.goatcounter.com; font-src 'self'; connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="description" content="Coop Lab coop builder: design your ideal chicken coop in 3D. Pick a coop and run, add nest boxes, a light, an automatic door, a waterer, a feeder and a heater, and see what works for your flock." />
+    <title>Build Your Coop | Coop Lab | Own Chickens</title>
+    <link rel="canonical" href="https://ownchickens.com/coop-lab/build-your-coop.html" />
+    <meta property="og:site_name" content="Own Chickens" />
+    <meta property="og:title" content="Build Your Coop | Coop Lab | Own Chickens" />
+    <meta property="og:description" content="Coop Lab coop builder: design your ideal chicken coop in 3D. Pick a coop and run, add nest boxes, a light, an automatic door, a waterer, a feeder and a heater, and see what works for your flock." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://ownchickens.com/coop-lab/build-your-coop.html" />
+    <meta property="og:image" content="https://ownchickens.com/assets/backyard-coop-hero-1200.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="600" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Build Your Coop | Coop Lab | Own Chickens" />
+    <meta name="twitter:description" content="Coop Lab coop builder: design your ideal chicken coop in 3D. Pick a coop and run, add nest boxes, a light, an automatic door, a waterer, a feeder and a heater, and see what works for your flock." />
+    <meta name="twitter:image" content="https://ownchickens.com/assets/backyard-coop-hero-1200.jpg" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="lab.css" />
+      <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body class="lab-body lab-builder">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" aria-label="Primary">
+      <a class="brand" href="../index.html" aria-label="Own Chickens home">
+        <span class="brand-mark" aria-hidden="true">OC</span>
+        <span>Own Chickens</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="../guides.html">Guides</a>
+        <a href="../laws.html">Laws</a>
+        <a href="../cost-calculator.html">Costs</a>
+        <a href="../coop-lab/">Coop Lab</a>
+        <a href="../index.html#zip-lookup" class="nav-cta">Check your ZIP</a>
+      </nav>
+    </header>
+
+    <main id="main" class="lab-main">
+      <section class="lab-intro" aria-labelledby="builderTitle">
+        <p class="lab-crumbs"><a href="index.html">Coop Lab</a> <span aria-hidden="true">/</span> Coop builder</p>
+        <h1 id="builderTitle">Build your coop</h1>
+        <p class="lab-lede">Pick your flock, your coop and the parts you want. The coop changes as you go, the Check tab tells you what works for your hens, and you can play a winter or summer day to watch every part do its job.</p>
+      </section>
+
+      <section class="lab-app" id="lab" aria-label="Coop builder">
+        <div class="lab-stage" id="labStage">
+          <canvas id="labCanvas" aria-label="3D view of the coop you are building. Use the Build tab to change it." role="img"></canvas>
+          <div class="lab-hud" aria-hidden="true">
+            <span class="lab-clock" id="labClock"></span>
+            <span class="lab-hens" id="labHens" hidden></span>
+          </div>
+          <div class="lab-toast" id="labToast" role="status" aria-live="polite"></div>
+          <div class="lab-stage-tools">
+            <button class="lab-chip" type="button" id="cutawayBtn" aria-pressed="false" hidden>Cutaway</button>
+            <button class="lab-chip" type="button" id="viewBtn">Reset view</button>
+          </div>
+          <p class="lab-help" id="labHelp">Drag to turn · Scroll or pinch to zoom · Right-drag or WASD to move · Click a part to read about it</p>
+          <div class="lab-fallback" id="labFallback" hidden>
+            <p><strong>Your browser couldn't start the 3D view.</strong> Turning on hardware acceleration or trying another browser usually fixes it. The Build, Check and Cost tabs still work.</p>
+          </div>
+        </div>
+
+        <aside class="lab-panel" aria-label="Builder panel">
+          <div class="lab-tabs" role="tablist" aria-label="Builder sections">
+            <button role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true">Build</button>
+            <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
+            <button role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false" tabindex="-1">Parts</button>
+            <button role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="false" tabindex="-1">Cost</button>
+          </div>
+
+          <div class="lab-tabpanels">
+            <div role="tabpanel" id="panel-build" aria-labelledby="tab-build" tabindex="0">
+              <ul class="lab-defenses lab-ctl-list" id="controlList"></ul>
+            </div>
+
+            <div role="tabpanel" id="panel-check" aria-labelledby="tab-check" tabindex="0" hidden>
+              <div class="lab-progress">
+                <span>Your coop</span>
+                <strong id="checkCount"></strong>
+              </div>
+              <p class="lab-check-summary" id="checkSummary" aria-live="polite"></p>
+              <ul class="lab-checks" id="checkList"></ul>
+              <p class="lab-small">Rules of thumb from our <a href="../housing.html">housing guide</a> and <a href="../care.html">daily care guide</a>. Your breed, climate and local rules matter too.</p>
+              <ol class="lab-steps" id="stepList" hidden></ol>
+              <span id="stepCount" hidden></span>
+            </div>
+
+            <div role="tabpanel" id="panel-parts" aria-labelledby="tab-parts" tabindex="0" hidden>
+              <p class="lab-small">Pick a part to fly to it, or click it in the 3D view.</p>
+              <div class="lab-part-detail" id="partDetail">
+                <h3>Pick a part</h3>
+                <p>Every part of a coop has a job. Turn the ones you want on or off in the Build tab.</p>
+              </div>
+              <ul class="lab-parts" id="partList"></ul>
+            </div>
+
+            <div role="tabpanel" id="panel-cost" aria-labelledby="tab-cost" tabindex="0" hidden>
+              <div class="lab-progress">
+                <span>Rough setup cost</span>
+                <strong id="costTotal"></strong>
+              </div>
+              <p class="lab-small" id="costLabel">Estimates only: typical range, check local prices.</p>
+              <ul class="lab-cost" id="costList"></ul>
+              <p class="lab-small">Ranges come from our <a href="../cost-calculator.html">cost calculator</a>, which adds feed, bedding and the first year. Our <a href="../supplies.html">starter supplies list</a> covers what to buy first.</p>
+              <div class="lab-share">
+                <button class="button secondary-dark" type="button" id="shareBtn">Copy a link to this coop</button>
+                <p class="lab-small" id="shareStatus" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <h2 class="lab-controls-title">Your coop at a glance</h2>
+            <dl class="lab-readout" id="labReadout" hidden></dl>
+            <div class="lab-play-row" id="actionRow"></div>
+            <ol class="lab-log" id="labLog" aria-label="What happened" aria-live="polite"></ol>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section lab-notes" aria-labelledby="notesTitle">
+        <div class="section-heading">
+          <p class="eyebrow">How to use it</p>
+          <h2 id="notesTitle">Start with the flock, then add parts</h2>
+        </div>
+        <div class="lab-notes-grid">
+          <p>Set how many hens you want and how cold your winters get first. Coop and run size, roost length and nest boxes all follow from the number of hens, and the climate decides whether you need a heated water base or would ever want a heater.</p>
+          <p>Most coops don't need heat or extra light. What every coop needs is dry bedding, vents up high, a door that's closed every night, clean water and a nest box for every 3 to 4 hens. Our <a href="../housing.html">housing guide</a> covers sizes and layouts, and the other <a href="index.html">Coop Lab lessons</a> show why each part matters.</p>
+        </div>
+        <p class="lab-next">
+          <a class="button primary" href="walk-around-a-coop.html">Lesson: Walk around a coop</a>
+          <a class="button secondary-dark" href="index.html">All Coop Lab lessons</a>
+        </p>
+      </section>
+    </main>
+
+
+    <footer class="site-footer site-footer-slim">
+      <nav aria-label="Footer">
+          <a href="../guides.html">Guides</a>
+          <a href="../laws.html">Local laws</a>
+          <a href="../breeds.html">Breeds</a>
+          <a href="../cost-calculator.html">Costs</a>
+          <a href="../coop-lab/">Coop Lab</a>
+          <a href="../supplies.html">Supplies</a>
+          <a href="../checklist.html">Starter checklist</a>
+          <a href="../starter.html">Starter (coming soon)</a>
+          <a href="../reviews/">Buying guides</a>
+          <a href="../blog/">Blog</a>
+          <a href="../privacy.html">Privacy</a>
+      </nav>
+      <p>Own Chickens is an educational starting point. Always verify current rules with your city or county before buying birds or building a coop.</p>
+    </footer>
+    <script src="../site-config.js"></script>
+    <script src="../script.js"></script>
+    <script src="../data/cost-assumptions.js"></script>
+    <script type="module" src="coop-builder.js"></script>
+  </body>
+</html>
