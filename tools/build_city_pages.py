@@ -83,8 +83,43 @@ def render_item(item: str) -> str:
     return "".join(parts)
 
 
-def city_page(rec: dict, all_recs: list[dict]) -> str:
+# The biggest lot the ready-made coop tries (coop-lab/prebuilt-coop.js).
+PREBUILT_MAX_LOT_SQFT = 150 * 291
+
+
+def coop_rules() -> dict[str, dict]:
+    """City id -> its entry in data/coop-rules.json, or {} when the file is missing."""
+    path = os.path.join(layout.ROOT_DIR, "data", "coop-rules.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return {c["id"]: c for c in json.load(fh)["cities"]}
+
+
+def allows_prebuilt(rules: dict | None) -> bool:
+    """True when the city allows hens on at least one lot the ready-made coop tries."""
+    if not rules:
+        return False
+    hens = rules.get("hens", {})
+    tiers = hens.get("tiers")
+    if not tiers:
+        return hens.get("max") != 0
+    return any(t["minSqft"] <= PREBUILT_MAX_LOT_SQFT and (t.get("hens") or t.get("perAcre")) for t in tiers)
+
+
+def prebuilt_card(rec: dict) -> str:
+    return f"""
+          <article class="guide-card" id="coop">
+            <h2>A coop that fits {esc(rec['city'])}'s rules</h2>
+            <p>A ready-made coop, run and flock sized to the limits above and set in a yard. The green area is where the city's distances allow a coop. Turn it, zoom in, or look inside.</p>
+            <div class="zip-prebuilt" data-prebuilt-coop="{esc(rec['id'])}" aria-live="polite"></div>
+          </article>
+"""
+
+
+def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str:
     path = rec["page"]
+    show_coop = allows_prebuilt(rules)
     place = f"{rec['city']}, {rec['state']}"
     title = f"{place} Backyard Chicken Laws: Limits, Roosters, Permits | Own Chickens"
     checked = rec["sourceLastChecked"]
@@ -115,7 +150,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
       <section class="section guide-layout">
         <nav class="guide-nav" aria-label="On this page">
           <a href="#facts">Quick facts</a>
-          <a href="#before">Before you apply</a>
+{'          <a href="#coop">Ready-made coop</a>\n' if show_coop else ''}          <a href="#before">Before you apply</a>
           <a href="#rules">Key rules</a>
           <a href="#sources">Official sources</a>
           <a href="#correction">Report a correction</a>
@@ -132,7 +167,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
             </dl>
             <p class="callout">This applies inside {esc(rec['city'])} city limits. ZIP codes and mailing addresses can cross city lines, and nearby towns, villages, and counties have their own rules. HOA rules and leases can be stricter.</p>
           </article>
-
+{prebuilt_card(rec) if show_coop else ''}
           <article class="guide-card" id="before">
             <h2>Before you apply</h2>
             <ul>{lis(rec['prerequisites'])}
@@ -185,6 +220,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
         title=title,
         description=desc,
         main=main,
+        extra_scripts=('\n    <script type="module" src="../coop-lab/prebuilt-coop.js"></script>' if show_coop else ""),
         jsonlds=[
             breadcrumb([("Home", f"{SITE}/"), ("Local Laws", f"{SITE}/laws.html"), (f"{place}", url)]),
             article,
@@ -196,10 +232,11 @@ def main() -> None:
     with open(os.path.join(layout.ROOT_DIR, "data", "local-laws.json"), encoding="utf-8") as fh:
         recs = json.load(fh)
     os.makedirs(os.path.join(layout.ROOT_DIR, "laws"), exist_ok=True)
+    rules = coop_rules()
     for rec in recs:
         rec.setdefault("page", f"laws/{rec['id']}.html")
         with open(os.path.join(layout.ROOT_DIR, rec["page"]), "w", encoding="utf-8") as fh:
-            fh.write(city_page(rec, recs))
+            fh.write(city_page(rec, recs, rules.get(rec["id"])))
     print(f"Built {len(recs)} city pages")
     refresh_laws_cards(recs)
 
