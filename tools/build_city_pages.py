@@ -10,6 +10,7 @@ laws.html (between the city-cards markers). Then run:
 
 from __future__ import annotations
 
+import functools
 import json
 import re
 import os
@@ -107,12 +108,72 @@ def allows_prebuilt(rules: dict | None) -> bool:
     return any(t["minSqft"] <= PREBUILT_MAX_LOT_SQFT and (t.get("hens") or t.get("perAcre")) for t in tiers)
 
 
-def prebuilt_card(rec: dict) -> str:
+# Same pick as pickStarters() in zip-lookup.js: the usual four beginners,
+# filtered and ranked by the breed file's cold/heat scores for a climate.
+STARTER_IDS = ["rhode-island-red", "barred-rock", "buff-orpington", "australorp"]
+
+
+@functools.lru_cache(maxsize=1)
+def load_breeds() -> list[dict]:
+    path = os.path.join(layout.ROOT_DIR, "data", "breeds.js")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    return json.loads(text[text.index("["): text.rindex("]") + 1])
+
+
+def pick_starters(breeds: list[dict], band: str) -> list[dict]:
+    mode = band if band in ("hot", "cold") else "mixed"
+    by_id = {b["id"]: b for b in breeds}
+    starters = [by_id[i] for i in STARTER_IDS if i in by_id]
+    if mode in ("hot", "mixed"):
+        pool = [b for b in starters if int(b.get("heat") or 0) >= 2]
+    else:
+        pool = [b for b in starters if int(b.get("cold") or 0) >= 2]
+
+    def score(b: dict) -> int:
+        cold, heat = int(b.get("cold") or 0), int(b.get("heat") or 0)
+        if mode == "hot":
+            return heat * 10 + cold
+        if mode == "cold":
+            return cold * 10 + heat
+        return cold + heat
+
+    ranked = sorted(enumerate(pool), key=lambda row: (-score(row[1]), row[0]))
+    return [b for _, b in ranked[:3]]
+
+
+def suggested_breeds(breeds: list[dict]) -> list[dict]:
+    """The starter breeds the ZIP lookup suggests in every climate band.
+
+    City pages have no coordinates, so they show the breeds the lookup would
+    suggest whatever the climate. If the bands ever disagree, keep the ones
+    they share, or the mixed-climate pick when they share none."""
+    picks = [pick_starters(breeds, band) for band in ("hot", "mixed", "cold")]
+    shared = [b for b in picks[1] if all(b in p for p in picks)]
+    return shared or picks[1]
+
+
+def name_list(names: list[str]) -> str:
+    if len(names) < 2:
+        return "".join(names)
+    return f"{', '.join(names[:-1])} and {names[-1]}"
+
+
+def prebuilt_card(rec: dict, breeds: list[dict] | None = None) -> str:
+    picks = suggested_breeds(breeds if breeds is not None else load_breeds())
+    ids = ",".join(b["id"] for b in picks)
+    hens = (
+        f" The hens are {esc(name_list([b['name'] for b in picks]))}, the beginner breeds we suggest."
+        if picks
+        else ""
+    )
     return f"""
           <article class="guide-card" id="coop">
             <h2>A coop that fits {esc(rec['city'])}'s rules</h2>
-            <p>A ready-made coop, run and flock sized to the limits above and set in a yard. The green area is where the city's distances allow a coop. Turn it, zoom in, or look inside.</p>
-            <div class="zip-prebuilt" data-prebuilt-coop="{esc(rec['id'])}" aria-live="polite"></div>
+            <p>A ready-made coop, run and flock sized to the limits above and set in a yard. The green area is where the city's distances allow a coop.{hens} Turn it, zoom in, or look inside.</p>
+            <div class="zip-prebuilt" data-prebuilt-coop="{esc(rec['id'])}" data-breeds="{esc(ids)}" aria-live="polite"></div>
           </article>
 """
 

@@ -20,6 +20,32 @@ const MAX_HENS = 12; // the biggest coop here holds 12
 const NO_CAP_HENS = 6; // when a city sets no number
 const ANSWERS = { house: "front", gap: "typical", rent: "own" };
 
+// How each suggested breed looks in 3D. The ZIP lookup and city pages pass
+// the breeds they suggest (ids from data/breeds.js) in data-breeds, and the
+// flock is drawn as those breeds. Names match data/breeds.js.
+export const BREED_LOOKS = {
+  "rhode-island-red": { name: "Rhode Island Red", body: 0x7e2a17, wing: 0x6a2112, tail: 0x1d2420, legs: 0xd9a531, comb: 1.15 },
+  "barred-rock": { name: "Barred Plymouth Rock", body: 0x55565a, barred: [0x1f2022, 0xe9e6dc], legs: 0xe2b43a, comb: 1 },
+  australorp: { name: "Black Australorp", body: 0x141716, sheen: 0x10261a, legs: 0x3b3d3f, comb: 1.1 },
+  "buff-orpington": { name: "Buff Orpington", body: 0xd6a04f, wing: 0xc99343, tail: 0xc28a3c, legs: 0xead2bd, comb: 0.9, size: 1.14 },
+};
+// Used when a box doesn't say: the beginner breeds the ZIP lookup suggests.
+const DEFAULT_BREEDS = ["rhode-island-red", "barred-rock", "australorp"];
+
+export function breedsFrom(attr) {
+  const ids = String(attr || "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter((x) => BREED_LOOKS[x]);
+  return ids.length ? [...new Set(ids)] : DEFAULT_BREEDS;
+}
+
+function breedName(id) {
+  const list = typeof window !== "undefined" ? window.OWN_CHICKENS_BREEDS : null;
+  const b = Array.isArray(list) ? list.find((x) => x.id === id) : null;
+  return b?.name || BREED_LOOKS[id]?.name || id;
+}
+
 let dataPromise = null;
 let libsPromise = null;
 
@@ -89,7 +115,7 @@ export function designFor(city, data, libs) {
       const r = RUNS[run];
       const fp = footprint(c, r);
       const spot = yard.place(grid, lay, { l: fp.x1 - fp.x0, w: fp.z1 - fp.z0 });
-      const d = { city, lot, ans, rules, cap, want, hens, coop, run, nests: nestsNeeded(hens), fp, lay, grid, spot };
+      const d = { city, lot, ans, rules, cap, want, hens, coop, run, nests: nestsNeeded(hens), fp, lay, grid, spot, breeds: DEFAULT_BREEDS };
       if (spot) return d;
       if (!last || last.lot !== lot) last = d;
     }
@@ -154,6 +180,7 @@ export function describe(d, parts) {
   const roostFt = Math.round(roostIn(c) / 12);
   const specs = [
     ["Flock", flock],
+    ["Breeds shown", `${andList(d.breeds.map(breedName))}, the beginner breeds we suggest for ${city}.`],
     ["Coop", `${sizeText(c.w, c.d)} on 2 ft legs, about ${((c.w * c.d) / d.hens).toFixed(1).replace(/\.0$/, "")} sq ft and ${Math.floor(roostIn(c) / d.hens)} inches of roost per hen (${roostFt} ft of roost).`],
     ["Nest boxes", `${d.nests}, one for every 3 to 4 hens.`],
     ["Run", `${sizeText(r.l, r.d)} with a wire roof, about ${Math.round((r.l * r.d) / d.hens)} sq ft per hen.`],
@@ -192,6 +219,44 @@ export function describe(d, parts) {
 /* ------------------------------------------------------------------ */
 /* 3D                                                                  */
 /* ------------------------------------------------------------------ */
+
+// Paint a hen as one breed. makeHen shares materials between hens of one
+// color, so each hen gets its own here.
+const barTextures = new Map();
+function barTexture(engine, [dark, light]) {
+  const key = `${dark}-${light}`;
+  if (!barTextures.has(key)) {
+    const hex = (n) => `#${n.toString(16).padStart(6, "0")}`;
+    const t = engine.canvasTexture(16, 64, (g, w, h) => {
+      g.fillStyle = hex(light);
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = hex(dark);
+      for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 4.5);
+    });
+    t.repeat.set(1, 5);
+    barTextures.set(key, t);
+  }
+  return barTextures.get(key);
+}
+
+export function dressHen(h, look, libs) {
+  const { engine } = libs;
+  const u = h.userData;
+  const feather = (color) => {
+    if (look.barred) return engine.ownMat(0xffffff, { map: barTexture(engine, look.barred) });
+    return engine.ownMat(color, look.sheen ? { emissive: look.sheen, roughness: 0.55, metalness: 0.15 } : {});
+  };
+  u.torso.material = feather(look.body);
+  u.tail.material = feather(look.tail ?? look.body);
+  u.wings.forEach((w) => w.pivot.children.forEach((m) => (m.material = feather(look.wing ?? look.body))));
+  const headShape = u.head.children[0];
+  if (headShape) headShape.material = feather(look.body);
+  const legMat = engine.mat(look.legs);
+  u.legs.forEach((l) => (l.material = legMat));
+  if (look.size) u.body.scale.setScalar(look.size);
+  u.color = look.body;
+  u.breed = look.name;
+}
 
 // Opens the builder with this coop, flock and yard already filled in.
 export function builderLink(d) {
@@ -271,7 +336,9 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
   const bounds = run.bounds;
   const hens = [];
   for (let i = 0; i < d.hens; i++) {
-    const h = models.makeHen(models.HEN_COLORS[i % models.HEN_COLORS.length]);
+    const look = BREED_LOOKS[d.breeds[i % d.breeds.length]];
+    const h = models.makeHen(look.body, { comb: look.comb });
+    dressHen(h, look, libs);
     h.position.set(engine.rand(bounds.x0 + 1, bounds.x1), 0, engine.rand(bounds.z0, bounds.z1));
     h.rotation.y = engine.rand(0, 6);
     models.wanderIn(h, bounds);
@@ -477,6 +544,7 @@ async function mount(box) {
     box.hidden = true;
     return;
   }
+  d.breeds = breedsFrom(box.getAttribute("data-breeds"));
   const info = describe(d, libs.parts);
 
   box.classList.add("prebuilt-coop");
@@ -484,7 +552,7 @@ async function mount(box) {
   const stage = el("div", "pc-stage");
   const canvas = el("canvas");
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", `3D view of a ready-made coop for ${city.city}: ${info.title}, placed in a yard where ${whose(city.city)} rules allow it.`);
+  canvas.setAttribute("aria-label", `3D view of a ready-made coop for ${city.city}: ${info.title}, placed in a yard where ${whose(city.city)} rules allow it. The hens are ${andList(d.breeds.map(breedName))}.`);
   const tools = el("div", "pc-tools");
   const yardBtn = el("button", "pc-chip", "Yard view");
   const coopBtn = el("button", "pc-chip", "Coop view");
