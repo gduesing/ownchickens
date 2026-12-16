@@ -97,6 +97,7 @@
     },
     KS: {
       ag: { label: "Kansas Department of Agriculture: Division of Animal Health", href: "https://agriculture.ks.gov/divisions-programs/division-of-animal-health", detail: "State poultry disease control, NPIP and avian influenza guidance." },
+      ag2: { label: "Kansas Department of Agriculture: Premises Identification Number", href: "https://www.agriculture.ks.gov/divisions-programs/division-of-animal-health/pin-page", detail: "A premises ID is voluntary in Kansas and free. The page lists backyard producers and poultry facilities among the locations that can register." },
       ext: { label: "K-State Research and Extension local offices", href: "https://extension.k-state.edu/about/statewide-locations/" },
     },
     KY: {
@@ -143,6 +144,7 @@
     },
     NE: {
       ag: { label: "Nebraska Department of Agriculture: Animal and Plant Health Protection", href: "https://nda.nebraska.gov/animal/", detail: "State poultry health, NPIP and avian influenza reporting." },
+      ag2: { label: "Nebraska Department of Agriculture: premises identification", href: "https://nda.nebraska.gov/adt/premises", detail: "State premises ID registration for animal locations. The opened page does not say whether a backyard flock must register." },
       ext: { label: "Nebraska Extension (UNL) county offices", href: "https://epd.unl.edu/" },
     },
     NV: {
