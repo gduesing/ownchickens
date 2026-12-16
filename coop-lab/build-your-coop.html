@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://ownchickens.goatcounter.com; font-src 'self'; connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-    <meta name="description" content="Coop Lab coop builder: design your ideal chicken coop in 3D. Pick a coop and run, add nest boxes, a light, an automatic door, a waterer, a feeder and a heater, and see what works for your flock." />
+    <meta name="description" content="Coop Lab coop builder: design your ideal chicken coop in 3D. Enter your ZIP to see your city's hen limit and where a coop can go in your yard, then pick a coop, run and parts and see what works for your flock." />
     <title>Build Your Coop | Coop Lab | Own Chickens</title>
     <link rel="canonical" href="https://ownchickens.com/coop-lab/build-your-coop.html" />
     <meta property="og:site_name" content="Own Chickens" />
@@ -48,7 +48,7 @@
       <section class="lab-intro" aria-labelledby="builderTitle">
         <p class="lab-crumbs"><a href="index.html">Coop Lab</a> <span aria-hidden="true">/</span> Coop builder</p>
         <h1 id="builderTitle">Build your coop</h1>
-        <p class="lab-lede">Pick your flock, your coop and the parts you want. The coop changes as you go, the Check tab tells you what works for your hens, and you can play a winter or summer day to watch every part do its job.</p>
+        <p class="lab-lede">Start with your ZIP to see your city's hen limit and where a coop can go in a yard like yours. Then pick your flock, your coop and the parts you want. The Check tab tells you what works, and you can play a winter or summer day to watch every part do its job.</p>
       </section>
 
       <section class="lab-app" id="lab" aria-label="Coop builder">
@@ -61,7 +61,8 @@
           <div class="lab-toast" id="labToast" role="status" aria-live="polite"></div>
           <div class="lab-stage-tools">
             <button class="lab-chip" type="button" id="cutawayBtn" aria-pressed="false" hidden>Cutaway</button>
-            <button class="lab-chip" type="button" id="viewBtn">Reset view</button>
+            <button class="lab-chip" type="button" id="yardViewBtn" hidden>Yard view</button>
+            <button class="lab-chip" type="button" id="viewBtn">Coop view</button>
           </div>
           <p class="lab-help" id="labHelp">Drag to turn · Scroll or pinch to zoom · Right-drag or WASD to move · Click a part to read about it</p>
           <div class="lab-fallback" id="labFallback" hidden>
@@ -71,14 +72,33 @@
 
         <aside class="lab-panel" aria-label="Builder panel">
           <div class="lab-tabs" role="tablist" aria-label="Builder sections">
-            <button role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true">Build</button>
+            <button role="tab" id="tab-yard" aria-controls="panel-yard" aria-selected="true">Your yard</button>
+            <button role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" tabindex="-1">Build</button>
             <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
             <button role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false" tabindex="-1">Parts</button>
             <button role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="false" tabindex="-1">Cost</button>
           </div>
 
           <div class="lab-tabpanels">
-            <div role="tabpanel" id="panel-build" aria-labelledby="tab-build" tabindex="0">
+            <div role="tabpanel" id="panel-yard" aria-labelledby="tab-yard" tabindex="0">
+              <form class="lab-yard-form" id="yardForm" novalidate>
+                <label for="yardZip">Your ZIP code</label>
+                <div class="lab-yard-row">
+                  <input id="yardZip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="53703" />
+                  <button class="button primary" type="submit" data-lab-lock>Show my rules</button>
+                  <button class="lab-chip" type="button" id="yardClear" hidden data-lab-lock>Clear</button>
+                </div>
+                <p class="lab-small" id="yardStatus" aria-live="polite"></p>
+                <div class="lab-yard-pick" id="yardPick" hidden></div>
+              </form>
+              <ul class="lab-ctl-list lab-yard-questions" id="yardQuestions" hidden></ul>
+              <p class="lab-yard-fit" id="yardFit" aria-live="polite"></p>
+              <div class="lab-yard-card" id="yardRules" hidden></div>
+              <p class="lab-small lab-yard-tip" id="yardTip" hidden>Change the coop and run in the Build tab, and the yard view moves them to a spot that fits.</p>
+              <p class="lab-small lab-yard-disclaimer">A starting point, not legal advice. Rules change, and HOAs, leases and county rules can add more. Check with your city before you buy hens or build.</p>
+            </div>
+
+            <div role="tabpanel" id="panel-build" aria-labelledby="tab-build" tabindex="0" hidden>
               <ul class="lab-defenses lab-ctl-list" id="controlList"></ul>
             </div>
 
@@ -133,7 +153,7 @@
           <h2 id="notesTitle">Start with the flock, then add parts</h2>
         </div>
         <div class="lab-notes-grid">
-          <p>Set how many hens you want and how cold your winters get first. Coop and run size, roost length and nest boxes all follow from the number of hens, and the climate decides whether you need a heated water base or would ever want a heater.</p>
+          <p>Enter your ZIP first. For the cities we track, the yard view uses the city's own hen limit and distances, and every number links back to the rule it came from. Elsewhere it uses the most common numbers, so check with your city. Then set how many hens you want and how cold your winters get. Coop and run size, roost length and nest boxes all follow from the number of hens, and the climate decides whether you need a heated water base or would ever want a heater.</p>
           <p>Most coops don't need heat or extra light. What every coop needs is dry bedding, vents up high, a door that's closed every night, clean water and a nest box for every 3 to 4 hens. Our <a href="../housing.html">housing guide</a> covers sizes and layouts, and the other <a href="index.html">Coop Lab lessons</a> show why each part matters.</p>
         </div>
         <p class="lab-next">
