@@ -72,6 +72,23 @@ const started = () => app.s.unlocked !== "rules";
 function refreshRules() {
   const s = app.s;
   app.R = s.zip || s.practice ? describe(s, app.data, app.laws) : null;
+  if (started()) settlePermit();
+}
+
+// The permit step only shows when the player's real city requires a permit
+// (or requires one in some situations). Cities that don't, ZIPs on general
+// rules (our data can't say) and practice mode skip it entirely.
+function permitApplies(R = app.R) {
+  return !!R && !R.practice && !R.general && (R.permit.rule === "yes" || R.permit.rule === "sometimes");
+}
+function permitShown() {
+  const s = app.s;
+  if (!permitApplies()) return false;
+  return !(app.R.permit.rule === "sometimes" && s.permit.sometimes === false);
+}
+function settlePermit() {
+  const P = app.s.permit;
+  if (!permitApplies() && (!P.status || P.status === "none")) P.status = app.R?.practice ? "skipped" : "notNeeded";
 }
 
 /* ------------------------------------------------------------------ */
@@ -231,7 +248,8 @@ function unlockedSteps() {
   const s = app.s;
   const out = { rules: true };
   if (!started()) return out;
-  out.permit = out.coop = out.shop = out.chicks = true;
+  out.permit = permitShown();
+  out.coop = out.shop = out.chicks = true;
   out.chores = s.flock.stage !== "none";
   out.eggs = s.flock.stage === "coop";
   return out;
@@ -263,7 +281,7 @@ function render() {
   renderHud();
   const un = unlockedSteps();
   const tab = un[app.s.tab] ? app.s.tab : "rules";
-  $("#steps").innerHTML = STEPS.map((st, i) => {
+  $("#steps").innerHTML = STEPS.filter((st) => st.id !== "permit" || permitShown()).map((st, i) => {
     const locked = !un[st.id];
     const done = !locked && stepDone(st.id);
     return `<button type="button" class="ocs-tab${st.id === tab ? " on" : ""}${done ? " done" : ""}" data-act="tab" data-arg="${st.id}"${locked ? " disabled" : ""} aria-current="${st.id === tab ? "step" : "false"}"><span class="n">${done ? "✓" : i + 1}</span>${st.label}</button>`;
@@ -302,7 +320,7 @@ function rulesStep() {
   const rows = [
     ["Hen limit", R.hensText],
     ["Roosters", `${R.rooster.text}. ${R.rooster.src}`],
-    ["Permit", `${{ yes: "Required", no: "Not required", sometimes: "Sometimes required", unclear: "Not clear" }[R.permit.rule] || "Not clear"}. ${R.permit.src}`],
+    ["Permit", `${{ yes: "Required", no: "Not required", sometimes: "Sometimes required", unclear: "Not clear" }[R.permit.rule] || "Not clear"}. ${R.permit.src}${permitApplies(R) ? "" : R.practice ? "" : " The game skips the permit step for this ZIP."}`],
     ...R.setbacks.map((r) => [r.label, `${r.value}${r.ours ? " (a typical rule, not your city's)" : ""}${r.src ? `. ${r.src}` : ""}`]),
   ];
   if (R.ownerOnly) rows.push(["Owners only", R.ownerSrc || "Only property owners can keep hens."]);
@@ -323,7 +341,7 @@ function rulesStep() {
     ${ban}
     ${s.unlocked === "rules" ? yardQuestions() : ""}
     <div class="ocs-row">
-      ${s.unlocked === "rules" && canGo ? btn("confirmRules", "These are my rules. Next: Permit", { cls: "primary" }) : ""}
+      ${s.unlocked === "rules" && canGo ? btn("confirmRules", `These are my rules. Next: ${permitApplies() ? "Permit" : "Coop"}`, { cls: "primary" }) : ""}
       ${s.unlocked === "rules" ? btn("changeZip", "Change ZIP") : s.wallet.spent ? `<p class="ocs-note">To try another ZIP, start a new game from the menu.</p>` : btn("changeZip", "Change ZIP")}
     </div>`;
 }
@@ -362,12 +380,10 @@ function permitStep() {
   if (P.status === "approved") return card(`<h2>Permit approved</h2><p>${R.practice ? "Practice permit." : R.general ? "Your permit came through." : `Your ${esc(R.name)} permit came through.`} Birds can come home once the coop and brooder are ready.</p>${lawLink()}`, "good");
   if (P.status === "notNeeded") return card(`<h2>No permit needed</h2><p>${esc(R.permit.src)}</p><p class="ocs-note">Other rules, like the hen limit and setbacks, still apply.</p>${lawLink()}`, "good");
   if (P.status === "skipped") return card(`<h2>Practice: no permit</h2><p>Practice mode skips the permit. In a real city, check whether you need one.</p>`, "good");
-  if (R.practice) return card(`<h2>Practice yard</h2><p>There's no real city here, so there's no permit to get.</p>${btn("skipPermit", "Skip the permit", { cls: "primary" })}`);
   if (P.status === "submitted") {
     const left = Math.max(0, P.readyAt - s.hours);
     return card(`<h2>Application sent</h2><p>You paid ${money(P.fee)}. Review time varies by city; our data doesn't list real review times, so the game picks 2 to 5 days.</p><div class="ocs-bar"><span style="width:${clamp(100 - (left / (P.readyAt - P.sentAt || 1)) * 100, 3, 100)}%"></span></div><p>About ${plural(Math.ceil(left / 24), "day")} to go. Meanwhile, pick a coop and set your budget.</p>${btn("skip", "Skip ahead to the decision", { arg: P.readyAt, busy: true })}`);
   }
-  if (R.permit.rule === "no") return card(`<h2>Permit</h2><p>${esc(R.permit.src)}</p>${btn("noPermit", "Got it, no permit needed", { cls: "primary" })}`);
   if (R.permit.rule === "sometimes" && P.sometimes == null) {
     return card(`<h2>Do you need a permit?</h2><p>It depends: ${esc(R.permit.src)}</p><div class="ocs-row">${btn("sometimes", "My situation needs one", { arg: "yes" })}${btn("sometimes", "It doesn't apply to me", { arg: "no" })}</div>${lawLink()}`);
   }
@@ -509,7 +525,7 @@ function chicksStep() {
   }
   // no birds yet
   const gate = [];
-  if (!permitOk(s)) gate.push(R.permit.rule === "no" ? "Confirm on the Permit step that you don't need a permit." : "Your permit has to come through before birds come home.");
+  if (!permitOk(s)) gate.push("Your permit has to come through before birds come home.");
   if (s.wallet.budget == null) gate.push("Set your budget in the Shop first.");
   const ready = !gate.length;
   const hasB = owns(s, "brooder");
@@ -665,17 +681,15 @@ const ACTIONS = {
     s.coop.hens = Math.min(s.coop.hens, app.R.gameCap || GAME_CAP) || 1;
     s.coop.nests = nestsNeeded(s.coop.hens);
     app.lastTick = Date.now();
-    s.tab = "permit";
-    toast("The clock is running: 1 real minute is 1 game hour.");
-    save();
-  },
-  skipPermit() {
-    app.s.permit.status = "skipped";
+    settlePermit();
+    s.tab = permitShown() ? "permit" : "coop";
+    toast(`The clock is running: 1 real minute is 1 game hour.${permitShown() ? "" : app.R.practice ? " Practice mode has no permit step." : app.R.general ? " We don't know your city's permit rule, so the game skips the permit. Check with your city." : " Your city doesn't require a permit, so there's no permit step."}`);
     save();
   },
   noPermit() {
     app.s.permit.status = "notNeeded";
-    earnAch("permit");
+    app.s.tab = "coop";
+    toast("No permit for your situation, so there's no permit step. The hen limit and setbacks still apply.");
     save();
   },
   sometimes(v) {
