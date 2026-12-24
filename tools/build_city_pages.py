@@ -10,7 +10,6 @@ laws.html (between the city-cards markers). Then run:
 
 from __future__ import annotations
 
-import functools
 import json
 import re
 import os
@@ -84,7 +83,7 @@ def render_item(item: str) -> str:
     return "".join(parts)
 
 
-# The biggest lot the ready-made coop tries (coop-lab/prebuilt-coop.js).
+# The biggest lot the 3D coop on the budget planner tries (coop-lab/prebuilt-coop.js).
 PREBUILT_MAX_LOT_SQFT = 150 * 291
 
 
@@ -97,8 +96,8 @@ def coop_rules() -> dict[str, dict]:
         return {c["id"]: c for c in json.load(fh)["cities"]}
 
 
-def allows_prebuilt(rules: dict | None) -> bool:
-    """True when the city allows hens on at least one lot the ready-made coop tries."""
+def allows_plan(rules: dict | None) -> bool:
+    """True when the city allows hens on at least one lot the budget planner tries."""
     if not rules:
         return False
     hens = rules.get("hens", {})
@@ -108,79 +107,42 @@ def allows_prebuilt(rules: dict | None) -> bool:
     return any(t["minSqft"] <= PREBUILT_MAX_LOT_SQFT and (t.get("hens") or t.get("perAcre")) for t in tiers)
 
 
-# Same pick as pickStarters() in zip-lookup.js: the usual four beginners,
-# filtered and ranked by the breed file's cold/heat scores for a climate.
-STARTER_IDS = ["rhode-island-red", "barred-rock", "buff-orpington", "australorp"]
-
-
-@functools.lru_cache(maxsize=1)
-def load_breeds() -> list[dict]:
-    path = os.path.join(layout.ROOT_DIR, "data", "breeds.js")
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as fh:
-        text = fh.read()
-    return json.loads(text[text.index("["): text.rindex("]") + 1])
-
-
-def pick_starters(breeds: list[dict], band: str) -> list[dict]:
-    mode = band if band in ("hot", "cold") else "mixed"
-    by_id = {b["id"]: b for b in breeds}
-    starters = [by_id[i] for i in STARTER_IDS if i in by_id]
-    if mode in ("hot", "mixed"):
-        pool = [b for b in starters if int(b.get("heat") or 0) >= 2]
-    else:
-        pool = [b for b in starters if int(b.get("cold") or 0) >= 2]
-
-    def score(b: dict) -> int:
-        cold, heat = int(b.get("cold") or 0), int(b.get("heat") or 0)
-        if mode == "hot":
-            return heat * 10 + cold
-        if mode == "cold":
-            return cold * 10 + heat
-        return cold + heat
-
-    ranked = sorted(enumerate(pool), key=lambda row: (-score(row[1]), row[0]))
-    return [b for _, b in ranked[:3]]
-
-
-def suggested_breeds(breeds: list[dict]) -> list[dict]:
-    """The starter breeds the ZIP lookup suggests in every climate band.
-
-    City pages have no coordinates, so they show the breeds the lookup would
-    suggest whatever the climate. If the bands ever disagree, keep the ones
-    they share, or the mixed-climate pick when they share none."""
-    picks = [pick_starters(breeds, band) for band in ("hot", "mixed", "cold")]
-    shared = [b for b in picks[1] if all(b in p for p in picks)]
-    return shared or picks[1]
-
-
-def name_list(names: list[str]) -> str:
-    if len(names) < 2:
-        return "".join(names)
-    return f"{', '.join(names[:-1])} and {names[-1]}"
-
-
-def prebuilt_card(rec: dict, breeds: list[dict] | None = None) -> str:
-    picks = suggested_breeds(breeds if breeds is not None else load_breeds())
-    ids = ",".join(b["id"] for b in picks)
-    hens = (
-        f" The hens are {esc(name_list([b['name'] for b in picks]))}, the beginner breeds we suggest."
-        if picks
-        else ""
-    )
+def plan_card(rec: dict) -> str:
+    """The way to the budget planner, the one page with the 3D coop."""
+    city = esc(rec["city"])
     return f"""
           <article class="guide-card" id="coop">
-            <h2>A coop that fits {esc(rec['city'])}'s rules</h2>
-            <p>A ready-made coop, run and flock sized to the limits above and set in a yard. The green area is where the city's distances allow a coop.{hens} Turn it, zoom in, or look inside.</p>
-            <div class="zip-prebuilt" data-prebuilt-coop="{esc(rec['id'])}" data-breeds="{esc(ids)}" aria-live="polite"></div>
+            <h2>Plan a coop for {city}</h2>
+            <p>See a coop in 3D that keeps {city}'s hen limit and distances, and get a first-year cost estimate for your flock.</p>
+            <p><a class="button primary" href="../cost-calculator.html?city={esc(rec['id'])}">Plan your coop and budget</a></p>
           </article>
 """
 
 
+def nearby(rec: dict, all_recs: list[dict], count: int = 6) -> list[dict]:
+    """Up to `count` other cities in the same state, closest ZIP codes first.
+
+    laws.html lists every city, so each page only needs its neighbors."""
+    def first_zip(r: dict) -> int:
+        return int((r.get("zipCodes") or ["0"])[0])
+
+    same = [o for o in all_recs if o["state"] == rec["state"] and o["id"] != rec["id"]]
+    return sorted(same, key=lambda o: (abs(first_zip(o) - first_zip(rec)), o["city"]))[:count]
+
+
+def next_steps(rec: dict, plan: bool) -> str:
+    if not plan:
+        return f"""<li>Live outside {esc(rec['city'])} city limits? County or township rules apply instead, so ask that zoning office.</li>
+              <li>Check another address: <a href="../index.html#zip-lookup">ZIP code lookup</a>.</li>"""
+    return f"""<li>Get the gear: <a href="../supplies.html">starter supplies</a>, with a ready-to-order list and a build-it-yourself list.</li>
+              <li>Pick breeds that handle {esc(rec.get('stateName', rec['state']))} weather: <a href="../breeds.html">breed guide</a>.</li>
+              <li>Set up the coop and run: <a href="../housing.html">housing guide</a>.</li>
+              <li>Print the <a href="../checklist.html">First-Year Starter Checklist</a>.</li>"""
+
+
 def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str:
     path = rec["page"]
-    show_coop = allows_prebuilt(rules)
+    show_coop = allows_plan(rules)
     place = f"{rec['city']}, {rec['state']}"
     title = f"{place} Backyard Chicken Laws: Limits, Roosters, Permits | Own Chickens"
     checked = rec["sourceLastChecked"]
@@ -196,8 +158,7 @@ def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str
     )
     others = "".join(
         f'\n          <a class="link-card" href="{esc(o["id"])}.html"><span>{esc(o["state"])}</span><strong>{esc(o["city"])}</strong><small>{card_fact(o["chickenLimit"])}. {card_fact(o["roosterRule"])}.</small></a>'
-        for o in all_recs
-        if o["id"] != rec["id"]
+        for o in nearby(rec, all_recs)
     )
     main = f"""      <section class="page-hero">
         <div class="section-heading">
@@ -211,10 +172,10 @@ def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str
       <section class="section guide-layout">
         <nav class="guide-nav" aria-label="On this page">
           <a href="#facts">Quick facts</a>
-{'          <a href="#coop">Ready-made coop</a>\n' if show_coop else ''}          <a href="#before">Before you apply</a>
           <a href="#rules">Key rules</a>
+          <a href="#before">Before you apply</a>
           <a href="#sources">Official sources</a>
-          <a href="#correction">Report a correction</a>
+{'          <a href="#coop">Plan a coop</a>\n' if show_coop else ''}          <a href="#correction">Report a correction</a>
           <a href="../laws.html">All cities</a>
         </nav>
         <div class="guide-content">
@@ -228,16 +189,16 @@ def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str
             </dl>
             <p class="callout">This applies inside {esc(rec['city'])} city limits. ZIP codes and mailing addresses can cross city lines, and nearby towns, villages, and counties have their own rules. HOA rules and leases can be stricter.</p>
           </article>
-{prebuilt_card(rec) if show_coop else ''}
-          <article class="guide-card" id="before">
-            <h2>Before you apply</h2>
-            <ul>{lis(rec['prerequisites'])}
-            </ul>
-          </article>
 
           <article class="guide-card" id="rules">
             <h2>Key rules</h2>
             <ul>{lis(rec['rules'])}
+            </ul>
+          </article>
+
+          <article class="guide-card" id="before">
+            <h2>Before you apply</h2>
+            <ul>{lis(rec['prerequisites'])}
             </ul>
           </article>
 
@@ -248,6 +209,7 @@ def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str
             </ul>
           </article>
 
+{plan_card(rec) if show_coop else ''}
           <article class="guide-card" id="correction">
             <h2>Spot something out of date?</h2>
             <p>Cities update fees and rules. If you find a change, send us the official source link and we will re-check this page.</p>
@@ -257,21 +219,19 @@ def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str
           <article class="guide-card">
             <h2>Next steps</h2>
             <ul>
-              <li>Size your coop and run: <a href="../housing.html">housing guide</a>.</li>
-              <li>Pick breeds that handle {esc(rec.get('stateName', rec['state']))} weather: <a href="../breeds.html">breed guide</a>.</li>
-              <li>Estimate your setup cost, including the permit fee: <a href="../cost-calculator.html">cost calculator</a>.</li>
-              <li>Print the <a href="../checklist.html">First-Year Starter Checklist</a>.</li>
+              {next_steps(rec, show_coop)}
             </ul>
           </article>
 
         </div>
-      </section>
+      </section>{f"""
 
       <section class="section section-tight" aria-labelledby="other-cities">
-        <div class="section-heading"><h2 id="other-cities">Other cities we have checked</h2></div>
+        <div class="section-heading"><h2 id="other-cities">More {esc(rec.get('stateName', rec['state']))} cities</h2></div>
         <div class="card-grid" style="margin-top:20px">{others}
         </div>
-      </section>"""
+        <p style="margin-top:20px"><a href="../laws.html">See every city we have checked</a></p>
+      </section>""" if others else ""}"""
     url = f"{SITE}/{path}"
     article = layout.article_jsonld(f"{place} backyard chicken laws", desc_jsonld, url)
     article["dateModified"] = checked
@@ -281,7 +241,6 @@ def city_page(rec: dict, all_recs: list[dict], rules: dict | None = None) -> str
         title=title,
         description=desc,
         main=main,
-        extra_scripts=('\n    <script type="module" src="../coop-lab/prebuilt-coop.js"></script>' if show_coop else ""),
         jsonlds=[
             breadcrumb([("Home", f"{SITE}/"), ("Local Laws", f"{SITE}/laws.html"), (f"{place}", url)]),
             article,

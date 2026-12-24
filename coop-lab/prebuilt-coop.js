@@ -1,15 +1,16 @@
-// Coop Lab: a ready-made coop for each city we track.
+// A ready-made coop, drawn in 3D: the yard, the area where the local rules
+// allow a coop (green), and the distances that matter.
 //
-// The ZIP lookup (zip-lookup.js) and each city law page leave an empty
-// <div data-prebuilt-coop="madison-wi"></div> where the coop goes. This
-// module finds those boxes, picks a flock, coop and run that fit that city's
-// rules on a typical lot, and draws them in 3D: the yard, the area where the
-// rules allow a coop (green), and the distances that matter.
+// The budget planner (cost-calculator.html, planner.js) is the one page that
+// shows it. It calls mountCoop() with a city from data/coop-rules.json and
+// the flock size the visitor picked, and calls it again when either changes.
+// Without a city it uses the most common distances in the cities we track and
+// says so.
 //
-// The rules are data/coop-rules.json, the same numbers the coop builder uses
-// (built by tools/build_coop_rules.py from data/local-laws.json). The yard
-// math is coop-yard.js, so the two never disagree. three.js only loads when
-// one of these boxes is on the page, so the home page stays light.
+// The rules are the same numbers the coop builder uses (built by
+// tools/build_coop_rules.py from data/local-laws.json). The yard math is
+// coop-yard.js, so the two never disagree. three.js only loads when
+// mountCoop() is called.
 //
 // One unit is one foot.
 
@@ -20,25 +21,15 @@ const MAX_HENS = 12; // the biggest coop here holds 12
 const NO_CAP_HENS = 6; // when a city sets no number
 const ANSWERS = { house: "front", gap: "typical", rent: "own" };
 
-// How each suggested breed looks in 3D. The ZIP lookup and city pages pass
-// the breeds they suggest (ids from data/breeds.js) in data-breeds, and the
-// flock is drawn as those breeds. Names match data/breeds.js.
+// How each suggested breed looks in 3D. Names match data/breeds.js.
 export const BREED_LOOKS = {
   "rhode-island-red": { name: "Rhode Island Red", body: 0x7e2a17, wing: 0x6a2112, tail: 0x1d2420, legs: 0xd9a531, comb: 1.15 },
   "barred-rock": { name: "Barred Plymouth Rock", body: 0x55565a, barred: [0x1f2022, 0xe9e6dc], legs: 0xe2b43a, comb: 1 },
   australorp: { name: "Black Australorp", body: 0x141716, sheen: 0x10261a, legs: 0x3b3d3f, comb: 1.1 },
   "buff-orpington": { name: "Buff Orpington", body: 0xd6a04f, wing: 0xc99343, tail: 0xc28a3c, legs: 0xead2bd, comb: 0.9, size: 1.14 },
 };
-// Used when a box doesn't say: the beginner breeds the ZIP lookup suggests.
+// The beginner breeds the ZIP lookup suggests (pickStarters in zip-lookup.js).
 const DEFAULT_BREEDS = ["rhode-island-red", "barred-rock", "australorp"];
-
-export function breedsFrom(attr) {
-  const ids = String(attr || "")
-    .split(",")
-    .map((x) => x.trim())
-    .filter((x) => BREED_LOOKS[x]);
-  return ids.length ? [...new Set(ids)] : DEFAULT_BREEDS;
-}
 
 function breedName(id) {
   const list = typeof window !== "undefined" ? window.OWN_CHICKENS_BREEDS : null;
@@ -49,7 +40,7 @@ function breedName(id) {
 let dataPromise = null;
 let libsPromise = null;
 
-function loadData() {
+export function loadData() {
   if (!dataPromise) {
     dataPromise = fetch(DATA_URL)
       .then((r) => (r.ok ? r.json() : null))
@@ -92,19 +83,22 @@ function footprint(c, r) {
   return { x0: -c.w - 0.5, x1: r.l + 0.5, z0: -half, z1: half };
 }
 
-// For one city: the lot, flock, coop and run we show, and where they sit.
-// Returns null when the city doesn't allow hens on any lot we try. When
-// nothing fits anywhere, returns the biggest lot tried, without a spot.
-export function designFor(city, data, libs) {
+// The lot, flock, coop and run we show, and where they sit. city is an entry
+// from coop-rules.json, or null for the most common distances. asked is the
+// flock the visitor picked, held to the local limit; without it we use the
+// limit itself. Returns null when the city doesn't allow hens on any lot we
+// try. When nothing fits anywhere, returns the biggest lot tried, without a
+// spot.
+export function designFor(city, data, libs, asked = null) {
   const { yard, parts } = libs;
   const { COOPS, RUNS, nestsNeeded } = parts;
   let last = null;
   for (const lot of LOT_ORDER) {
     const ans = { lot, ...ANSWERS };
     const rules = yard.activeRules({ city, ans, data, place: null, zip: "" });
-    const cap = rules.hens;
+    const cap = city ? rules.hens : null;
     if (cap === 0) continue;
-    const want = cap == null ? NO_CAP_HENS : Math.min(cap, MAX_HENS);
+    const want = Math.max(1, Math.min(asked ?? cap ?? NO_CAP_HENS, cap ?? MAX_HENS, MAX_HENS));
     // the flock the rules allow first, then smaller ones if the yard is tight
     const tries = [want, 6, 4].filter((h, i, a) => h <= want && a.indexOf(h) === i);
     const lay = yard.layout(ans);
@@ -115,7 +109,7 @@ export function designFor(city, data, libs) {
       const r = RUNS[run];
       const fp = footprint(c, r);
       const spot = yard.place(grid, lay, { l: fp.x1 - fp.x0, w: fp.z1 - fp.z0 });
-      const d = { city, lot, ans, rules, cap, want, hens, coop, run, nests: nestsNeeded(hens), fp, lay, grid, spot, breeds: DEFAULT_BREEDS };
+      const d = { city, lot, ans, rules, cap, want, asked, hens, coop, run, nests: nestsNeeded(hens), fp, lay, grid, spot, breeds: DEFAULT_BREEDS };
       if (spot) return d;
       if (!last || last.lot !== lot) last = d;
     }
@@ -151,7 +145,6 @@ const sizeText = (a, b) => `${Math.min(a, b)} x ${Math.max(a, b)} ft`;
 const whose = (name) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
 const an = (text) => (/^(8|11|18)\b/.test(text) ? `an ${text}` : `a ${text}`);
 const andList = (items) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);
-const sentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 const LOT_TEXT = {
   typical: "a typical 60 x 130 ft lot",
@@ -163,24 +156,26 @@ const YARD_TEXT = { rear: "the back yard", rearOrSide: "the back or side yard", 
 
 export function describe(d, parts) {
   const { COOPS, RUNS } = parts;
-  const city = d.city.city;
+  const city = d.city?.city || "your city";
   const c = COOPS[d.coop];
   const r = RUNS[d.run];
   const rules = d.rules;
   const dist = distances(d);
 
-  const note = d.city.hens?.note ? ` ${d.city.hens.note}` : "";
+  const count = plural(d.hens, "hen");
   let flock;
-  if (d.cap == null) flock = `${plural(d.hens, "hen")}. ${city} doesn't set a number, so we sized it for a usual first flock.`;
-  else if (d.hens === d.cap) flock = `${plural(d.hens, "hen")}, the most ${city} allows on this lot.`;
-  else if (d.hens < d.want) flock = `${plural(d.hens, "hen")}. ${city} allows ${d.cap}, but a bigger coop and run don't fit the distances here.`;
-  else flock = `${plural(d.hens, "hen")}. ${city} allows up to ${d.cap}; this design tops out at ${MAX_HENS}.`;
-  flock += note;
+  if (d.hens < d.want) flock = `${count}. A coop and run for ${d.want} don't fit the distances here.`;
+  else if (d.asked > d.hens && d.hens === MAX_HENS) flock = `${count}. That's as big as this drawing goes, so plan more room for ${d.asked}.`;
+  else if (!d.city) flock = `${count}. Check your own city's limit before you buy birds.`;
+  else if (d.cap == null) flock = `${count}. ${city} doesn't set a number.`;
+  else if (d.hens === d.cap) flock = `${count}, the most ${city} allows on this lot.`;
+  else flock = `${count}. ${city} allows up to ${d.cap} on this lot.`;
+  if (d.city?.hens?.note) flock += ` ${d.city.hens.note}`;
 
   const roostFt = Math.round(roostIn(c) / 12);
   const specs = [
     ["Flock", flock],
-    ["Breeds shown", `${andList(d.breeds.map(breedName))}, the beginner breeds we suggest for ${city}.`],
+    ["Breeds shown", `${andList(d.breeds.map(breedName))}, the beginner breeds we suggest.`],
     ["Coop", `${sizeText(c.w, c.d)} on 2 ft legs, about ${((c.w * c.d) / d.hens).toFixed(1).replace(/\.0$/, "")} sq ft and ${Math.floor(roostIn(c) / d.hens)} inches of roost per hen (${roostFt} ft of roost).`],
     ["Nest boxes", `${d.nests}, one for every 3 to 4 hens.`],
     ["Run", `${sizeText(r.l, r.d)} with a wire roof, about ${Math.round((r.l * r.d) / d.hens)} sq ft per hen.`],
@@ -188,22 +183,19 @@ export function describe(d, parts) {
 
   if (dist) {
     const bits = [];
-    if (rules.nb) bits.push(`${ft(dist.neighbor)} from the nearest neighbor's house (rule: ${ft(rules.nb.ft)})`);
-    bits.push(`${ft(dist.line)} from your lot line (${rules.line.ours ? "no rule stated; we kept at least 3 ft" : `rule: ${ft(rules.line.ft)}`})`);
+    const rule = d.city ? "rule" : "common rule";
+    if (rules.nb) bits.push(`${ft(dist.neighbor)} from the nearest neighbor's house (${rule}: ${ft(rules.nb.ft)})`);
+    bits.push(`${ft(dist.line)} from your lot line (${rules.line.ours ? "no rule stated; we kept at least 3 ft" : `${rule}: ${ft(rules.line.ft)}`})`);
     if (!rules.own.ours) bits.push(`${ft(dist.house)} from your house (rule: ${ft(rules.own.ft)})`);
     const where = rules.yard.ours ? YARD_TEXT.notFront : YARD_TEXT[rules.yard.rule];
     specs.push(["Where it goes", `In ${where}, ${andList(bits)}.`]);
   }
 
-  const permitSrc = d.city.permit?.src;
-  if (rules.permit === "yes") specs.push(["Permit", `Needed before you get hens. ${permitSrc ? sentence(permitSrc) : ""}`.trim()]);
-  else if (rules.permit === "sometimes") specs.push(["Permit", `Needed in some cases. ${permitSrc ? sentence(permitSrc) : ""}`.trim()]);
-  else if (rules.permit === "no") specs.push(["Permit", "No chicken permit stated."]);
-  if (rules.roosters === "no") specs.push(["Roosters", "Not allowed, so buy pullets (young hens), not straight-run chicks."]);
-
   const title = `${plural(d.hens, "hen")}, ${an(sizeText(c.w, c.d))} coop and ${an(sizeText(r.l, r.d))} run`;
   let fit;
-  if (d.spot) {
+  if (!d.city) {
+    fit = `Shown on ${LOT_TEXT[d.lot]} with the most common distances in the cities we've checked. Add your ZIP above to use your own city's.`;
+  } else if (d.spot) {
     fit = `Shown on ${LOT_TEXT[d.lot]} with the house near the street. The green area is where ${whose(city)} distances allow a coop${d.lot !== "typical" ? "; a smaller lot doesn't leave room" : ""}.`;
   } else if (!d.grid.some((x) => x)) {
     fit =
@@ -261,12 +253,12 @@ export function dressHen(h, look, libs) {
 // Opens the builder with this coop, flock and yard already filled in.
 export function builderLink(d) {
   const params = new URLSearchParams();
-  const zip = (d.city.zips || [])[0];
+  const zip = (d.city?.zips || [])[0];
   if (zip) {
     params.set("zip", zip);
     params.set("city", d.city.id);
   }
-  Object.entries(d.ans).forEach(([k, v]) => params.set(`y${k}`, v));
+  if (d.city) Object.entries(d.ans).forEach(([k, v]) => params.set(`y${k}`, v));
   params.set("hens", String(d.hens));
   params.set("coop", d.coop);
   params.set("run", d.run);
@@ -375,12 +367,12 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
     yard: {
       target: new THREE.Vector3(lotCenter.x, 4, lotCenter.z),
       radius: extent * 1.15 + 25,
-      theta: rot ? -Math.PI / 2 + 0.35 : Math.PI - 0.35,
+      theta: rot ? Math.PI / 2 - 0.35 : 0.35, // from behind the lot, so the house doesn't hide the coop
       phi: 0.92,
     },
     coop: { target: new THREE.Vector3(cx, 2.6, cz), radius: Math.max(22, (d.fp.x1 - d.fp.x0) * 1.5), theta: 0.55, phi: 1.06 },
   };
-  const view = { target: VIEWS.yard.target.clone(), radius: VIEWS.yard.radius, theta: VIEWS.yard.theta, phi: VIEWS.yard.phi };
+  const view = { ...VIEWS.coop, target: VIEWS.coop.target.clone() };
   const minR = 6;
   const maxR = extent * 2.4 + 40;
   let flight = null;
@@ -413,7 +405,7 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
   // drag to turn, wheel or pinch to zoom
   const pointers = new Map();
   let pinch = 0;
-  canvas.style.touchAction = "none";
+  canvas.style.touchAction = "pan-y"; // a vertical swipe still scrolls the page
   canvas.addEventListener("pointerdown", (e) => {
     try {
       canvas.setPointerCapture(e.pointerId);
@@ -476,16 +468,21 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
     camera.updateProjectionMatrix();
     wake();
   }
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener("resize", resize);
+  const watchers = [];
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    watchers.push(ro);
+  } else window.addEventListener("resize", resize);
 
   // Hens walk while the view is on screen; nothing runs when it isn't.
   let onScreen = true;
   let running = false;
+  let closed = false;
   let last = 0;
   let t = 0;
   function frame(now) {
-    if (!onScreen || document.hidden) {
+    if (closed || !onScreen || document.hidden) {
       running = false;
       return;
     }
@@ -499,16 +496,18 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
     requestAnimationFrame(frame);
   }
   function wake() {
-    if (running || !onScreen) return;
+    if (closed || running || !onScreen) return;
     running = true;
     last = 0;
     requestAnimationFrame(frame);
   }
   if (typeof IntersectionObserver !== "undefined") {
-    new IntersectionObserver((entries) => {
-      onScreen = entries.some((x) => x.isIntersecting);
+    const io = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
       wake();
-    }).observe(canvas);
+    });
+    io.observe(canvas);
+    watchers.push(io);
   }
   document.addEventListener("visibilitychange", wake);
 
@@ -522,6 +521,16 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
       coop.setCutaway(on);
       wake();
     },
+    // Free the WebGL context before a new coop replaces this one. Browsers
+    // only allow a handful at a time.
+    close() {
+      closed = true;
+      watchers.forEach((w) => w.disconnect());
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", wake);
+      renderer.dispose();
+      renderer.forceContextLoss?.();
+    },
   };
 }
 
@@ -529,46 +538,51 @@ export function buildScene(d, libs, canvas, newRenderer = makeRenderer) {
 /* Mounting                                                            */
 /* ------------------------------------------------------------------ */
 
-async function mount(box) {
-  if (box.dataset.prebuiltDone) return;
-  box.dataset.prebuiltDone = "1";
-  const id = box.getAttribute("data-prebuilt-coop");
+// Draw the coop in box, replacing whatever coop was there. Resolves to the
+// design shown, or null when the city's rules leave no coop to show (or the
+// 3D files didn't load).
+export async function mountCoop(box, { city = null, hens = null } = {}) {
+  const turn = (box.coopTurn = (box.coopTurn || 0) + 1);
   const [data, libs] = await Promise.all([loadData(), loadLibs().catch(() => null)]);
-  const city = data?.cities?.find((c) => c.id === id);
-  if (!city || !libs) {
-    box.hidden = true;
-    return;
-  }
-  const d = designFor(city, data, libs);
+  if (turn !== box.coopTurn) return null; // a newer call took over
+  const d = data && libs ? designFor(city, data, libs, hens) : null;
   if (!d) {
-    box.hidden = true;
-    return;
+    box.coop3d?.close();
+    box.coop3d = null;
+    box.coopKey = "";
+    box.innerHTML = "";
+    return null;
   }
-  d.breeds = breedsFrom(box.getAttribute("data-breeds"));
-  const info = describe(d, libs.parts);
+  const key = [city?.id, d.lot, d.hens, d.asked, d.coop, d.run].join("|");
+  if (key === box.coopKey) return d;
+  box.coopKey = key;
+  box.coop3d?.close();
+  box.coop3d = null;
 
+  const info = describe(d, libs.parts);
+  const name = city ? city.city : "your city";
   box.classList.add("prebuilt-coop");
   box.innerHTML = "";
   const stage = el("div", "pc-stage");
   const canvas = el("canvas");
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", `3D view of a ready-made coop for ${city.city}: ${info.title}, placed in a yard where ${whose(city.city)} rules allow it. The hens are ${andList(d.breeds.map(breedName))}.`);
+  canvas.setAttribute("aria-label", `3D view of a coop for ${name}: ${info.title}, placed in a yard. The hens are ${andList(d.breeds.map(breedName))}.`);
   const tools = el("div", "pc-tools");
   const yardBtn = el("button", "pc-chip", "Yard view");
   const coopBtn = el("button", "pc-chip", "Coop view");
   const inBtn = el("button", "pc-chip", "Look inside");
   [yardBtn, coopBtn, inBtn].forEach((b) => (b.type = "button"));
-  yardBtn.setAttribute("aria-pressed", "true");
-  coopBtn.setAttribute("aria-pressed", "false");
+  coopBtn.setAttribute("aria-pressed", "true");
+  yardBtn.setAttribute("aria-pressed", "false");
   inBtn.setAttribute("aria-pressed", "false");
-  tools.append(yardBtn, coopBtn, inBtn);
-  const help = el("p", "pc-help", "Drag to turn · Click the view, then scroll or pinch to zoom");
+  tools.append(coopBtn, inBtn, yardBtn);
+  const help = el("p", "pc-help", window.matchMedia?.("(pointer: coarse)").matches ? "Drag sideways to turn, pinch to zoom" : "Drag to turn. Click, then scroll to zoom.");
   const fallback = el("p", "pc-fallback", "Your browser couldn't start the 3D view. Turning on hardware acceleration or trying another browser usually fixes it. The coop is described below.");
   fallback.hidden = true;
   stage.append(canvas, tools, help, fallback);
 
   const panel = el("div", "pc-info");
-  panel.append(el("p", "pc-badge", `A ready-made coop for ${whose(city.city)} rules`));
+  panel.append(el("p", "pc-badge", !city ? "Common rules, not your city's" : info.good ? `Fits ${whose(name)} rules` : `Check your lot with ${name}`));
   panel.append(el("p", "pc-title", info.title));
   const dl = el("dl", "pc-specs");
   info.specs.forEach(([k, v]) => {
@@ -579,9 +593,9 @@ async function mount(box) {
   panel.append(dl);
   panel.append(el("p", `pc-fit ${info.good ? "is-good" : "is-bad"}`, info.fit));
   const more = el("p", "pc-more");
-  const link = el("a", "", "Change it in the coop builder");
+  const link = el("a", "", "Change it in the 3D coop builder");
   link.href = builderLink(d);
-  more.append(link, document.createTextNode(" to try other sizes, parts or yard answers."));
+  more.append(link, document.createTextNode(" to try other sizes, parts or a different yard."));
   panel.append(more);
   panel.append(el("p", "pc-small", "A starting point, not legal advice. Rules change, and HOAs, leases and county rules can add more. Check with the city before you build."));
   box.append(stage, panel);
@@ -598,8 +612,9 @@ async function mount(box) {
     help.hidden = true;
     fallback.hidden = false;
     stage.classList.add("is-fallback");
-    return;
+    return d;
   }
+  box.coop3d = scene3d;
   const pick = (which) => {
     yardBtn.setAttribute("aria-pressed", String(which === "yard"));
     coopBtn.setAttribute("aria-pressed", String(which === "coop"));
@@ -613,18 +628,5 @@ async function mount(box) {
     scene3d.setInside(on);
     if (on) pick("coop");
   });
-}
-
-function scan(root = document) {
-  root.querySelectorAll?.("[data-prebuilt-coop]").forEach((b) => mount(b));
-}
-
-if (typeof document !== "undefined") {
-  scan();
-  // the ZIP lookup adds its results after the page loads
-  if (typeof MutationObserver !== "undefined") {
-    new MutationObserver((list) => {
-      if (list.some((m) => m.addedNodes.length)) scan();
-    }).observe(document.body, { childList: true, subtree: true });
-  }
+  return d;
 }

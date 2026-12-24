@@ -145,6 +145,14 @@
     });
   }
 
+  // The price table is folded away. Open it for anyone who asks for it.
+  const priceTable = document.querySelector("#priceTable");
+  const openPrices = () => {
+    if (priceTable) priceTable.open = true;
+  };
+  document.querySelectorAll('a[href="#assumptions"]').forEach((link) => link.addEventListener("click", openPrices));
+  if (window.location.hash === "#assumptions") openPrices();
+
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => {
     event.preventDefault();

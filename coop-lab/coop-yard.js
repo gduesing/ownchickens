@@ -13,9 +13,9 @@
 // middle) and v runs from the street (0) to the back lot line (D).
 
 import { THREE, mat, box, makeLabel } from "./engine.js";
+import { hensFor } from "./hen-limit.js";
 
 const $ = (id) => document.getElementById(id);
-const ACRE = 43560;
 
 /* ------------------------------------------------------------------ */
 /* Questions                                                           */
@@ -106,21 +106,6 @@ async function lookup(zip) {
     });
   }
   return { data, found, place: places[0] || null };
-}
-
-// Hens allowed on a lot of this size: a number, null (no cap stated) or 0.
-export function hensFor(city, lotSqft) {
-  const h = city.hens;
-  if (!h.tiers) return h.max;
-  let tier = h.tiers[0];
-  h.tiers.forEach((t) => {
-    if (lotSqft >= t.minSqft) tier = t;
-  });
-  if (tier.perAcre) {
-    const n = Math.floor((lotSqft / ACRE) * tier.perAcre);
-    return tier.cap ? Math.min(tier.cap, n) : n;
-  }
-  return tier.hens;
 }
 
 // The numbers the yard is drawn from, with where each came from.

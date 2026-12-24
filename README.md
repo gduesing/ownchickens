@@ -8,13 +8,14 @@ Static HTML, CSS and vanilla JavaScript, hosted on GitHub Pages. There is no bui
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Simple landing page: ZIP code law lookup and a short how-it-works line |
+| `index.html` | Simple landing page: ZIP code law lookup, a short how-it-works line, and four links that follow the path: rules, budget, supplies, guides |
 | `zip-lookup.js` | ZIP lookup: Zippopotam.us (city/state) + FCC Census Area API (county), matches `data/local-laws.json`, otherwise official-source links and a verified state table (all 50 US states). Shareable `?zip=53703` URLs |
 | `guides.html` | Guide hub |
 | `housing.html`, `predators.html`, `feeding.html`, `care.html`, `health.html`, `biosecurity.html`, `flock.html` | Core guides (each with FAQ + FAQPage JSON-LD) |
 | `breeds.html` | 15-breed comparison table and breed profiles |
 | `breed-quiz.html`, `breed-quiz.js`, `data/breeds.js` | "Best breed for your climate" quiz and its breed data |
-| `cost-calculator.html`, `calculator.js`, `data/cost-assumptions.js` | First-year cost calculator (Budget and Premium; the middle is getting creative; editable table) |
+| `cost-calculator.html`, `calculator.js`, `data/cost-assumptions.js`, `planner.js` | Coop and budget planner. First-year costs (Budget and Premium; the middle is getting creative; editable table) plus a 3D coop that fits the city's rules. `?zip=53703&city=madison-wi` fills in the city. **The only page that shows the 3D coop** |
+| `coop-lab/`, `data/coop-rules.json` | 3D code, the coop builder and 17 short lessons. Reached from the planner, not the menu. `prebuilt-coop.js` draws the planner's coop and loads three.js only when it is near view |
 | `supplies.html` | Convenience List (Amazon search links) and The Budget List (`#budget-list`) |
 | `reviews/` | Buying guides: coops, feeders, waterers, automatic doors, heated waterers / coop heat |
 | `blog/` | Seasonal blog index and posts |
@@ -24,7 +25,7 @@ Static HTML, CSS and vanilla JavaScript, hosted on GitHub Pages. There is no bui
 | `seasonal-jobs.html`, `seasonal-jobs.js` | Paid monthly and seasonal jobs teaser. Noindex and unlisted until launch. Blurred lorem filler only; the license key unlocks HTML that is not in this repo. `localStorage` key `ownchickens.premiumLicenseKey` |
 | `worker/` | Draft Cloudflare Worker (not deployed, excluded from Jekyll). Verifies a Gumroad license. Premium HTML stays in Worker KV or a secret |
 | `site-config.js` | **The one place to configure affiliates, analytics, and corrections** |
-| `script.js` | Mobile nav, law finder, Amazon links, analytics loader, print buttons |
+| `script.js` | Mobile nav, city filter, Amazon links, analytics loader, print buttons |
 | `styles.css` | Shared styles (including print styles) |
 | `tools/` | Python helpers for shared layout, city pages, sitemap and checks (see below) |
 | `sitemap.xml`, `robots.txt`, `404.html`, `CNAME`, `favicon.svg`, `assets/` | Site plumbing and images |
@@ -35,7 +36,7 @@ Everything is blank by default, and the site works normally while it is blank.
 
 ### Amazon Associates (TODO: add your tag once approved)
 
-Every Amazon link uses `data-amazon-search="..."`. When `affiliates.amazonTag` is set (for example `"ownchickens-20"`), `script.js` adds `tag=` to every Amazon link site-wide and marks it `rel="sponsored noopener"`. While it is empty, the links are plain Amazon searches. Disclosures are already on `supplies.html`, every `reviews/` page and `privacy.html#affiliate-disclosure`. Specific product picks should only be added after hands-on use. Look for the `AFFILIATE-PLACEHOLDER` comments in `reviews/*.html`.
+Amazon search links use `data-amazon-search="..."`, and a link to one product page uses `data-amazon-product`. When `affiliates.amazonTag` is set (for example `"ownchickens-20"`), `script.js` adds `tag=` to every Amazon link site-wide and marks it `rel="sponsored noopener"`. While it is empty, the links are plain Amazon searches. Disclosures are already on `supplies.html`, every `reviews/` page and `privacy.html#affiliate-disclosure`. Specific product picks should only be added after hands-on use. Look for the `AFFILIATE-PLACEHOLDER` comments in `reviews/*.html`.
 
 ### Analytics (GoatCounter)
 
@@ -61,11 +62,12 @@ To add a state, add an entry to `STATES` with official URLs only.
 
 ## Local law data
 
-`data/local-laws.json` holds one record per city. **Only add rules verified on official sources** (the city's site, ordinance, application or fact sheet). Each record needs source links and a `sourceLastChecked` date. Current coverage: 37 verified cities across 7 Midwest states (24 Wisconsin cities plus 13 major cities across MN, IL, IA, MI, IN and OH), plus state-level agriculture and extension links for all 50 US states.
+`data/local-laws.json` holds one record per city. **Only add rules verified on official sources** (the city's site, ordinance, application or fact sheet). Each record needs source links and a `sourceLastChecked` date. `laws.html` shows the current city and state count, built from this file. There are also state-level agriculture and extension links for all 50 US states.
 
 After editing the JSON:
 
 ```sh
+python3 tools/build_coop_rules.py   # data/coop-rules.json, used by the 3D coop
 python3 tools/build_city_pages.py   # laws/<id>.html + the city cards on laws.html
 python3 tools/sync_layout.py && python3 tools/build_sitemap.py && python3 tools/check_site.py
 ```
@@ -76,8 +78,8 @@ Re-check sources and update the dates at least yearly. Fees often change each Ja
 
 1. Edit page content directly in the HTML.
 2. Shared navigation lives in `tools/layout.py`. After editing it, run `python3 tools/sync_layout.py`. That rewrites the header, footer, and All Guides sidebars, and makes sure `site-config.js` loads first.
-   - Header: Guides, Laws, Costs, and Check your ZIP (`MAIN_NAV` and `NAV_CTA`). Footer: `FOOTER_LINKS`.
-   - All Guides sidebar: `GUIDE_NAV` is the required top-to-bottom order: All guides, Get Your Flock, Housing, Feeding, Daily Care, Breeds, Predators, Health, Biosecurity. New guide pages must use this same order. If the order ever changes, update `GUIDE_NAV` and every page that has this sidebar in the same change, never one page alone.
+   - Header: Laws, Budget, Supplies, Guides, and Check your ZIP (`MAIN_NAV` and `NAV_CTA`). Footer: `FOOTER_LINKS`.
+   - All Guides sidebar: `GUIDE_NAV` is the required top-to-bottom order: All guides, Local laws, Housing, Breeds, Get Your Flock, Feeding, Daily Care, Health, Biosecurity, Seasonal blog, Predators. New guide pages must use this same order. If the order ever changes, update `GUIDE_NAV` and every page that has this sidebar in the same change, never one page alone.
 3. After adding or removing pages, run `python3 tools/build_sitemap.py`. Pages marked `noindex` are skipped, except `seasonal-jobs.html`, which stays in the sitemap while it is noindex.
 4. Before pushing, run `python3 tools/check_site.py`. It checks tag balance, duplicate ids, internal links and anchors, image alt text, meta/OG/canonical tags, JSON-LD, FAQPage content, data files, law records, sitemap coverage, and that every All Guides sidebar matches `GUIDE_NAV`.
 
@@ -91,7 +93,7 @@ Hosted on GitHub Pages from `main`. Work happens on branches and is merged by th
 
 ## Status
 
-- Done: GoatCounter analytics, printable checklist, expanded guides with FAQs, predators/health/biosecurity guides, cost calculator, Budget List, 37 verified city law pages, breed table and quiz, buying guides, seasonal blog.
+- Done: GoatCounter analytics, printable checklist, expanded guides with FAQs, predators/health/biosecurity guides, cost calculator, Budget List, verified city law pages, breed table and quiz, buying guides, seasonal blog.
 
 ## TODO / open decisions
 

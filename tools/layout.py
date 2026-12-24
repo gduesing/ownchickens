@@ -114,11 +114,14 @@ def security_meta_block(allow_inline_script: bool = False) -> str:
     )
 
 # (href relative to site root, label)
+# The menu follows the path a new keeper takes: rules, budget, gear, how-to.
+# All 3D (the ready-made coop, the builder, Coop Lab) is reached from the
+# budget planner, cost-calculator.html, and has no menu entry of its own.
 MAIN_NAV = [
-    ("guides.html", "Guides"),
     ("laws.html", "Laws"),
-    ("cost-calculator.html", "Costs"),
-    ("coop-lab/", "Coop Lab"),
+    ("cost-calculator.html", "Budget"),
+    ("supplies.html", "Supplies"),
+    ("guides.html", "Guides"),
 ]
 NAV_CTA = ("index.html#zip-lookup", "Check your ZIP")
 
@@ -148,22 +151,20 @@ GUIDE_NAV = [
 # guides.html keeps its own Free tools panel and does not use this bar.
 FREE_TOOLS_NAV = [
     ("breed-quiz.html", "Breed quiz"),
-    ("cost-calculator.html", "Cost calculator"),
+    ("cost-calculator.html", "Coop and budget planner"),
     ("checklist.html", "Starter checklist"),
     ("supplies.html", "Starter supplies"),
 ]
 FREE_TOOLS_LABEL = "Free tools"
 
 FOOTER_LINKS = [
-    ("guides.html", "Guides"),
     ("laws.html", "Local laws"),
-    ("breeds.html", "Breeds"),
-    ("cost-calculator.html", "Costs"),
-    ("coop-lab/", "Coop Lab"),
+    ("cost-calculator.html", "Budget planner"),
     ("supplies.html", "Supplies"),
-    ("checklist.html", "Starter checklist"),
-    ("starter.html", "Starter (coming soon)"),
     ("reviews/", "Buying guides"),
+    ("guides.html", "Guides"),
+    ("breeds.html", "Breeds"),
+    ("checklist.html", "Starter checklist"),
     ("blog/", "Blog"),
     ("privacy.html", "Privacy"),
 ]
