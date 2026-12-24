@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://ownchickens.goatcounter.com; font-src 'self'; connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-    <meta name="description" content="Free backyard chicken cost calculator: estimate Budget and Premium first-year, ongoing yearly, and monthly costs for your flock size, with editable assumptions." />
-    <title>Backyard Chicken Setup Cost Calculator | Own Chickens</title>
+    <meta name="description" content="Plan a backyard coop for your flock and ZIP code, see it in 3D, and estimate first-year, yearly and monthly costs with prices you can edit." />
+    <title>Backyard Chicken Cost Calculator and Coop Planner | Own Chickens</title>
     <link rel="canonical" href="https://ownchickens.com/cost-calculator.html" />
     <meta property="og:site_name" content="Own Chickens" />
-    <meta property="og:title" content="Backyard Chicken Setup Cost Calculator | Own Chickens" />
-    <meta property="og:description" content="Free backyard chicken cost calculator: estimate Budget and Premium first-year, ongoing yearly, and monthly costs for your flock size, with editable assumptions." />
+    <meta property="og:title" content="Backyard Chicken Cost Calculator and Coop Planner | Own Chickens" />
+    <meta property="og:description" content="Plan a backyard coop for your flock and ZIP code, see it in 3D, and estimate first-year, yearly and monthly costs with prices you can edit." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ownchickens.com/cost-calculator.html" />
     <meta property="og:image" content="https://ownchickens.com/assets/backyard-coop-hero-1200.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="600" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Backyard Chicken Setup Cost Calculator | Own Chickens" />
-    <meta name="twitter:description" content="Free backyard chicken cost calculator: estimate Budget and Premium first-year, ongoing yearly, and monthly costs for your flock size, with editable assumptions." />
+    <meta name="twitter:title" content="Backyard Chicken Cost Calculator and Coop Planner | Own Chickens" />
+    <meta name="twitter:description" content="Plan a backyard coop for your flock and ZIP code, see it in 3D, and estimate first-year, yearly and monthly costs with prices you can edit." />
     <meta name="twitter:image" content="https://ownchickens.com/assets/backyard-coop-hero-1200.jpg" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Cost Calculator",
+      "name": "Coop and Budget Planner",
       "item": "https://ownchickens.com/cost-calculator.html"
     }
   ]
@@ -46,9 +46,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Backyard Chicken Setup Cost Calculator",
+  "name": "Backyard Chicken Cost Calculator and Coop Planner",
   "url": "https://ownchickens.com/cost-calculator.html",
-  "description": "Free backyard chicken cost calculator: estimate Budget and Premium first-year, ongoing yearly, and monthly costs for your flock size, with editable assumptions.",
+  "description": "Plan a backyard coop for your flock and ZIP code, see it in 3D, and estimate first-year, yearly and monthly costs with prices you can edit.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "isAccessibleForFree": true,
@@ -72,10 +72,10 @@
         <span></span><span></span><span></span><span class="sr-only">Menu</span>
       </button>
       <nav class="nav-links" id="mainNav" aria-label="Main navigation">
-        <a href="guides.html">Guides</a>
         <a href="laws.html">Laws</a>
-        <a href="cost-calculator.html" aria-current="page">Costs</a>
-        <a href="coop-lab/">Coop Lab</a>
+        <a href="cost-calculator.html" aria-current="page">Budget</a>
+        <a href="supplies.html">Supplies</a>
+        <a href="guides.html">Guides</a>
         <a href="index.html#zip-lookup" class="nav-cta">Check your ZIP</a>
       </nav>
     </header>
@@ -83,9 +83,9 @@
     <main id="main">
       <section class="page-hero">
         <div class="section-heading">
-          <p class="eyebrow">Tool</p>
-          <h1>Chicken setup cost calculator</h1>
-          <p>Estimate what a Budget or Premium backyard chicken setup might cost in your first year for your flock size, plus about what you will spend each year and each month after setup.</p>
+          <p class="eyebrow">Budget planner</p>
+          <h1>Plan your coop and budget</h1>
+          <p>Enter your ZIP and flock size to see a coop that fits your city's rules and about what it costs, in the first year and each year after.</p>
           <p class="page-meta">Estimates only: typical range, check local prices. Assumptions last reviewed 2026-10-18.</p>
         </div>
       </section>
@@ -94,8 +94,7 @@
         <div class="section-heading">
           <p class="eyebrow">Your flock</p>
           <h2>Tell us about your setup</h2>
-          <p>Results update as you type. Every price is a wide, approximate range meant for planning, not a quote. Prices vary by region, season, and store, so check local prices before you buy.</p>
-          <p class="disclosure">Want to adjust the numbers? Edit any value in the <a href="#assumptions">assumption table</a> below to match prices near you.</p>
+          <p>Everything updates as you type. Prices are wide planning ranges, not quotes. You can <a href="#assumptions">change any price</a> to match stores near you.</p>
         </div>
         <div>
           <form class="tool-form" id="costForm">
@@ -112,8 +111,18 @@
               </span>
             </p>
             <div>
+              <label class="field-label" for="planZip">ZIP code (optional)</label>
+              <input id="planZip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 53703" aria-describedby="planZipNote" />
+              <p class="field-note" id="planZipNote" aria-live="polite">Fits the coop to your city's rules.</p>
+            </div>
+            <div id="planCityPick" hidden>
+              <label class="field-label" for="planCity">Your city</label>
+              <select id="planCity" name="city"></select>
+            </div>
+            <div>
               <label class="field-label" for="birds">How many hens?</label>
-              <input id="birds" name="birds" type="number" min="1" max="30" value="4" inputmode="numeric" />
+              <input id="birds" name="birds" type="number" min="1" max="30" value="4" inputmode="numeric" aria-describedby="planHensNote" />
+              <p class="field-note" id="planHensNote" aria-live="polite"></p>
             </div>
             <fieldset>
               <legend>Starting with</legend>
@@ -132,13 +141,24 @@
             <div>
               <label class="field-label" for="permit">City permit or license fee per year, if any ($)</label>
               <input id="permit" name="permit" type="number" min="0" value="0" inputmode="decimal" />
-              <p>Look up your city on the <a href="laws.html">local laws page</a>. Some cities charge nothing; others charge an application or inspection fee.</p>
+              <p class="field-note" id="planPermitNote" aria-live="polite"></p>
+              <p class="field-note">Not sure? Check the <a href="laws.html">local laws page</a>.</p>
             </div>
           </form>
         </div>
       </section>
 
-      <section class="band" aria-labelledby="results-title">
+      <section class="section section-tight plan-coop-section" id="coop" aria-labelledby="coopTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Your coop</p>
+          <h2 id="coopTitle">A coop that fits your flock</h2>
+          <p id="coopIntro">Sized for the hens you picked and set in a typical yard. Add your ZIP above to use your city's rules.</p>
+        </div>
+        <div class="plan-coop" id="planCoop"><p class="plan-coop-wait">The 3D coop loads here. It needs JavaScript.</p></div>
+        <p class="plan-more-3d">Want to see how a coop works? <a href="coop-lab/">Coop Lab</a> has 17 short 3D lessons, from locking up at night to keeping water from freezing.</p>
+      </section>
+
+      <section class="band" id="costs" aria-labelledby="results-title">
         <div class="section section-tight">
           <div class="section-heading">
             <p class="eyebrow">Estimated ranges</p>
@@ -152,13 +172,28 @@
         </div>
       </section>
 
+      <section class="section section-tight" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <p class="eyebrow">Next step</p>
+          <h2 id="shop-title">Buy it or build it</h2>
+        </div>
+        <div class="card-grid" style="margin-top:20px">
+          <a class="link-card" href="supplies.html#convenience-list"><span>Order</span><strong>The Convenience List</strong><small>The whole starter setup, ready to order online.</small></a>
+          <a class="link-card" href="supplies.html#budget-list"><span>Build</span><strong>The Budget List</strong><small>What to find used, what to build, and material lists for about 4 hens.</small></a>
+          <a class="link-card" href="reviews/"><span>Compare</span><strong>Buying guides</strong><small>What to look for in coops, feeders, waterers, automatic doors and winter heat.</small></a>
+          <a class="link-card" href="checklist.html"><span>Print</span><strong>Starter checklist</strong><small>Everything for your first year on one page.</small></a>
+        </div>
+      </section>
+
       <section class="section section-tight" id="assumptions" aria-labelledby="assumptions-title">
         <div class="section-heading">
           <p class="eyebrow">Editable assumptions</p>
           <h2 id="assumptions-title">Change any number to match your local prices</h2>
           <p><span class="estimate-note">All values are estimates: typical range, check local prices.</span> Each cell is a low-to-high dollar range. Coop and per-hen costs are multiplied by your flock size; feed uses about 90 lb per hen per year. Vet visits, fencing for a whole yard, electrical work, and permits beyond the fee you enter are not included.</p>
         </div>
-        <div class="table-wrap" style="margin-top:20px">
+        <details class="plan-prices" id="priceTable">
+          <summary>Show the price table</summary>
+        <div class="table-wrap" style="margin-top:14px">
           <table class="data-table">
             <caption>Cost assumptions in US dollars. Edits apply to this page only and reset when you reload.</caption>
             <thead><tr><th scope="col">Item</th><th scope="col">Budget</th><th scope="col">Premium</th></tr></thead>
@@ -166,6 +201,7 @@
           </table>
         </div>
         <p><button class="button secondary-dark" type="button" id="resetAssumptions">Reset to default estimates</button></p>
+        </details>
       </section>
 
       <section class="section section-tight guide-layout">
@@ -209,7 +245,7 @@
         <nav class="guide-nav guide-nav-tools" aria-label="Free tools">
           <h2 class="guide-nav-heading">Free tools</h2>
           <a href="breed-quiz.html">Breed quiz</a>
-          <a href="cost-calculator.html" aria-current="page">Cost calculator</a>
+          <a href="cost-calculator.html" aria-current="page">Coop and budget planner</a>
           <a href="checklist.html">Starter checklist</a>
           <a href="supplies.html">Starter supplies</a>
         </nav>
@@ -220,15 +256,13 @@
 
     <footer class="site-footer site-footer-slim">
       <nav aria-label="Footer">
-          <a href="guides.html">Guides</a>
           <a href="laws.html">Local laws</a>
-          <a href="breeds.html">Breeds</a>
-          <a href="cost-calculator.html" aria-current="page">Costs</a>
-          <a href="coop-lab/">Coop Lab</a>
+          <a href="cost-calculator.html" aria-current="page">Budget planner</a>
           <a href="supplies.html">Supplies</a>
-          <a href="checklist.html">Starter checklist</a>
-          <a href="starter.html">Starter (coming soon)</a>
           <a href="reviews/">Buying guides</a>
+          <a href="guides.html">Guides</a>
+          <a href="breeds.html">Breeds</a>
+          <a href="checklist.html">Starter checklist</a>
           <a href="blog/">Blog</a>
           <a href="privacy.html">Privacy</a>
           <a href="https://buymeacoffee.com/driftlessworks" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a>
@@ -238,6 +272,8 @@
     <script src="site-config.js"></script>
     <script src="script.js"></script>
     <script src="data/cost-assumptions.js"></script>
+    <script src="data/breeds.js"></script>
     <script src="calculator.js"></script>
+    <script type="module" src="planner.js"></script>
   </body>
 </html>

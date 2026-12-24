@@ -2173,10 +2173,79 @@ a.premium-forget {
   }
 }
 
-/* Ready-made 3D coop for a city (coop-lab/prebuilt-coop.js) */
-.zip-prebuilt:empty { display: none; }
+/* ZIP results: the button to the budget planner */
+.zip-plan { margin: 16px 0 0; }
+.zip-plan .button { display: inline-flex; }
+.zip-starter .zip-plan .button.primary,
+.zip-starter .zip-plan .button.primary:hover { color: #fff; }
+.zip-plan p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* The photo stays behind the ZIP box instead of stretching behind the results */
+@media (min-width: 641px) {
+  .home-simple .zip-hero-photo-wrap:has(.zip-results:not(:empty)) { background: var(--cream); }
+  .home-simple .zip-hero-photo-wrap:has(.zip-results:not(:empty)) .zip-hero-photo { bottom: auto; height: 552px; }
+  .home-simple .zip-hero-photo-wrap:has(.zip-results:not(:empty)) .zip-results { border: 0; box-shadow: none; }
+}
+
+/* Home page: the four steps under the ZIP box */
+.home-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 40px; }
+.home-steps a {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 14px 16px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.home-steps a:hover strong { text-decoration: underline; }
+.home-steps span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--leaf-dark);
+  color: #fff;
+  font-weight: 800;
+}
+.home-steps strong { color: var(--leaf-dark); line-height: 1.3; }
+.home-steps small { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.zip-hero:has(.zip-results:not(:empty)) + .home-steps { display: none; }
+@media (max-width: 640px) { .home-steps { grid-template-columns: minmax(0, 1fr); margin: 14px 0 28px; } }
+
+/* Budget planner */
+.tool-form input[type="text"] {
+  width: 100%;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  background: #fff;
+}
+.tool-form .field-label { display: block; }
+.tool-form .field-note { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.tool-form .field-note:empty { display: none; }
+.tool-form .field-note.is-over { color: var(--clay); font-weight: 700; }
+.plan-coop { min-height: 260px; }
+.plan-coop[hidden] { display: none; }
+.plan-coop-wait { display: grid; place-items: center; min-height: 260px; margin: 14px 0 0; background: #cfe3e0; border-radius: 12px; }
+.plan-more-3d { margin: 16px 0 0; color: var(--muted); }
+.plan-prices { margin-top: 20px; }
+.plan-prices summary { padding: 12px 0; color: var(--leaf-dark); font-weight: 800; cursor: pointer; }
+@media (min-width: 961px) {
+  .plan-coop.prebuilt-coop { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; padding: 16px; align-items: start; }
+}
+
+/* The 3D coop (coop-lab/prebuilt-coop.js) */
 .prebuilt-coop {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-top: 14px;
   padding: 12px;
@@ -2187,7 +2256,7 @@ a.premium-forget {
 .pc-stage {
   position: relative;
   aspect-ratio: 4 / 3;
-  min-height: 260px;
+  min-width: 0;
   border-radius: 10px;
   overflow: hidden;
   background: #cfe3e0;
@@ -2214,11 +2283,14 @@ a.premium-forget {
 .pc-help {
   position: absolute;
   left: 10px;
-  right: 10px;
-  bottom: 8px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
   margin: 0;
-  color: rgba(30, 33, 28, 0.72);
-  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(30, 33, 28, 0.72);
+  color: #fff;
+  font-size: 0.8rem;
   pointer-events: none;
 }
 .pc-fallback { margin: 0; font-size: 0.95rem; }
@@ -2242,3 +2314,7 @@ a.premium-forget {
 .pc-fit.is-bad { background: #fbe6e1; }
 .pc-more { margin: 0; font-weight: 600; }
 .pc-small { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+
+/* Long web addresses inside law text wrap instead of widening the page */
+.guide-content li, .guide-content p, .guide-content dd,
+.zip-card li, .zip-card p, .zip-card dd { overflow-wrap: anywhere; }

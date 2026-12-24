@@ -11,13 +11,14 @@
  *    most restrictive match: a ban if any city bans chickens, otherwise the
  *    lowest numeric flock cap. The card still says which city that is.
  *    No ideas when the ZIP is not in the verified database.
- *    When that primary city allows chickens (a hens-only rule still counts),
- *    a short note that a starter packet is coming soon, with a plain link to
- *    starter.html, follows the starter card. Bans and unverified ZIPs do not get it.
+ *    When that city allows chickens, the card's button opens the budget
+ *    planner (cost-calculator.html) with the ZIP and city filled in. That page
+ *    has the 3D coop, so nothing here loads three.js.
  */
 (function () {
-  // Direct product URL. Do not add an Associates tag or data-amazon-search;
-  // tagging is a separate task and setupAmazonLinks() would rewrite the latter.
+  // Direct product URL. data-amazon-product lets script.js add the Associates
+  // tag to it once affiliates.amazonTag is set. Do not use data-amazon-search
+  // here, which would turn it into a search.
   const MEDEHOO_URL = "https://www.amazon.com/MEDEHOO-Chicken-Coop-Outdoor-Pull/dp/B0DPQK9Z6Y";
   const COOP_SQFT = 4;
   const RUN_SQFT = 10;
@@ -370,11 +371,11 @@
           <div><dt>Roosters</dt><dd>${esc(rec.roosterRule)}</dd></div>
           <div><dt>Permit or license</dt><dd>${esc(rec.permitRequired)}</dd></div>
         </dl>
-        <h4>Official sources</h4>
-        <ul class="zip-links">${links.map(linkItem).join("")}</ul>
         <h4>Key rules</h4>
         ${list(rec.rules)}
         ${rec.prerequisites && rec.prerequisites.length ? `<h4>Before you apply</h4>${list(rec.prerequisites)}` : ""}
+        <h4>Official sources</h4>
+        <ul class="zip-links">${links.map(linkItem).join("")}</ul>
         <p class="zip-note">Something out of date? <a href="${esc(reportCorrectionHref(`${rec.city}, ${rec.state}`))}" data-correction="${esc(`${rec.city}, ${rec.state}`)}" target="_blank" rel="noopener">Report a correction</a>.</p>
       </article>`;
   }
@@ -485,12 +486,14 @@
     return flockCap(rec && rec.chickenLimit) !== 0;
   }
 
-  function starterPromoHtml() {
-    return `
-      <aside class="starter-promo" aria-labelledby="starter-promo-zip">
-        <h2 id="starter-promo-zip">Hens look allowed here. A starter packet for first-time keepers is coming soon.</h2>
-        <a href="starter.html">See what's coming</a>
-      </aside>`;
+  // The one page with the 3D coop and the costs. The city id tells it which
+  // rules to use when a ZIP matches more than one city.
+  function planHref(zip, rec) {
+    const params = new URLSearchParams();
+    if (/^\d{5}$/.test(String(zip || ""))) params.set("zip", zip);
+    if (rec && rec.id) params.set("city", rec.id);
+    const query = params.toString();
+    return `cost-calculator.html${query ? `?${query}` : ""}`;
   }
 
   function climateSentence(band) {
@@ -568,7 +571,7 @@
   }
 
   function medehooLink() {
-    return `<a href="${MEDEHOO_URL}" target="_blank" rel="noopener">MEDEHOO outdoor chicken coop</a>`;
+    return `<a href="${MEDEHOO_URL}" data-amazon-product target="_blank" rel="noopener">MEDEHOO outdoor chicken coop</a>`;
   }
 
   function housingGuideSentence() {
@@ -581,7 +584,7 @@
       return {
         amazon: true,
         title: "A coop sized for 4 to 6 hens",
-        body: `There isn't a single numeric flock cap in the verified rule. Plan about ${COOP_SQFT} square feet of coop floor and about ${RUN_SQFT} square feet of outdoor run per standard-size hen. One prefab option is this ${medehooLink()}, a 4 to 6 hen starter.${guide}`,
+        body: `There isn't a single numeric flock cap in the verified rule. Plan about ${COOP_SQFT} square feet of coop floor and about ${RUN_SQFT} square feet of outdoor run per standard-size hen. One prefab option is this ${medehooLink()}, sold for 4 to 6 hens.${guide}`,
       };
     }
     const coop = cap * COOP_SQFT;
@@ -594,8 +597,8 @@
     }
     const link = medehooLink();
     const extra = cap <= 6
-      ? `This ${link} is sold for 4 to 6 hens, so keep only ${cap} ${cap === 1 ? "bird" : "birds"} to stay within the city's cap.`
-      : `One prefab option is this ${link}, sized for 4 to 6 hens, which stays under ${esc(rec.city)}'s limit of ${cap}. Do not keep more birds than the city allows.`;
+      ? `This ${link} is sold for 4 to 6 hens. Measure its floor before you trust that number, and keep no more than ${cap} ${cap === 1 ? "bird" : "birds"}.`
+      : `One prefab option is this ${link}, sold for 4 to 6 hens. Measure its floor before you trust that number.`;
     return { amazon: true, title, body: `${dims} ${extra}${guide}` };
   }
 
@@ -643,7 +646,7 @@
     return `<p class="zip-starter-which">This ZIP matches more than one verified city. These ideas follow ${esc(city)}.</p>`;
   }
 
-  function starterHtml(rec, place, matchCount) {
+  function starterHtml(rec, place, matchCount, zip) {
     const band = climateBand(place && place.lat, place && place.lon);
     const cap = flockCap(rec.chickenLimit);
     const city = rec.city;
@@ -683,7 +686,10 @@
           <strong>${esc(coop.title)}</strong>
           <p>${coop.body}</p>
         </div>
-        ${rec.id ? `<div class="zip-prebuilt" data-prebuilt-coop="${esc(rec.id)}" data-breeds="${esc(breeds.map((b) => b.id).join(","))}" aria-live="polite"></div>` : ""}
+        <div class="zip-plan">
+          <a class="button primary" href="${esc(planHref(zip, rec))}">Plan your coop and budget</a>
+          <p>See a coop that fits ${esc(city)}'s rules in 3D, and about what it costs.</p>
+        </div>
         <p class="zip-starter-links"><a href="breeds.html">See all breeds</a><a href="housing.html">Housing guide</a></p>
         ${multi}
         ${coop.amazon ? DISCLOSURE_HTML : ""}
@@ -699,8 +705,7 @@
       recs.forEach((rec) => {
         html += recordHtml(rec);
         if (rec === primary) {
-          html += starterHtml(rec, placeFor(places, rec), recs.length);
-          if (chickensAllowed(rec)) html += starterPromoHtml();
+          html += starterHtml(rec, placeFor(places, rec), recs.length, zip);
         }
       });
       html += `<p class="zip-note">ZIP codes can cross city limits. Confirm your address is inside the city before relying on this.</p>`;
@@ -713,14 +718,18 @@
       </article>`;
     }
     html += `<p class="zip-note"><strong>Outside city or village limits?</strong> Unincorporated areas follow county or township rules (often zoning), not the nearby city's ordinance.</p>`;
-    html += `<section class="zip-next" aria-label="Next steps"><h3>Next steps for new chicken keepers</h3><ul>
-      <li><a href="guides.html">Beginner guides</a></li><li><a href="breeds.html">Pick a breed</a></li>
-      <li><a href="cost-calculator.html">Estimate costs</a></li><li><a href="checklist.html">Starter checklist</a></li></ul></section>`;
+    // Nothing to plan or buy where every matched city bans hens.
+    if (!recs.length || recs.some(chickensAllowed)) {
+      html += `<section class="zip-next" aria-label="Next steps"><h3>Next steps</h3><ul>
+      <li><a href="${esc(planHref(zip, restrictiveRecord(recs, p)))}">Plan your budget</a></li><li><a href="supplies.html">Starter supplies</a></li>
+      <li><a href="guides.html">Beginner guides</a></li><li><a href="checklist.html">Starter checklist</a></li></ul></section>`;
+    }
     return html;
   }
 
   function render(zip, places, county, recs) {
     results.innerHTML = resultsHtml(zip, places, county, recs);
+    if (typeof setupAmazonLinks === "function") setupAmazonLinks(results);
   }
 
   function setUrl(zip) {
