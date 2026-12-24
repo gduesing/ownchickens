@@ -77,9 +77,11 @@ function showHensNote() {
   hensNote.classList.toggle("is-over", limit != null && birds() > limit);
   if (!city) hensNote.textContent = "";
   else if (limit === 0) hensNote.textContent = `${city.city} doesn't allow hens on a typical home lot.`;
-  else if (limit == null) hensNote.textContent = `${city.city} doesn't set a number.`;
+  else if (limit == null) hensNote.textContent = `The ${city.city} rules we read don't set one number.`;
   else if (birds() > limit) hensNote.textContent = `That's more than ${city.city} allows. The limit is ${limit}, so the coop is drawn for ${limit}.`;
   else hensNote.textContent = `${city.city} allows up to ${limit}.`;
+  // The number above is for one lot size, so say so when it changes with the lot.
+  if (city && limit && city.hens?.tiers?.length) hensNote.textContent += " It depends on your lot size, so check the city's rules.";
 }
 
 function draw() {

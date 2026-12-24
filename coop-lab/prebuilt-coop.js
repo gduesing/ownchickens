@@ -141,6 +141,7 @@ export function distances(d) {
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const ft = (n) => `${Math.round(n)} ft`;
+const ruleFt = (n) => `${Number.isInteger(n) ? n : n.toFixed(1)} ft`; // keep 1.5 and 17.5 as written
 const sizeText = (a, b) => `${Math.min(a, b)} x ${Math.max(a, b)} ft`;
 const whose = (name) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
 const an = (text) => (/^(8|11|18)\b/.test(text) ? `an ${text}` : `a ${text}`);
@@ -167,7 +168,7 @@ export function describe(d, parts) {
   if (d.hens < d.want) flock = `${count}. A coop and run for ${d.want} don't fit the distances here.`;
   else if (d.asked > d.hens && d.hens === MAX_HENS) flock = `${count}. That's as big as this drawing goes, so plan more room for ${d.asked}.`;
   else if (!d.city) flock = `${count}. Check your own city's limit before you buy birds.`;
-  else if (d.cap == null) flock = `${count}. ${city} doesn't set a number.`;
+  else if (d.cap == null) flock = `${count}. The ${city} rules we read don't set one number.`;
   else if (d.hens === d.cap) flock = `${count}, the most ${city} allows on this lot.`;
   else flock = `${count}. ${city} allows up to ${d.cap} on this lot.`;
   if (d.city?.hens?.note) flock += ` ${d.city.hens.note}`;
@@ -184,9 +185,9 @@ export function describe(d, parts) {
   if (dist) {
     const bits = [];
     const rule = d.city ? "rule" : "common rule";
-    if (rules.nb) bits.push(`${ft(dist.neighbor)} from the nearest neighbor's house (${rule}: ${ft(rules.nb.ft)})`);
-    bits.push(`${ft(dist.line)} from your lot line (${rules.line.ours ? "no rule stated; we kept at least 3 ft" : `${rule}: ${ft(rules.line.ft)}`})`);
-    if (!rules.own.ours) bits.push(`${ft(dist.house)} from your house (rule: ${ft(rules.own.ft)})`);
+    if (rules.nb) bits.push(`${ft(dist.neighbor)} from the nearest neighbor's house (${rule}: ${ruleFt(rules.nb.ft)})`);
+    bits.push(`${ft(dist.line)} from your lot line (${rules.line.ours ? "no rule stated; we kept at least 3 ft" : `${rule}: ${ruleFt(rules.line.ft)}`})`);
+    if (!rules.own.ours) bits.push(`${ft(dist.house)} from your house (rule: ${ruleFt(rules.own.ft)})`);
     const where = rules.yard.ours ? YARD_TEXT.notFront : YARD_TEXT[rules.yard.rule];
     specs.push(["Where it goes", `In ${where}, ${andList(bits)}.`]);
   }

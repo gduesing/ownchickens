@@ -185,16 +185,19 @@ export function zone(rules, lay) {
   const own = rules.own.ft;
   const minV = rules.yard.rule === "rear" ? house.v1 : house.v0;
   const grid = new Uint8Array(W * D);
+  // Measure from the edge of each 1 ft square, not its middle, so a coop never
+  // sits a few inches inside a distance the city sets.
+  const gap = (u, v, r) => rectDist(u, v, { u0: r.u0 - 0.5, u1: r.u1 + 0.5, v0: r.v0 - 0.5, v1: r.v1 + 0.5 });
   for (let j = 0; j < D; j++) {
     const v = j + 0.5;
     for (let i = 0; i < W; i++) {
       const u = -W / 2 + i + 0.5;
-      let ok = Math.abs(u) <= W / 2 - side && v <= D - back && v >= minV;
+      let ok = Math.abs(u) + 0.5 <= W / 2 - side && v + 0.5 <= D - back && v >= minV;
       if (ok) {
-        const dOwn = rectDist(u, v, house);
+        const dOwn = gap(u, v, house);
         ok = dOwn >= own;
         if (ok && (nb || rules.closer)) {
-          const dN = Math.min(...neighbors.map((n) => rectDist(u, v, n)));
+          const dN = Math.min(...neighbors.map((n) => gap(u, v, n)));
           if (dN < nb) ok = false;
           if (rules.closer && dOwn >= dN) ok = false;
         }
