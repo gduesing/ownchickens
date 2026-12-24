@@ -5,7 +5,7 @@
   "nb": 25,
   "line": 10,
   "yard": "rear",
-  "basis": 107
+  "basis": 187
  },
  "cities": [
   {
@@ -4672,6 +4672,4666 @@
    "nb": {
     "ft": 20,
     "src": "Enclosures must be at least 20 feet from all neighboring residences, and must be kept clean, dry, and sanitary so they do not create offensive odors."
+   }
+  },
+  {
+   "id": "albany-ny",
+   "city": "Albany",
+   "state": "NY",
+   "zips": [
+    "12202",
+    "12203",
+    "12204",
+    "12205",
+    "12206",
+    "12207",
+    "12208",
+    "12209",
+    "12210",
+    "12211",
+    "12223",
+    "12226",
+    "12260"
+   ],
+   "names": [
+    "albany",
+    "city of albany"
+   ],
+   "page": "laws/albany-ny.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens (2 hens need 200 sq ft of lot not covered by buildings, plus 100 sq ft for each extra hen)",
+    "max": 6,
+    "note": "2 hens need 200 square feet of lot area not covered by buildings, plus 100 square feet for each extra hen."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City license required ($25 a year)."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "A coop or run must be at least 25 feet from an occupied home on an adjoining lot, under section 115-32(E).",
+    "note": "Written permission from the neighboring owner can reduce this."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "No part of the coop or run may be in front of the front wall of a building, or past a side wall that faces a street, under section 115-32(H).",
+    "note": "Also not past a side wall that faces a street."
+   }
+  },
+  {
+   "id": "albuquerque-nm",
+   "city": "Albuquerque",
+   "state": "NM",
+   "zips": [
+    "87101",
+    "87102",
+    "87104",
+    "87105",
+    "87106",
+    "87107",
+    "87108",
+    "87109",
+    "87110",
+    "87111",
+    "87112",
+    "87113",
+    "87114",
+    "87115",
+    "87116",
+    "87120",
+    "87121",
+    "87122",
+    "87123"
+   ],
+   "names": [
+    "albuquerque",
+    "city of albuquerque"
+   ],
+   "page": "laws/albuquerque-nm.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 15 poultry, counting all birds",
+    "max": 15
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "No more than 1 rooster per household"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   }
+  },
+  {
+   "id": "asheville-nc",
+   "city": "Asheville",
+   "state": "NC",
+   "zips": [
+    "28801",
+    "28803",
+    "28804",
+    "28805",
+    "28806",
+    "28810"
+   ],
+   "names": [
+    "asheville",
+    "city of asheville"
+   ],
+   "page": "laws/asheville-nc.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "The sections we read do not state a hen limit; 7 or more animals of any kind on one lot need an extra permit",
+    "max": null
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited, according to the city's permit packet"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City animal permit required for any chickens, renewed every year."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Plan a coop and pen with both sides and a top, set back at least 10 feet from the lot line.",
+    "note": "The 10 feet does not apply if the pen is more than 50 feet from the nearest neighbor's household."
+   }
+  },
+  {
+   "id": "aurora-co",
+   "city": "Aurora",
+   "state": "CO",
+   "zips": [
+    "80010",
+    "80011",
+    "80012",
+    "80013",
+    "80014",
+    "80015",
+    "80016",
+    "80017",
+    "80018",
+    "80019",
+    "80045"
+   ],
+   "names": [
+    "aurora",
+    "city of aurora"
+   ],
+   "page": "laws/aurora-co.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 chickens on lots under 20,000 sq ft; up to 8 on lots of 20,000 sq ft or more",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 6
+     },
+     {
+      "minSqft": 20000,
+      "hens": 8
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City permit required ($40 one-time fee)."
+   },
+   "line": {
+    "ft": 15,
+    "src": "Section 14-134 requires the coop and outdoor enclosure to be at least 15 feet from any property line of an abutting lot you do not own, unless all abutting owners consent in writing.",
+    "note": "Can be closer if all abutting owners consent in writing."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 14-134 requires the coop to be in a rear yard fenced by an opaque fence."
+   },
+   "renters": {
+    "src": "If you rent, get your landlord's written consent."
+   }
+  },
+  {
+   "id": "baltimore-md",
+   "city": "Baltimore",
+   "state": "MD",
+   "zips": [
+    "21201",
+    "21202",
+    "21205",
+    "21206",
+    "21210",
+    "21211",
+    "21212",
+    "21213",
+    "21214",
+    "21215",
+    "21216",
+    "21217",
+    "21218",
+    "21223",
+    "21224",
+    "21229",
+    "21230",
+    "21231",
+    "21233",
+    "21239",
+    "21287"
+   ],
+   "names": [
+    "baltimore",
+    "baltimore city",
+    "city of baltimore"
+   ],
+   "page": "laws/baltimore-md.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 hens on small lots (5 at 3,000 sq ft, 6 at 4,000, 7 at 5,000, 8 at 6,000, 9 at 7,000, and 10 at 8,000 or more)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 4
+     },
+     {
+      "minSqft": 3000,
+      "hens": 5
+     },
+     {
+      "minSqft": 4000,
+      "hens": 6
+     },
+     {
+      "minSqft": 5000,
+      "hens": 7
+     },
+     {
+      "minSqft": 6000,
+      "hens": 8
+     },
+     {
+      "minSqft": 7000,
+      "hens": 9
+     },
+     {
+      "minSqft": 8000,
+      "hens": 10
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters not allowed (hens only)"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City Office of Animal Control permit required ($80 application fee)."
+   },
+   "nb": {
+    "ft": 15,
+    "src": "Regulation 13.03.01.03.H says the coop may not be within 15 feet of any residence, which includes your own home."
+   },
+   "own": {
+    "ft": 15,
+    "src": "Regulation 13.03.01.03.H says the coop may not be within 15 feet of any residence, which includes your own home."
+   },
+   "renters": {
+    "src": "If you rent, get written permission from the property owner."
+   }
+  },
+  {
+   "id": "bellingham-wa",
+   "city": "Bellingham",
+   "state": "WA",
+   "zips": [
+    "98225",
+    "98226",
+    "98229"
+   ],
+   "names": [
+    "bellingham",
+    "city of bellingham"
+   ],
+   "page": "laws/bellingham-wa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "No maximum number is stated in the sections we read",
+    "max": null,
+    "note": "The sections we read do not state a maximum."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters may be kept, but not one whose noise often disturbs neighbors"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read"
+   },
+   "nb": {
+    "ft": 50,
+    "src": "Section 7.12.060 says the animals must be confined so they cannot get within 50 feet of any dwelling or other building where people work or are accustomed to be.",
+    "note": "The rule covers any dwelling or other building where people work or spend time."
+   },
+   "own": {
+    "ft": 50,
+    "src": "Section 7.12.060 makes no exception to the 50 feet for the keeper's own dwelling."
+   }
+  },
+  {
+   "id": "birmingham-al",
+   "city": "Birmingham",
+   "state": "AL",
+   "zips": [
+    "35203",
+    "35204",
+    "35205",
+    "35206",
+    "35207",
+    "35208",
+    "35209",
+    "35210",
+    "35211",
+    "35212",
+    "35213",
+    "35214",
+    "35215",
+    "35216",
+    "35217",
+    "35218",
+    "35221",
+    "35222",
+    "35223",
+    "35224",
+    "35226",
+    "35228",
+    "35233",
+    "35234",
+    "35235",
+    "35242",
+    "35243",
+    "35244"
+   ],
+   "names": [
+    "birmingham",
+    "city of birmingham"
+   ],
+   "page": "laws/birmingham-al.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens per property",
+    "max": 6,
+    "note": "Only in the D-1, D-2, and D-3 districts. AG land has its own rules."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read"
+   },
+   "nb": {
+    "ft": 15,
+    "src": "Section 6.B requires an enclosed, predator-proof coop and run in the rear yard, at least 10 feet from property lines and 15 feet from residential structures on adjacent lots."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Section 6.B requires an enclosed, predator-proof coop and run in the rear yard, at least 10 feet from property lines and 15 feet from residential structures on adjacent lots.",
+    "note": "In the AG district it is 100 feet from adjoining property lines."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 6.B requires an enclosed, predator-proof coop and run in the rear yard, at least 10 feet from property lines and 15 feet from residential structures on adjacent lots."
+   }
+  },
+  {
+   "id": "bloomington-il",
+   "city": "Bloomington",
+   "state": "IL",
+   "zips": [
+    "61701",
+    "61704",
+    "61705"
+   ],
+   "names": [
+    "bloomington",
+    "city of bloomington"
+   ],
+   "page": "laws/bloomington-il.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 hens on lots of 1 acre or less; 1 more per extra half acre (5 at 1.5 acres, 6 at 2 acres)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 4
+     },
+     {
+      "minSqft": 65340,
+      "hens": 5
+     },
+     {
+      "minSqft": 87120,
+      "hens": 6
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City accessory use permit required ($100 to start, then $25 a year to renew)."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Section 44-1011 does not allow enclosures in any front or side yard, and they must be at least 10 feet from all property lines.",
+    "note": "Lots over 2 acres can have more than 6, at 1 more per half acre"
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 44-1011 does not allow enclosures in any front or side yard, and they must be at least 10 feet from all property lines."
+   }
+  },
+  {
+   "id": "bloomington-in",
+   "city": "Bloomington",
+   "state": "IN",
+   "zips": [
+    "47401",
+    "47403",
+    "47404",
+    "47405",
+    "47406",
+    "47408"
+   ],
+   "names": [
+    "bloomington",
+    "city of bloomington"
+   ],
+   "page": "laws/bloomington-in.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens",
+    "max": 5
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City chicken flock permit required (no fee, renewed every year)"
+   },
+   "nb": {
+    "ft": 20,
+    "src": "Section 7.21.057 requires the coop and run to be at least 20 feet from any building used for human housing that the chicken owner does not own or occupy."
+   },
+   "line": {
+    "ft": 12,
+    "src": "Section 7.21.057 requires the coop and run to be at least 12 feet from the property line of any neighboring lot."
+   }
+  },
+  {
+   "id": "boise-id",
+   "city": "Boise",
+   "state": "ID",
+   "zips": [
+    "83702",
+    "83703",
+    "83704",
+    "83705",
+    "83706",
+    "83708",
+    "83709",
+    "83712",
+    "83713",
+    "83716"
+   ],
+   "names": [
+    "boise",
+    "city of boise"
+   ],
+   "page": "laws/boise-id.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens as pets; larger flocks fall under the livestock rules and need at least half an acre",
+    "max": 6,
+    "note": "Larger flocks need at least half an acre and follow the livestock rules."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited unless an overlay zone or the city approves them"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read"
+   },
+   "nb": {
+    "ft": 10,
+    "src": "Section 11-03-03.2.I says structures housing pets must be at least 10 feet from any building on an adjacent lot that is used, or could be used, as a home."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 11-03-03.1.B says a detached accessory building may not be in front of the primary building unless the city approves it."
+   }
+  },
+  {
+   "id": "boston-ma",
+   "city": "Boston",
+   "state": "MA",
+   "zips": [
+    "02108",
+    "02109",
+    "02110",
+    "02111",
+    "02113",
+    "02114",
+    "02115",
+    "02116",
+    "02118",
+    "02119",
+    "02120",
+    "02121",
+    "02122",
+    "02124",
+    "02125",
+    "02126",
+    "02127",
+    "02128",
+    "02129",
+    "02130",
+    "02131",
+    "02132",
+    "02133",
+    "02134",
+    "02135",
+    "02136",
+    "02163",
+    "02199",
+    "02203",
+    "02210",
+    "02215",
+    "02222"
+   ],
+   "names": [
+    "boston",
+    "city of boston"
+   ],
+   "page": "laws/boston-ma.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 adult hens per lot, plus up to 6 replacement chicks or pullets",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City live fowl permit required every year."
+   },
+   "nb": {
+    "ft": 15,
+    "src": "In residential districts, section 89-9 keeps coops and runs at least 15 feet from habitable structures on adjacent properties, unless the neighboring owner agrees in writing.",
+    "note": "In residential districts. The neighboring owner can agree in writing to less."
+   },
+   "line": {
+    "ft": 5,
+    "src": "Coops and runs must be in the rear yard and at least 5 feet from all property lines, unless a solid barrier such as a wall or fence stands on the line.",
+    "note": "Does not apply where a solid barrier stands on the property line."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Coops and runs must be in the rear yard and at least 5 feet from all property lines, unless a solid barrier such as a wall or fence stands on the line."
+   }
+  },
+  {
+   "id": "brooklyn-park-mn",
+   "city": "Brooklyn Park",
+   "state": "MN",
+   "zips": [
+    "55428",
+    "55443",
+    "55444",
+    "55445"
+   ],
+   "names": [
+    "brooklyn park",
+    "city of brooklyn park"
+   ],
+   "page": "laws/brooklyn-park-mn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed on lots under 5 acres",
+    "max": 0
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters are not allowed on lots under 5 acres; the sections we read give no separate rooster rule for larger lots"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   }
+  },
+  {
+   "id": "buffalo-ny",
+   "city": "Buffalo",
+   "state": "NY",
+   "zips": [
+    "14201",
+    "14202",
+    "14203",
+    "14204",
+    "14206",
+    "14207",
+    "14208",
+    "14209",
+    "14210",
+    "14211",
+    "14212",
+    "14213",
+    "14214",
+    "14215",
+    "14216",
+    "14217",
+    "14218",
+    "14219",
+    "14220",
+    "14221",
+    "14222",
+    "14223",
+    "14224",
+    "14225",
+    "14226",
+    "14227",
+    "14228"
+   ],
+   "names": [
+    "buffalo",
+    "city of buffalo"
+   ],
+   "page": "laws/buffalo-ny.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens",
+    "max": 5
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City license required ($25 per hen a year, up to $125)."
+   },
+   "nb": {
+    "ft": 20,
+    "src": "The coop must be at least 20 feet from any door or window of a dwelling, school, church, or other occupied structure other than your own home, under section 341-11.3.",
+    "note": "Measured to the doors and windows of neighbors' homes, not the walls."
+   },
+   "line": {
+    "ft": 5,
+    "src": "The coop must be at least 5 feet from a side lot line and 18 inches (1.5 feet) from a rear lot line."
+   },
+   "rear": {
+    "ft": 1.5,
+    "src": "The coop must be at least 5 feet from a side lot line and 18 inches (1.5 feet) from a rear lot line.",
+    "note": "5 feet where your rear line is a neighbor's side or front lot line."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Hens must be kept in the rear or backyard, and section 341-11.3 bars them from front yards and side street yards."
+   },
+   "renters": {
+    "src": "Get written consent from all residents of adjacent properties, plus the building owner and all other tenants if you live in a duplex or apartment building."
+   }
+  },
+  {
+   "id": "burlington-vt",
+   "city": "Burlington",
+   "state": "VT",
+   "zips": [
+    "05401",
+    "05408"
+   ],
+   "names": [
+    "burlington",
+    "burlington vermont",
+    "burlington vt",
+    "city of burlington"
+   ],
+   "page": "laws/burlington-vt.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "No fixed limit; each hen needs 1.5 sq ft of coop and 3 sq ft of pen",
+    "max": null,
+    "note": "Each hen needs 1.5 square feet of coop and 3 square feet of pen."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited, except in zoning districts where agriculture is allowed"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "Registration required for 5 or more chickens ($25 per registration)."
+   },
+   "line": {
+    "ft": 10,
+    "src": "All enclosures and fenced areas must be at least 10 feet from all property lines, under section 17-19(g).",
+    "note": "5 feet with written approval from the neighboring property owner."
+   }
+  },
+  {
+   "id": "burnsville-mn",
+   "city": "Burnsville",
+   "state": "MN",
+   "zips": [
+    "55306",
+    "55337"
+   ],
+   "names": [
+    "burnsville",
+    "city of burnsville"
+   ],
+   "page": "laws/burnsville-mn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 hens, counting ducks and quail",
+    "max": 4,
+    "note": "Ducks and quail count toward the 4."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited, except where the code allows them"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "nb": {
+    "ft": 50,
+    "src": "Section 6-2-27 requires the coop and run to be at least 50 feet from any residential structure on an adjacent lot and 10 feet from the property line."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Section 6-2-27 requires the coop and run to be at least 50 feet from any residential structure on an adjacent lot and 10 feet from the property line."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 6-2-27 says coops and runs may not be in the front or side yard."
+   }
+  },
+  {
+   "id": "carmel-in",
+   "city": "Carmel",
+   "state": "IN",
+   "zips": [
+    "46032",
+    "46033",
+    "46082"
+   ],
+   "names": [
+    "carmel",
+    "carmel in",
+    "city of carmel"
+   ],
+   "page": "laws/carmel-in.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens in the back yard",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters only in the AG-1 agricultural district"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "City improvement location permit required for an accessory building such as a coop."
+   },
+   "line": {
+    "ft": 5,
+    "src": "UDO Section 5.02(B)(1)(b) says an accessory building more than 10 feet from the house must be at least 5 feet from the side and rear lot lines, or the easement plus 3 feet, whichever is greater.",
+    "note": "5 feet applies when the coop is more than 10 feet from the house. An easement plus 3 feet applies if that is greater. Closer to the house, the house's own side and rear yards apply."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Sec. 6-93 bars chickens on less than three acres outside an agricultural district, but it makes an exception for up to 6 female chickens in the back yard of a lot in a non-agricultural area."
+   }
+  },
+  {
+   "id": "charlotte-nc",
+   "city": "Charlotte",
+   "state": "NC",
+   "zips": [
+    "28202",
+    "28203",
+    "28204",
+    "28205",
+    "28206",
+    "28207",
+    "28208",
+    "28209",
+    "28210",
+    "28211",
+    "28212",
+    "28213",
+    "28214",
+    "28215",
+    "28216",
+    "28217",
+    "28226",
+    "28227",
+    "28244",
+    "28246",
+    "28254",
+    "28262",
+    "28269",
+    "28270",
+    "28273",
+    "28277",
+    "28278",
+    "28280",
+    "28281",
+    "28282",
+    "28284",
+    "28285",
+    "28287"
+   ],
+   "names": [
+    "charlotte",
+    "city of charlotte"
+   ],
+   "page": "laws/charlotte-nc.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "No more than 20 fowl per acre, scaled to your lot size (a quarter acre works out to 5)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "perAcre": 20,
+      "cap": null
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "unclear",
+    "src": "The section we read does not state a rooster rule; noise rules cover animals that crow"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City permit required ($40 per household, renewed every year)"
+   },
+   "line": {
+    "ft": 25,
+    "src": "Section 3-102(c)(1) says the coop must be a minimum of 25 feet from any property line."
+   }
+  },
+  {
+   "id": "cleveland-oh",
+   "city": "Cleveland",
+   "state": "OH",
+   "zips": [
+    "44102",
+    "44103",
+    "44104",
+    "44105",
+    "44106",
+    "44108",
+    "44109",
+    "44110",
+    "44111",
+    "44112",
+    "44113",
+    "44114",
+    "44115",
+    "44118",
+    "44119",
+    "44120",
+    "44121",
+    "44124",
+    "44125",
+    "44126",
+    "44127",
+    "44128",
+    "44129",
+    "44130",
+    "44134",
+    "44135",
+    "44143",
+    "44144"
+   ],
+   "names": [
+    "city of cleveland",
+    "cleveland"
+   ],
+   "page": "laws/cleveland-oh.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "1 chicken per 800 square feet of lot in residential districts (6 on a 4,800 square foot lot), counted together with ducks, rabbits, and similar animals",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 0
+     },
+     {
+      "minSqft": 800,
+      "perAcre": 54.45,
+      "cap": null
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters prohibited in residential districts unless the parcel is at least 1 acre and the coop is at least 100 feet from all property lines"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Two-year city license required from the Department of Public Health."
+   },
+   "line": {
+    "ft": 5,
+    "src": "Section 347.02 says coops and cages may not be within 5 feet of a side yard line or within 18 inches (1.5 feet) of a rear yard line.",
+    "note": "Roosters need at least 1 acre and 100 feet to all property lines."
+   },
+   "rear": {
+    "ft": 1.5,
+    "src": "Section 347.02 says coops and cages may not be within 5 feet of a side yard line or within 18 inches (1.5 feet) of a rear yard line.",
+    "note": "5 feet where your rear lot line is a side or front lot line of the property behind you."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 347.02 does not allow coops or cages in front yards or side street yards."
+   }
+  },
+  {
+   "id": "colorado-springs-co",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "zips": [
+    "80902",
+    "80903",
+    "80904",
+    "80905",
+    "80906",
+    "80907",
+    "80908",
+    "80909",
+    "80910",
+    "80911",
+    "80912",
+    "80913",
+    "80915",
+    "80916",
+    "80917",
+    "80918",
+    "80919",
+    "80920",
+    "80921",
+    "80922",
+    "80923",
+    "80924",
+    "80925",
+    "80926",
+    "80927",
+    "80928",
+    "80929",
+    "80930",
+    "80938",
+    "80939",
+    "80951"
+   ],
+   "names": [
+    "city of colorado springs",
+    "colorado springs"
+   ],
+   "page": "laws/colorado-springs-co.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 10 chickens",
+    "max": 10
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 7.3.304 says accessory structures are not allowed in front yards unless the code specifically permits them."
+   }
+  },
+  {
+   "id": "denver-co",
+   "city": "Denver",
+   "state": "CO",
+   "zips": [
+    "80202",
+    "80203",
+    "80204",
+    "80205",
+    "80206",
+    "80207",
+    "80209",
+    "80210",
+    "80211",
+    "80212",
+    "80216",
+    "80218",
+    "80219",
+    "80220",
+    "80222",
+    "80223",
+    "80224",
+    "80230",
+    "80231",
+    "80236",
+    "80237",
+    "80238",
+    "80239",
+    "80246",
+    "80249",
+    "80264",
+    "80265",
+    "80266",
+    "80290",
+    "80293",
+    "80294",
+    "80299"
+   ],
+   "names": [
+    "city of denver",
+    "denver"
+   ],
+   "page": "laws/denver-co.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 8 hens, counting ducks",
+    "max": 8,
+    "note": "Ducks count toward the 8."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters not allowed under the standard permit; a separate Livestock or Fowl permit is needed"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Food-Producing Animals permit required ($25 one-time fee per property)."
+   },
+   "nb": {
+    "ft": 15,
+    "src": "Section 11.8.5 says the coop may not be closer than 15 feet to a structure on a neighboring lot that contains a dwelling unit, or to someone else's home in the main building on your own lot."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 11.8.5 says that on residential lots the birds must be kept in the rear half of the lot depth.",
+    "note": "The rule is the rear 50% of the lot depth."
+   }
+  },
+  {
+   "id": "detroit-mi",
+   "city": "Detroit",
+   "state": "MI",
+   "zips": [
+    "48201",
+    "48202",
+    "48204",
+    "48205",
+    "48206",
+    "48207",
+    "48208",
+    "48209",
+    "48210",
+    "48211",
+    "48213",
+    "48214",
+    "48215",
+    "48216",
+    "48217",
+    "48219",
+    "48221",
+    "48223",
+    "48224",
+    "48226",
+    "48227",
+    "48228",
+    "48233",
+    "48234",
+    "48235",
+    "48238",
+    "48242",
+    "48243"
+   ],
+   "names": [
+    "city of detroit",
+    "detroit"
+   ],
+   "page": "laws/detroit-mi.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 8 chickens and ducks combined at a home (up to 12 at urban gardens and farms)",
+    "max": 8,
+    "note": "Ducks count toward the 8."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City license required from Detroit Animal Care and Control."
+   },
+   "nb": {
+    "ft": 30,
+    "src": "The city's Animal Husbandry page requires a setback of 30 feet from neighbors' homes."
+   },
+   "line": {
+    "ft": 5,
+    "src": "The city's Animal Husbandry page requires 5 feet from the side property line, and 5 feet from the back property line if there is no alley."
+   },
+   "rear": {
+    "ft": 5,
+    "src": "The city's Animal Husbandry page requires 5 feet from the side property line, and 5 feet from the back property line if there is no alley.",
+    "note": "The 5 feet applies where there is no alley behind the lot."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The city's September 2024 Animal Keeping fact sheet, written before the ordinance was adopted, says the enclosure must be in the rear of the owner's property."
+   }
+  },
+  {
+   "id": "dublin-oh",
+   "city": "Dublin",
+   "state": "OH",
+   "zips": [
+    "43016",
+    "43017"
+   ],
+   "names": [
+    "city of dublin",
+    "dublin",
+    "dublin oh"
+   ],
+   "page": "laws/dublin-oh.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed on regular home lots (only on land zoned Rural, where the code states no number)",
+    "max": 0,
+    "note": "Chickens are allowed as farming only on land zoned Rural. The code states no number there."
+   },
+   "roosters": {
+    "rule": "unclear",
+    "src": "The sections we read do not state a rooster rule"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   }
+  },
+  {
+   "id": "durham-nc",
+   "city": "Durham",
+   "state": "NC",
+   "zips": [
+    "27701",
+    "27703",
+    "27704",
+    "27705",
+    "27706",
+    "27707",
+    "27712",
+    "27713"
+   ],
+   "names": [
+    "city of durham",
+    "durham"
+   ],
+   "page": "laws/durham-nc.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 10 hens per lot",
+    "max": 10
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters not allowed (only female chickens)"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "line": {
+    "ft": 15,
+    "src": "Section 5.4.12 says the coop must be at least 15 feet from any property line or public right-of-way.",
+    "note": "The pen can be 5 feet from the line; only the coop needs 15 feet."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 5.4.1, which coops must also follow, says accessory structures at single-family homes and duplexes go behind the front building line of the house, with an exception for some lots of 2 acres or more in the RR district."
+   }
+  },
+  {
+   "id": "eugene-or",
+   "city": "Eugene",
+   "state": "OR",
+   "zips": [
+    "97401",
+    "97402",
+    "97403",
+    "97404",
+    "97405",
+    "97408"
+   ],
+   "names": [
+    "city of eugene",
+    "eugene"
+   ],
+   "page": "laws/eugene-or.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 birds over six months old, plus 6 younger birds, on lots under 20,000 square feet; 1 per 1,000 square feet on larger lots",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 6
+     },
+     {
+      "minSqft": 20000,
+      "perAcre": 43.56,
+      "cap": null
+     }
+    ],
+    "note": "Up to 6 more birds under six months old are allowed on lots under 20,000 square feet. Larger lots get 1 per 1,000 square feet."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No license required."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Section 9.5250 says animal shelters must be at least 10 feet from all property lines, unless the adjacent owner allows a closer spot in writing.",
+    "note": "Covered runs count too. Closer is allowed with the adjacent owner's written permission."
+   }
+  },
+  {
+   "id": "fargo-nd",
+   "city": "Fargo",
+   "state": "ND",
+   "zips": [
+    "58102",
+    "58103",
+    "58104"
+   ],
+   "names": [
+    "city of fargo",
+    "fargo"
+   ],
+   "page": "laws/fargo-nd.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 chickens",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City permit required ($10 a year)"
+   },
+   "line": {
+    "ft": 3,
+    "src": "Section 12-0310 and the city page say coops and runs may not be in the front yard and must be at least 3 feet from any adjacent premises."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 12-0310 and the city page say coops and runs may not be in the front yard and must be at least 3 feet from any adjacent premises."
+   }
+  },
+  {
+   "id": "fishers-in",
+   "city": "Fishers",
+   "state": "IN",
+   "zips": [
+    "46037",
+    "46038",
+    "46085"
+   ],
+   "names": [
+    "city of fishers",
+    "fishers"
+   ],
+   "page": "laws/fishers-in.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed on lots under 5 acres (on 5 acres, 12 in the ER district or 15 in the AG and OS districts)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 0
+     },
+     {
+      "minSqft": 217800,
+      "hens": 12
+     }
+    ],
+    "note": "Only in the AG, ER, and OS districts on 5 acres or more. 12 is the ER figure for 5 acres; AG and OS allow 15."
+   },
+   "roosters": {
+    "rule": "unclear",
+    "src": "The section we read does not state a separate rooster rule"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read."
+   },
+   "line": {
+    "ft": 100,
+    "src": "Section 5.6.2 says coops, pens, and the area around them must be at least 100 feet from the property line in the ER district.",
+    "note": "200 feet in the AG district."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 5.6.2 says coops and pens may not be in an established front yard and may cover no more than 10% of the lot."
+   }
+  },
+  {
+   "id": "fort-wayne-in",
+   "city": "Fort Wayne",
+   "state": "IN",
+   "zips": [
+    "46802",
+    "46803",
+    "46804",
+    "46805",
+    "46806",
+    "46807",
+    "46808",
+    "46809",
+    "46814",
+    "46815",
+    "46816",
+    "46818",
+    "46819",
+    "46825",
+    "46835",
+    "46845"
+   ],
+   "names": [
+    "city of fort wayne",
+    "fort wayne",
+    "ft wayne",
+    "ft. wayne"
+   ],
+   "page": "laws/fort-wayne-in.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed within city limits",
+    "max": 0,
+    "note": "City code allows an exception only if the Department of Planning Services approves it."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited, the same as all chickens"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is offered in the sources we read."
+   }
+  },
+  {
+   "id": "fort-worth-tx",
+   "city": "Fort Worth",
+   "state": "TX",
+   "zips": [
+    "76102",
+    "76103",
+    "76104",
+    "76105",
+    "76106",
+    "76107",
+    "76108",
+    "76109",
+    "76110",
+    "76111",
+    "76112",
+    "76114",
+    "76115",
+    "76116",
+    "76118",
+    "76119",
+    "76120",
+    "76123",
+    "76126",
+    "76131",
+    "76132",
+    "76133",
+    "76134",
+    "76135",
+    "76137",
+    "76140",
+    "76148",
+    "76155",
+    "76164",
+    "76177",
+    "76179"
+   ],
+   "names": [
+    "city of fort worth",
+    "fort worth",
+    "ft worth",
+    "ft. worth"
+   ],
+   "page": "laws/fort-worth-tx.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 12 fowl on half an acre or less, 25 over half an acre and under one acre, 50 on one acre or more",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 12
+     },
+     {
+      "minSqft": 21781,
+      "hens": 25
+     },
+     {
+      "minSqft": 43560,
+      "hens": 50
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Up to two roosters, counted in the bird limit"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "nb": {
+    "ft": 50,
+    "src": "Section 11A-22(b) bars keeping fowl within 50 feet of any regulated structure, which includes any home other than the keeper's own, restaurants, churches, schools, hospitals, daycares, medical or dental offices, and hotels.",
+    "note": "Also applies to restaurants, churches, schools, hospitals, daycares, medical offices, and hotels."
+   }
+  },
+  {
+   "id": "fresno-ca",
+   "city": "Fresno",
+   "state": "CA",
+   "zips": [
+    "93650",
+    "93701",
+    "93702",
+    "93703",
+    "93704",
+    "93705",
+    "93706",
+    "93710",
+    "93711",
+    "93720",
+    "93721",
+    "93722",
+    "93723",
+    "93725",
+    "93726",
+    "93727",
+    "93728",
+    "93730",
+    "93737"
+   ],
+   "names": [
+    "city of fresno",
+    "fresno"
+   ],
+   "page": "laws/fresno-ca.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed in residential zones",
+    "max": 0
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited in residential zones"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the pages we read."
+   }
+  },
+  {
+   "id": "gainesville-fl",
+   "city": "Gainesville",
+   "state": "FL",
+   "zips": [
+    "32601",
+    "32603",
+    "32605",
+    "32606",
+    "32607",
+    "32608",
+    "32609",
+    "32641",
+    "32653"
+   ],
+   "names": [
+    "city of gainesville",
+    "gainesville"
+   ],
+   "page": "laws/gainesville-fl.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 10 hens per single-family home",
+    "max": 10
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 30-5.39 says the coop and fenced pen must be in the rear half of the lot, behind the main house."
+   }
+  },
+  {
+   "id": "greensboro-nc",
+   "city": "Greensboro",
+   "state": "NC",
+   "zips": [
+    "27401",
+    "27403",
+    "27405",
+    "27406",
+    "27407",
+    "27408",
+    "27409",
+    "27410",
+    "27455",
+    "27495"
+   ],
+   "names": [
+    "city of greensboro",
+    "greensboro"
+   ],
+   "page": "laws/greensboro-nc.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens inside the city limits",
+    "max": 5
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Coop and pen permit required from the Planning Department."
+   },
+   "line": {
+    "ft": 15,
+    "src": "The coop and pen are allowed only in the rear yard and must be at least 15 feet from the side and rear property lines."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The coop and pen are allowed only in the rear yard and must be at least 15 feet from the side and rear property lines."
+   },
+   "closer": {
+    "src": "The coop and pen must be closer to the owner's main building than to any main building next door."
+   }
+  },
+  {
+   "id": "jacksonville-fl",
+   "city": "Jacksonville",
+   "state": "FL",
+   "zips": [
+    "32099",
+    "32202",
+    "32204",
+    "32205",
+    "32206",
+    "32207",
+    "32208",
+    "32209",
+    "32210",
+    "32211",
+    "32212",
+    "32216",
+    "32217",
+    "32218",
+    "32219",
+    "32220",
+    "32221",
+    "32222",
+    "32223",
+    "32224",
+    "32225",
+    "32226",
+    "32227",
+    "32234",
+    "32244",
+    "32246",
+    "32254",
+    "32256",
+    "32257",
+    "32258",
+    "32277"
+   ],
+   "names": [
+    "city of jacksonville",
+    "jacksonville"
+   ],
+   "page": "laws/jacksonville-fl.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens on lots up to 1 acre; up to 10 on 1 to 2 acres; up to 15 on more than 2 acres",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 5
+     },
+     {
+      "minSqft": 43560,
+      "hens": 10
+     },
+     {
+      "minSqft": 87120,
+      "hens": 15
+     }
+    ],
+    "note": "The code counts extra hens by each half acre over 1 acre. Confirm with the city if your lot is over 1 acre."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City hen permit required (one-time $25 fee)"
+   },
+   "line": {
+    "ft": 5,
+    "src": "The city's 2025 permit application says coops and enclosures must sit at least 5 feet from the rear and side property lines, the setback for accessory structures."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The city's 2025 permit application says coops go in the back yard, with an exception for through lots, and must be screened from neighbors by an opaque fence or other visual barrier."
+   },
+   "renters": {
+    "src": "Hens are not allowed at duplexes, triplexes, other multi-family properties, mobile home parks, RV parks or rental communities."
+   }
+  },
+  {
+   "id": "joliet-il",
+   "city": "Joliet",
+   "state": "IL",
+   "zips": [
+    "60431",
+    "60432",
+    "60433",
+    "60435",
+    "60436"
+   ],
+   "names": [
+    "city of joliet",
+    "joliet"
+   ],
+   "page": "laws/joliet-il.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed unless you live on a city-designated farm",
+    "max": 0
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited unless you live on a city-designated farm"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No backyard chicken permit is stated in the city pages we read."
+   }
+  },
+  {
+   "id": "kansas-city-mo",
+   "city": "Kansas City",
+   "state": "MO",
+   "zips": [
+    "64101",
+    "64102",
+    "64105",
+    "64106",
+    "64108",
+    "64109",
+    "64110",
+    "64111",
+    "64112",
+    "64113",
+    "64114",
+    "64116",
+    "64117",
+    "64118",
+    "64119",
+    "64120",
+    "64123",
+    "64124",
+    "64125",
+    "64126",
+    "64127",
+    "64128",
+    "64129",
+    "64130",
+    "64131",
+    "64132",
+    "64133",
+    "64134",
+    "64136",
+    "64137",
+    "64138",
+    "64139",
+    "64145",
+    "64146",
+    "64147",
+    "64149",
+    "64151",
+    "64152",
+    "64153",
+    "64154",
+    "64155",
+    "64156",
+    "64157",
+    "64158",
+    "64161",
+    "64163",
+    "64164",
+    "64165",
+    "64166",
+    "64167"
+   ],
+   "names": [
+    "city of kansas city",
+    "kansas city"
+   ],
+   "page": "laws/kansas-city-mo.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 15 grown chickens within 100 feet of someone else's home (the section we read states no limit farther away)",
+    "max": 15,
+    "note": "The 15 bird limit applies within 100 feet of someone else's home. No limit is stated beyond that."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Crowing roosters must be at least 300 feet from any home but yours"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "Special exception required to keep a coop within 100 feet of someone else's home."
+   },
+   "nb": {
+    "ft": 100,
+    "src": "Section 14-15(a) says a chicken coop or pen must be at least 100 feet from any residence other than the dwelling of the owner or keeper of the birds.",
+    "note": "A special exception with neighbor consent can allow a closer coop."
+   },
+   "line": {
+    "ft": 30,
+    "src": "Zoning Section 88-305-02 says structures designed to contain animals must be at least 30 feet from rear property lines and at least 30 feet from interior property lines, and accessory structures may not be in front or street side yards.",
+    "note": "From the zoning code. Confirm with City Planning."
+   },
+   "own": {
+    "ft": 10,
+    "src": "The same section says accessory buildings must be at least 10 feet from other buildings on the same lot."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Zoning Section 88-305-02 says structures designed to contain animals must be at least 30 feet from rear property lines and at least 30 feet from interior property lines, and accessory structures may not be in front or street side yards."
+   }
+  },
+  {
+   "id": "knoxville-tn",
+   "city": "Knoxville",
+   "state": "TN",
+   "zips": [
+    "37902",
+    "37909",
+    "37912",
+    "37914",
+    "37915",
+    "37916",
+    "37917",
+    "37918",
+    "37919",
+    "37920",
+    "37921",
+    "37922",
+    "37923",
+    "37924",
+    "37929",
+    "37931",
+    "37932",
+    "37938"
+   ],
+   "names": [
+    "city of knoxville",
+    "knoxville"
+   ],
+   "page": "laws/knoxville-tn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens per lot",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Hens only, roosters not allowed"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City hen permit required ($25 a year)."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Term 20 says the henhouse and the fenced enclosure must each be at least 10 feet from any abutting property line, and term 21 does not allow henhouses or enclosures in front yards."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Term 20 says the henhouse and the fenced enclosure must each be at least 10 feet from any abutting property line, and term 21 does not allow henhouses or enclosures in front yards."
+   },
+   "renters": {
+    "src": "If you rent, get the property owner's approval."
+   }
+  },
+  {
+   "id": "lansing-mi",
+   "city": "Lansing",
+   "state": "MI",
+   "zips": [
+    "48906",
+    "48910",
+    "48911",
+    "48912",
+    "48915",
+    "48917",
+    "48924",
+    "48933"
+   ],
+   "names": [
+    "city of lansing",
+    "lansing"
+   ],
+   "page": "laws/lansing-mi.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens",
+    "max": 5
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read"
+   },
+   "nb": {
+    "ft": 40,
+    "src": "Section 1250.02.04(d) also requires at least 40 feet from any residential structure on an adjacent property.",
+    "note": "Closer is allowed with the neighbor's written consent."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Section 1250.02.04(d) says a covered or fenced enclosure must be at least 10 feet from the property line of any adjacent property.",
+    "note": "Closer is allowed with the neighbor's written consent."
+   }
+  },
+  {
+   "id": "lawrence-ks",
+   "city": "Lawrence",
+   "state": "KS",
+   "zips": [
+    "66044",
+    "66046",
+    "66047",
+    "66049"
+   ],
+   "names": [
+    "city of lawrence",
+    "lawrence",
+    "lawrence ks"
+   ],
+   "page": "laws/lawrence-ks.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "1 bird per 500 sq ft of lot, rounded down (20 at most; chickens and ducks count together)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 0
+     },
+     {
+      "minSqft": 500,
+      "perAcre": 87.121,
+      "cap": 20
+     }
+    ],
+    "note": "1 bird per 500 square feet of lot, rounded down. Ducks count too."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read"
+   },
+   "line": {
+    "ft": 5,
+    "src": "Section 20-809(a)(3)(C) says a coop may never be nearer than 5 feet from any neighboring property line.",
+    "note": "A coop that counts as an accessory structure must also meet the zoning setbacks. Ask the city."
+   }
+  },
+  {
+   "id": "lincoln-ne",
+   "city": "Lincoln",
+   "state": "NE",
+   "zips": [
+    "68502",
+    "68503",
+    "68504",
+    "68505",
+    "68506",
+    "68507",
+    "68508",
+    "68510",
+    "68512",
+    "68514",
+    "68516",
+    "68517",
+    "68520",
+    "68521",
+    "68522",
+    "68523",
+    "68524",
+    "68526",
+    "68527",
+    "68528",
+    "68531",
+    "68532",
+    "68588"
+   ],
+   "names": [
+    "city of lincoln",
+    "lincoln"
+   ],
+   "page": "laws/lincoln-ne.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 20 chickens on lots of 1 acre or less (3 or more need a permit)",
+    "max": 20,
+    "note": "Birds over 5 pounds have a lower maximum of 5."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "City permit required for 3 or more chickens ($50 a year)."
+   },
+   "nb": {
+    "ft": 50,
+    "src": "Section 6.04.040 says pens, enclosures, and shelters must be at least 50 feet from neighbors' houses."
+   },
+   "line": {
+    "ft": 5,
+    "src": "Section 6.04.040 says pens, enclosures, and shelters must be at least 5 feet from the property line."
+   }
+  },
+  {
+   "id": "long-beach-ca",
+   "city": "Long Beach",
+   "state": "CA",
+   "zips": [
+    "90802",
+    "90803",
+    "90804",
+    "90805",
+    "90806",
+    "90807",
+    "90808",
+    "90810",
+    "90813",
+    "90814",
+    "90815",
+    "90822",
+    "90831",
+    "90833"
+   ],
+   "names": [
+    "city of long beach",
+    "long beach"
+   ],
+   "page": "laws/long-beach-ca.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 chickens without a permit, up to 20 with a permit",
+    "max": 4,
+    "note": "Up to 20 with a permit and more distance from neighbors' homes."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Crowing fowl prohibited"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "Permit required for 5 or more chickens."
+   },
+   "nb": {
+    "ft": 10,
+    "src": "Section 6.20.140 says 1 to 4 chickens must be at least 10 feet from any other person's dwelling.",
+    "note": "35 ft for 5 to 10 chickens, 50 ft for 11 to 20."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 6.20.070 says fowl and their enclosures may not be in the front yard, and fowl may not run loose."
+   }
+  },
+  {
+   "id": "longmont-co",
+   "city": "Longmont",
+   "state": "CO",
+   "zips": [
+    "80501",
+    "80503",
+    "80504"
+   ],
+   "names": [
+    "city of longmont",
+    "longmont"
+   ],
+   "page": "laws/longmont-co.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 hens per parcel",
+    "max": 4
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited outside agricultural zones"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City permit required ($30 one-time fee)."
+   },
+   "nb": {
+    "ft": 6,
+    "src": "The permit form requires coops to be at least 6 feet from any side or rear property line and at least 6 feet from any other structure."
+   },
+   "line": {
+    "ft": 6,
+    "src": "The permit form requires coops to be at least 6 feet from any side or rear property line and at least 6 feet from any other structure.",
+    "note": "Coops built before February 1, 2009 may be closer with the abutting owner's written consent."
+   },
+   "own": {
+    "ft": 6,
+    "src": "The permit form requires coops to be at least 6 feet from any side or rear property line and at least 6 feet from any other structure."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The permit form keeps hens in the rear yard or backyard and bars a coop between the rear of the structure and the front lot line."
+   }
+  },
+  {
+   "id": "louisville-ky",
+   "city": "Louisville",
+   "state": "KY",
+   "zips": [
+    "40202",
+    "40203",
+    "40204",
+    "40205",
+    "40206",
+    "40207",
+    "40208",
+    "40209",
+    "40210",
+    "40211",
+    "40212",
+    "40213",
+    "40214",
+    "40215",
+    "40216",
+    "40217",
+    "40218",
+    "40219",
+    "40220",
+    "40222",
+    "40223",
+    "40228",
+    "40229",
+    "40241",
+    "40242",
+    "40243",
+    "40245",
+    "40258",
+    "40272",
+    "40291",
+    "40293",
+    "40299"
+   ],
+   "names": [
+    "city of louisville",
+    "louisville",
+    "louisville metro"
+   ],
+   "page": "laws/louisville-ky.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens on lots under 0.5 acre; no cap stated on 0.5 acre or more",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 5
+     },
+     {
+      "minSqft": 21780,
+      "hens": null
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "No more than one crowing bird on lots under 0.5 acre; no cap stated on larger lots"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read."
+   }
+  },
+  {
+   "id": "missoula-mt",
+   "city": "Missoula",
+   "state": "MT",
+   "zips": [
+    "59801",
+    "59802",
+    "59803",
+    "59804",
+    "59808"
+   ],
+   "names": [
+    "city of missoula",
+    "missoula"
+   ],
+   "page": "laws/missoula-mt.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Hens only on lots under 1 acre (the code allows female chickens)"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Animal Control permit required ($30; the page does not state how long it lasts)."
+   },
+   "nb": {
+    "ft": 20,
+    "src": "Section 6.07.1010 requires the coop to be at least 20 feet from any residential structure occupied by someone other than the owner, custodian or keeper of the birds.",
+    "note": "On lots of one acre or more, housing must also be 50 feet from any property line."
+   }
+  },
+  {
+   "id": "nashville-tn",
+   "city": "Nashville",
+   "state": "TN",
+   "zips": [
+    "37013",
+    "37076",
+    "37080",
+    "37115",
+    "37138",
+    "37189",
+    "37201",
+    "37203",
+    "37204",
+    "37205",
+    "37206",
+    "37207",
+    "37208",
+    "37209",
+    "37210",
+    "37211",
+    "37212",
+    "37213",
+    "37214",
+    "37215",
+    "37216",
+    "37217",
+    "37218",
+    "37219",
+    "37220",
+    "37221",
+    "37228",
+    "37238"
+   ],
+   "names": [
+    "city of nashville",
+    "metro nashville",
+    "nashville",
+    "nashville-davidson"
+   ],
+   "page": "laws/nashville-tn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 2 hens on lots up to 5,009 sq ft (4 hens on 5,010 to 10,236 sq ft, 6 hens on 10,237 sq ft or more)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 2
+     },
+     {
+      "minSqft": 5010,
+      "hens": 4
+     },
+     {
+      "minSqft": 10237,
+      "hens": 6
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Metro hen permit required ($25 a year)."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "Rule 9 says the enclosure must be at least 25 feet from any residential structure other than the permit holder's own home, and at least 10 feet from any property line."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Rule 9 says the enclosure must be at least 25 feet from any residential structure other than the permit holder's own home, and at least 10 feet from any property line."
+   },
+   "yard": {
+    "rule": "rearOrSide",
+    "src": "Rule 8 says hens must be kept in the side or rear yard and never in the front yard.",
+    "note": "In a side yard, the coop must be screened from public streets"
+   },
+   "renters": {
+    "src": "If you rent, get a letter of permission from the landowner."
+   }
+  },
+  {
+   "id": "new-orleans-la",
+   "city": "New Orleans",
+   "state": "LA",
+   "zips": [
+    "70112",
+    "70113",
+    "70114",
+    "70115",
+    "70116",
+    "70117",
+    "70118",
+    "70119",
+    "70122",
+    "70124",
+    "70125",
+    "70126",
+    "70127",
+    "70128",
+    "70129",
+    "70130",
+    "70131",
+    "70139",
+    "70145",
+    "70146",
+    "70163",
+    "70170"
+   ],
+   "names": [
+    "city of new orleans",
+    "new orleans",
+    "nola"
+   ],
+   "page": "laws/new-orleans-la.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 chickens per property",
+    "max": 6,
+    "note": "More than 6 needs conditional use approval."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited (a chick of unknown sex may be kept for up to six months)"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read for 6 or fewer birds."
+   },
+   "nb": {
+    "ft": 10,
+    "src": "Zoning Ordinance Section 21.6.I.1 allows coops and runs only in the rear yard, at least 10 feet from all lot lines and at least 10 feet from any dwelling."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Zoning Ordinance Section 21.6.I.1 allows coops and runs only in the rear yard, at least 10 feet from all lot lines and at least 10 feet from any dwelling."
+   },
+   "own": {
+    "ft": 10,
+    "src": "The coop and run go in the rear yard, at least 10 feet from every lot line and at least 10 feet from any dwelling, including your own."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Zoning Ordinance Section 21.6.I.1 allows coops and runs only in the rear yard, at least 10 feet from all lot lines and at least 10 feet from any dwelling."
+   }
+  },
+  {
+   "id": "new-york-city-ny",
+   "city": "New York City",
+   "state": "NY",
+   "zips": [
+    "10001",
+    "10002",
+    "10003",
+    "10004",
+    "10005",
+    "10006",
+    "10007",
+    "10009",
+    "10010",
+    "10011",
+    "10012",
+    "10013",
+    "10014",
+    "10016",
+    "10017",
+    "10018",
+    "10019",
+    "10020",
+    "10021",
+    "10022",
+    "10023",
+    "10024",
+    "10025",
+    "10026",
+    "10027",
+    "10028",
+    "10029",
+    "10030",
+    "10031",
+    "10032",
+    "10033",
+    "10034",
+    "10035",
+    "10036",
+    "10037",
+    "10038",
+    "10039",
+    "10040",
+    "10041",
+    "10044",
+    "10045",
+    "10055",
+    "10060",
+    "10065",
+    "10069",
+    "10075",
+    "10090",
+    "10103",
+    "10104",
+    "10105",
+    "10106",
+    "10107",
+    "10110",
+    "10111",
+    "10112",
+    "10115",
+    "10118",
+    "10119",
+    "10120",
+    "10121",
+    "10122",
+    "10123",
+    "10128",
+    "10151",
+    "10152",
+    "10153",
+    "10154",
+    "10155",
+    "10158",
+    "10162",
+    "10165",
+    "10166",
+    "10167",
+    "10168",
+    "10169",
+    "10170",
+    "10171",
+    "10172",
+    "10173",
+    "10174",
+    "10175",
+    "10176",
+    "10177",
+    "10178",
+    "10199",
+    "10260",
+    "10265",
+    "10270",
+    "10271",
+    "10278",
+    "10279",
+    "10280",
+    "10281",
+    "10282",
+    "10301",
+    "10302",
+    "10303",
+    "10304",
+    "10305",
+    "10306",
+    "10307",
+    "10308",
+    "10309",
+    "10310",
+    "10311",
+    "10312",
+    "10314",
+    "10451",
+    "10452",
+    "10453",
+    "10454",
+    "10455",
+    "10456",
+    "10457",
+    "10458",
+    "10459",
+    "10460",
+    "10461",
+    "10462",
+    "10463",
+    "10464",
+    "10465",
+    "10466",
+    "10467",
+    "10468",
+    "10469",
+    "10470",
+    "10471",
+    "10472",
+    "10473",
+    "10474",
+    "10475",
+    "11004",
+    "11101",
+    "11102",
+    "11103",
+    "11104",
+    "11105",
+    "11106",
+    "11109",
+    "11201",
+    "11203",
+    "11204",
+    "11205",
+    "11206",
+    "11207",
+    "11208",
+    "11209",
+    "11210",
+    "11211",
+    "11212",
+    "11213",
+    "11214",
+    "11215",
+    "11216",
+    "11217",
+    "11218",
+    "11219",
+    "11220",
+    "11221",
+    "11222",
+    "11223",
+    "11224",
+    "11225",
+    "11226",
+    "11228",
+    "11229",
+    "11230",
+    "11231",
+    "11232",
+    "11233",
+    "11234",
+    "11235",
+    "11236",
+    "11237",
+    "11238",
+    "11239",
+    "11241",
+    "11242",
+    "11243",
+    "11249",
+    "11252",
+    "11256",
+    "11351",
+    "11354",
+    "11355",
+    "11356",
+    "11357",
+    "11358",
+    "11359",
+    "11360",
+    "11361",
+    "11362",
+    "11363",
+    "11364",
+    "11365",
+    "11366",
+    "11367",
+    "11368",
+    "11369",
+    "11370",
+    "11371",
+    "11372",
+    "11373",
+    "11374",
+    "11375",
+    "11377",
+    "11378",
+    "11379",
+    "11385",
+    "11411",
+    "11412",
+    "11413",
+    "11414",
+    "11415",
+    "11416",
+    "11417",
+    "11418",
+    "11419",
+    "11420",
+    "11421",
+    "11422",
+    "11423",
+    "11427",
+    "11428",
+    "11429",
+    "11430",
+    "11432",
+    "11433",
+    "11434",
+    "11435",
+    "11436",
+    "11691",
+    "11692",
+    "11693",
+    "11694",
+    "11697"
+   ],
+   "names": [
+    "bronx",
+    "brooklyn",
+    "city of new york",
+    "manhattan",
+    "new york",
+    "new york city",
+    "nyc",
+    "queens",
+    "staten island",
+    "the bronx"
+   ],
+   "page": "laws/new-york-city-ny.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "No hen limit is stated in the Health Code sections we read",
+    "max": null,
+    "note": "The sections we read state no hen limit."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "renters": {
+    "src": "Check your lease, co-op, condo, or landlord rules, because city permission does not override a private agreement."
+   }
+  },
+  {
+   "id": "oak-park-il",
+   "city": "Oak Park",
+   "state": "IL",
+   "zips": [
+    "60301",
+    "60302",
+    "60303",
+    "60304"
+   ],
+   "names": [
+    "oak park",
+    "oak park il",
+    "village of oak park"
+   ],
+   "page": "laws/oak-park-il.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 2 hens (2 total, counting rabbits, guinea pigs, gerbils, and fowl together)",
+    "max": 2
+   },
+   "roosters": {
+    "rule": "unclear",
+    "src": "The sections we read do not state a rooster rule"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "line": {
+    "ft": 2.5,
+    "src": "Section 9.3(A)(5) says a detached accessory structure must be at least 1 foot from one interior side lot line and 2.5 feet from the opposite interior side lot line.",
+    "note": "One side may be as close as 1 foot if the other side has 2.5 feet."
+   },
+   "rear": {
+    "ft": 4,
+    "src": "It must be at least 4 feet from the rear lot line, or 1 foot if there is no access on the rear side.",
+    "note": "1 foot is enough if there is no access on the rear side."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Zoning Ordinance Section 9.3(J) says chicken coops are permitted in the rear yard only."
+   }
+  },
+  {
+   "id": "oklahoma-city-ok",
+   "city": "Oklahoma City",
+   "state": "OK",
+   "zips": [
+    "73102",
+    "73103",
+    "73104",
+    "73105",
+    "73106",
+    "73107",
+    "73108",
+    "73109",
+    "73110",
+    "73111",
+    "73112",
+    "73114",
+    "73115",
+    "73116",
+    "73117",
+    "73118",
+    "73119",
+    "73120",
+    "73121",
+    "73122",
+    "73127",
+    "73128",
+    "73129",
+    "73130",
+    "73131",
+    "73132",
+    "73134",
+    "73135",
+    "73139",
+    "73141",
+    "73142",
+    "73145",
+    "73149",
+    "73150",
+    "73151",
+    "73159",
+    "73160",
+    "73162",
+    "73163",
+    "73165",
+    "73167",
+    "73169",
+    "73170",
+    "73173",
+    "73179",
+    "73195"
+   ],
+   "names": [
+    "city of oklahoma city",
+    "okc",
+    "oklahoma city"
+   ],
+   "page": "laws/oklahoma-city-ok.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 chickens or quail in total",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters not allowed"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No permit or fee required"
+   },
+   "nb": {
+    "ft": 30,
+    "src": "The coop must be at least 30 feet from an adjacent dwelling."
+   },
+   "line": {
+    "ft": 5,
+    "src": "The coop must be at least 5 feet from the side property line and at least 10 feet from the back property line."
+   },
+   "rear": {
+    "ft": 10,
+    "src": "The coop must be at least 5 feet from the side property line and at least 10 feet from the back property line."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 59-8150.2.1 (Animal Raising: Chickens/Quail) lets residents raise up to a total of six chickens or quail in the backyard, and roosters are not allowed."
+   }
+  },
+  {
+   "id": "olathe-ks",
+   "city": "Olathe",
+   "state": "KS",
+   "zips": [
+    "66051",
+    "66061",
+    "66062",
+    "66063"
+   ],
+   "names": [
+    "city of olathe",
+    "olathe",
+    "olathe ks"
+   ],
+   "page": "laws/olathe-ks.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 10 hens on a lot under 3 acres (10 is the total for small farm animals), no maximum on 3 acres or more",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 10
+     },
+     {
+      "minSqft": 130680,
+      "hens": null
+     }
+    ],
+    "note": "10 is the total for small farm animals of that type on a lot under 3 acres. No permit is required on 3 acres or more."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters prohibited on lots under 3 acres"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Special animal permit required on lots under 3 acres (good for 5 years)."
+   },
+   "line": {
+    "ft": 6,
+    "src": "The code lists this as a yard setback and does not spell out what it is measured from, so plan on at least 6 feet from the property line."
+   },
+   "yard": {
+    "rule": "rearOrSide",
+    "src": "Animals must be kept in an enclosure in the side or rear yard of the main house, and they may not roam outside it unsupervised (Sec. 18.50.030)."
+   }
+  },
+  {
+   "id": "orlando-fl",
+   "city": "Orlando",
+   "state": "FL",
+   "zips": [
+    "32801",
+    "32803",
+    "32804",
+    "32805",
+    "32806",
+    "32807",
+    "32808",
+    "32809",
+    "32810",
+    "32811",
+    "32812",
+    "32814",
+    "32817",
+    "32818",
+    "32819",
+    "32820",
+    "32821",
+    "32822",
+    "32824",
+    "32825",
+    "32826",
+    "32827",
+    "32828",
+    "32829",
+    "32831",
+    "32832",
+    "32833",
+    "32834",
+    "32835",
+    "32836",
+    "32837",
+    "32839"
+   ],
+   "names": [
+    "city of orlando",
+    "orlando"
+   ],
+   "page": "laws/orlando-fl.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 hens",
+    "max": 4
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City permit required ($50 fee)."
+   },
+   "nb": {
+    "ft": 20,
+    "src": "The city's permit page says the coop must be behind the house in the backyard, at least 20 feet from neighboring homes."
+   },
+   "line": {
+    "ft": 5,
+    "src": "The city's permit page says the coop must be at least 5 feet from your house and at least 5 feet from the property line."
+   },
+   "own": {
+    "ft": 5,
+    "src": "The city's permit page says the coop must be at least 5 feet from your house and at least 5 feet from the property line."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The city's permit page says the coop must be behind the house in the backyard, at least 20 feet from neighboring homes."
+   }
+  },
+  {
+   "id": "overland-park-ks",
+   "city": "Overland Park",
+   "state": "KS",
+   "zips": [
+    "66204",
+    "66207",
+    "66210",
+    "66212",
+    "66213",
+    "66214",
+    "66221",
+    "66223",
+    "66224"
+   ],
+   "names": [
+    "city of overland park",
+    "overland park",
+    "overland park ks"
+   ],
+   "page": "laws/overland-park-ks.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 3 hens on 0.20 to 0.49 acre (6 on 0.50 to 0.99 acre, 12 on 1 to 3 acres, no maximum above 3 acres, none on lots under 0.20 acre)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 0
+     },
+     {
+      "minSqft": 8712,
+      "hens": 3
+     },
+     {
+      "minSqft": 21780,
+      "hens": 6
+     },
+     {
+      "minSqft": 43560,
+      "hens": 12
+     },
+     {
+      "minSqft": 130681,
+      "hens": null
+     }
+    ],
+    "note": "Lots under 0.20 acre are not eligible. No permit is needed above 3 acres."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "No roosters on any property under 3 acres"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Yearly city chicken permit required ($100 the first year, $50 for each renewal)."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Sec. 6.13.050(B) requires coops, mobile pens, and runs to be at least 10 feet from the side property line and 25 feet from the rear property line, and it does not allow them in the front yard."
+   },
+   "rear": {
+    "ft": 25,
+    "src": "Sec. 6.13.050(B) requires coops, mobile pens, and runs to be at least 10 feet from the side property line and 25 feet from the rear property line, and it does not allow them in the front yard."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Sec. 6.13.050(C) requires coops and runs to be in a fenced-in rear yard and to provide at least 10 square feet of floor or pen area per hen."
+   },
+   "renters": {
+    "src": "If you rent, get the property owner's written permission."
+   }
+  },
+  {
+   "id": "papillion-ne",
+   "city": "Papillion",
+   "state": "NE",
+   "zips": [
+    "68046",
+    "68133"
+   ],
+   "names": [
+    "city of papillion",
+    "papillion",
+    "papillion ne"
+   ],
+   "page": "laws/papillion-ne.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed on lots zoned R-1, R-2, R-3, R-4, or MH",
+    "max": 0,
+    "note": "The ban covers lots zoned R-1, R-2, R-3, R-4, and MH. RE lots may differ, so ask the city."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited in the R-1 to R-4 and MH districts, the same as hens"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   }
+  },
+  {
+   "id": "philadelphia-pa",
+   "city": "Philadelphia",
+   "state": "PA",
+   "zips": [
+    "19102",
+    "19103",
+    "19104",
+    "19106",
+    "19107",
+    "19109",
+    "19110",
+    "19111",
+    "19112",
+    "19114",
+    "19115",
+    "19116",
+    "19118",
+    "19119",
+    "19120",
+    "19121",
+    "19122",
+    "19123",
+    "19124",
+    "19125",
+    "19126",
+    "19127",
+    "19128",
+    "19129",
+    "19130",
+    "19131",
+    "19132",
+    "19133",
+    "19134",
+    "19135",
+    "19136",
+    "19137",
+    "19138",
+    "19139",
+    "19140",
+    "19141",
+    "19142",
+    "19143",
+    "19144",
+    "19145",
+    "19146",
+    "19147",
+    "19148",
+    "19149",
+    "19150",
+    "19151",
+    "19152",
+    "19153",
+    "19154"
+   ],
+   "names": [
+    "city of philadelphia",
+    "philadelphia",
+    "philly"
+   ],
+   "page": "laws/philadelphia-pa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed on lots under 3 acres",
+    "max": 0,
+    "note": "A parcel of 3 or more acres is an exception to the ban."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited on lots under 3 acres"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No permit makes hens legal on an ordinary lot in the sections we read."
+   }
+  },
+  {
+   "id": "phoenix-az",
+   "city": "Phoenix",
+   "state": "AZ",
+   "zips": [
+    "85003",
+    "85004",
+    "85006",
+    "85007",
+    "85008",
+    "85009",
+    "85012",
+    "85013",
+    "85014",
+    "85015",
+    "85016",
+    "85017",
+    "85018",
+    "85019",
+    "85020",
+    "85021",
+    "85022",
+    "85023",
+    "85024",
+    "85026",
+    "85027",
+    "85028",
+    "85029",
+    "85031",
+    "85032",
+    "85033",
+    "85034",
+    "85035",
+    "85037",
+    "85039",
+    "85040",
+    "85041",
+    "85042",
+    "85043",
+    "85044",
+    "85045",
+    "85048",
+    "85050",
+    "85051",
+    "85053",
+    "85054",
+    "85065",
+    "85073",
+    "85083",
+    "85085",
+    "85086"
+   ],
+   "names": [
+    "city of phoenix",
+    "phoenix",
+    "phx"
+   ],
+   "page": "laws/phoenix-az.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 on half an acre or less, 26 at 1 acre, 46 at 1.5 acres, 66 at 2 acres, 86 at 2.5 acres, no cap above that",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 6
+     },
+     {
+      "minSqft": 43560,
+      "hens": 26
+     },
+     {
+      "minSqft": 65340,
+      "hens": 46
+     },
+     {
+      "minSqft": 87120,
+      "hens": 66
+     },
+     {
+      "minSqft": 108900,
+      "hens": 86
+     },
+     {
+      "minSqft": 108901,
+      "hens": null
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited unless they cannot make noise that disturbs others"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read."
+   },
+   "line": {
+    "ft": 20,
+    "src": "Section 8-7 says poultry may not be kept in an enclosure within 20 feet of a neighboring property line unless each lawful owner and occupant of the adjoining lot agrees in writing first.",
+    "note": "Closer is allowed with written permission from the owners and occupants of the adjoining lot."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 8-7 says poultry may not be kept in the front yard area of any lot."
+   }
+  },
+  {
+   "id": "pittsburgh-pa",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "zips": [
+    "15201",
+    "15202",
+    "15203",
+    "15204",
+    "15205",
+    "15206",
+    "15207",
+    "15208",
+    "15209",
+    "15210",
+    "15211",
+    "15212",
+    "15213",
+    "15214",
+    "15215",
+    "15216",
+    "15217",
+    "15218",
+    "15219",
+    "15220",
+    "15221",
+    "15222",
+    "15223",
+    "15224",
+    "15225",
+    "15226",
+    "15227",
+    "15228",
+    "15229",
+    "15232",
+    "15233",
+    "15234",
+    "15235",
+    "15236",
+    "15237",
+    "15238",
+    "15239",
+    "15241",
+    "15243",
+    "15260",
+    "15272",
+    "15275",
+    "15276",
+    "15290",
+    "15295"
+   ],
+   "names": [
+    "city of pittsburgh",
+    "pittsburgh"
+   ],
+   "page": "laws/pittsburgh-pa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 birds on 2,000 sq ft (6 on 3,000, 7 on 4,000, 8 on 5,000, then 1 more per extra 1,000 sq ft; chickens and ducks combined)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 0
+     },
+     {
+      "minSqft": 2000,
+      "hens": 5
+     },
+     {
+      "minSqft": 3000,
+      "hens": 6
+     },
+     {
+      "minSqft": 4000,
+      "hens": 7
+     },
+     {
+      "minSqft": 5000,
+      "hens": 8
+     }
+    ],
+    "note": "Above 5,000 square feet, add 1 bird for each extra 1,000 square feet. Ducks count toward the total."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No Record of Zoning Approval is needed for a chicken coop, according to the city's 2019 handout."
+   }
+  },
+  {
+   "id": "plymouth-mn",
+   "city": "Plymouth",
+   "state": "MN",
+   "zips": [
+    "55441",
+    "55442",
+    "55446",
+    "55447"
+   ],
+   "names": [
+    "city of plymouth",
+    "plymouth"
+   ],
+   "page": "laws/plymouth-mn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City chicken permit required ($100 one-time fee)."
+   },
+   "line": {
+    "ft": 20,
+    "src": "The coop and attached run must be in the rear yard and at least 20 feet from all property lines."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The coop and attached run must be in the rear yard and at least 20 feet from all property lines."
+   }
+  },
+  {
+   "id": "portland-me",
+   "city": "Portland",
+   "state": "ME",
+   "zips": [
+    "04101",
+    "04102",
+    "04103",
+    "04108",
+    "04109"
+   ],
+   "names": [
+    "city of portland maine",
+    "portland",
+    "portland maine",
+    "portland me"
+   ],
+   "page": "laws/portland-me.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens per lot",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit required now."
+   },
+   "nb": {
+    "ft": 10,
+    "src": "Section 5-404(b) says a henhouse must be at least 10 feet from any residential structure or any other structure on any adjacent lot.",
+    "note": "Also applies to other structures on adjacent lots."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Henhouses may be located only in rear yards, except that a corner lot or a lot with no rear yard may use a side yard.",
+    "note": "A side yard may be used on a corner lot or where there is no rear yard."
+   }
+  },
+  {
+   "id": "portland-or",
+   "city": "Portland",
+   "state": "OR",
+   "zips": [
+    "97201",
+    "97202",
+    "97203",
+    "97204",
+    "97205",
+    "97206",
+    "97209",
+    "97210",
+    "97211",
+    "97212",
+    "97213",
+    "97214",
+    "97215",
+    "97216",
+    "97217",
+    "97218",
+    "97219",
+    "97220",
+    "97221",
+    "97222",
+    "97223",
+    "97224",
+    "97225",
+    "97227",
+    "97229",
+    "97230",
+    "97231",
+    "97232",
+    "97233",
+    "97236",
+    "97239",
+    "97266",
+    "97267"
+   ],
+   "names": [
+    "city of portland",
+    "portland"
+   ],
+   "page": "laws/portland-or.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 chickens on any lot, or up to 6 on lots of 10,000 square feet or more",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "hens": 4
+     },
+     {
+      "minSqft": 10000,
+      "hens": 6
+     }
+    ],
+    "note": "Up to 4 extra birds under 12 weeks old are allowed. Agricultural lots of 20,000 square feet or more have no maximum."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters prohibited, except for agricultural purposes on lots that allow agricultural uses"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No permit required."
+   },
+   "line": {
+    "ft": 3,
+    "src": "Section 13.40.040 says livestock structures, including coops, must be at least 3 feet from side and rear property lines and at least 10 feet from the front property line.",
+    "note": "The front property line distance is 10 feet."
+   }
+  },
+  {
+   "id": "richmond-va",
+   "city": "Richmond",
+   "state": "VA",
+   "zips": [
+    "23219",
+    "23220",
+    "23221",
+    "23222",
+    "23224",
+    "23225",
+    "23226",
+    "23232",
+    "23298"
+   ],
+   "names": [
+    "city of richmond",
+    "richmond"
+   ],
+   "page": "laws/richmond-va.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters and English Gamecocks prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City permit required ($60 application fee, nonrefundable, renewed every year)"
+   },
+   "nb": {
+    "ft": 15,
+    "src": "Section 4-124 says fenced areas, pens or structures may not be closer than 15 feet to any dwelling on an adjacent lot."
+   },
+   "line": {
+    "ft": 10,
+    "src": "For homes, the city's zoning guide lists 3 to 10 feet from the side line and 5 to 10 feet from the rear line, depending on the district, so a coop 10 feet from the side and rear lot lines meets each of them.",
+    "note": "The city's setback depends on the zoning district: 3 to 10 feet at the side and 5 to 10 feet at the rear for homes. Call Zoning for yours."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The pen or fenced area must be in the rear of the property, not in a front yard or street side yard."
+   }
+  },
+  {
+   "id": "rochester-ny",
+   "city": "Rochester",
+   "state": "NY",
+   "zips": [
+    "14604",
+    "14605",
+    "14606",
+    "14607",
+    "14608",
+    "14609",
+    "14610",
+    "14611",
+    "14612",
+    "14613",
+    "14614",
+    "14615",
+    "14616",
+    "14617",
+    "14618",
+    "14619",
+    "14620",
+    "14621",
+    "14622",
+    "14623",
+    "14624",
+    "14625",
+    "14626"
+   ],
+   "names": [
+    "city of rochester",
+    "rochester"
+   ],
+   "page": "laws/rochester-ny.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Set by your license; no more than 30 birds in a 240 sq ft open area",
+    "max": null,
+    "note": "Your license states the maximum number. No more than 30 birds may be kept in a 240 square foot open area."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters over 4 months old may be banned after a nuisance notice from the police chief"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City license required ($75 per license)."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "All coops and runways must be at least 25 feet away from any dwelling or any building people use every day, under section 30-19(H)."
+   },
+   "own": {
+    "ft": 25,
+    "src": "Coops and runs must be at least 25 feet from any dwelling, which includes your own home.",
+    "note": "The code says any dwelling and gives no exception for the keeper's house."
+   }
+  },
+  {
+   "id": "sacramento-ca",
+   "city": "Sacramento",
+   "state": "CA",
+   "zips": [
+    "95811",
+    "95814",
+    "95815",
+    "95816",
+    "95817",
+    "95818",
+    "95819",
+    "95820",
+    "95821",
+    "95822",
+    "95823",
+    "95824",
+    "95825",
+    "95826",
+    "95827",
+    "95828",
+    "95829",
+    "95830",
+    "95831",
+    "95832",
+    "95833",
+    "95834",
+    "95835",
+    "95836",
+    "95837",
+    "95838",
+    "95841",
+    "95842",
+    "95864"
+   ],
+   "names": [
+    "city of sacramento",
+    "sacramento"
+   ],
+   "page": "laws/sacramento-ca.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 3 hens",
+    "max": 3
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited on residential lots"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "City coop permit ($47 a year) and hen license ($20 a year per hen) required"
+   },
+   "nb": {
+    "ft": 20,
+    "src": "Section 9.44.860 says the enclosure must be in the rear yard and at least 20 feet from any dwelling unit on an adjacent parcel, and it cannot block a required exit from a home."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 9.44.860 says the enclosure must be in the rear yard and at least 20 feet from any dwelling unit on an adjacent parcel, and it cannot block a required exit from a home."
+   }
+  },
+  {
+   "id": "salt-lake-city-ut",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "zips": [
+    "84101",
+    "84102",
+    "84103",
+    "84104",
+    "84105",
+    "84106",
+    "84107",
+    "84108",
+    "84109",
+    "84111",
+    "84112",
+    "84113",
+    "84114",
+    "84115",
+    "84116",
+    "84117",
+    "84118",
+    "84121",
+    "84123",
+    "84124",
+    "84129",
+    "84133",
+    "84138",
+    "84180"
+   ],
+   "names": [
+    "city of salt lake city",
+    "salt lake city"
+   ],
+   "page": "laws/salt-lake-city-ut.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 15 hens",
+    "max": 15
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Permit from Salt Lake County Animal Services required ($75, and the permit lasts one year)."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "Section 8.08.065 requires the coop to be in a rear yard at least 25 feet from any dwelling on an adjacent lot."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 8.08.065 requires the coop to be in a rear yard at least 25 feet from any dwelling on an adjacent lot."
+   }
+  },
+  {
+   "id": "san-antonio-tx",
+   "city": "San Antonio",
+   "state": "TX",
+   "zips": [
+    "78201",
+    "78202",
+    "78203",
+    "78204",
+    "78205",
+    "78206",
+    "78207",
+    "78208",
+    "78209",
+    "78210",
+    "78211",
+    "78212",
+    "78213",
+    "78214",
+    "78215",
+    "78216",
+    "78217",
+    "78218",
+    "78219",
+    "78220",
+    "78221",
+    "78222",
+    "78223",
+    "78224",
+    "78225",
+    "78226",
+    "78227",
+    "78228",
+    "78229",
+    "78230",
+    "78231",
+    "78232",
+    "78233",
+    "78235",
+    "78237",
+    "78238",
+    "78239",
+    "78240",
+    "78241",
+    "78242",
+    "78243",
+    "78244",
+    "78245",
+    "78247",
+    "78248",
+    "78249",
+    "78250",
+    "78251",
+    "78252",
+    "78253",
+    "78254",
+    "78255",
+    "78256",
+    "78257",
+    "78258",
+    "78259",
+    "78260",
+    "78261",
+    "78263",
+    "78264",
+    "78266",
+    "78284",
+    "78285"
+   ],
+   "names": [
+    "city of san antonio",
+    "san antonio",
+    "satx"
+   ],
+   "page": "laws/san-antonio-tx.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 8 domestic fowl, more with an excess animal permit",
+    "max": 8
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "One rooster allowed, counted in the 8"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "No permit is stated for 8 or fewer birds."
+   }
+  },
+  {
+   "id": "san-diego-ca",
+   "city": "San Diego",
+   "state": "CA",
+   "zips": [
+    "92037",
+    "92101",
+    "92102",
+    "92103",
+    "92104",
+    "92105",
+    "92106",
+    "92107",
+    "92108",
+    "92109",
+    "92110",
+    "92111",
+    "92113",
+    "92114",
+    "92115",
+    "92116",
+    "92117",
+    "92119",
+    "92120",
+    "92121",
+    "92122",
+    "92123",
+    "92124",
+    "92126",
+    "92127",
+    "92128",
+    "92129",
+    "92130",
+    "92131",
+    "92139",
+    "92154",
+    "92173",
+    "92199"
+   ],
+   "names": [
+    "city of san diego",
+    "san diego"
+   ],
+   "page": "laws/san-diego-ca.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 5 hens with the coop outside zone setbacks, up to 15 or 25 with more distance",
+    "max": 5,
+    "note": "Up to 15 with the coop 15 ft from property lines, or up to 25 with it 50 ft from any home."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "line": {
+    "ft": 5,
+    "src": "The city's page gives a typical example of 5 feet from side property lines and 13 feet from the rear property line.",
+    "note": "Typical example from the city. Your zone's setbacks may differ."
+   },
+   "rear": {
+    "ft": 13,
+    "src": "The city's page gives a typical example of 5 feet from side property lines and 13 feet from the rear property line.",
+    "note": "Typical example from the city. Your zone's setbacks may differ."
+   }
+  },
+  {
+   "id": "san-francisco-ca",
+   "city": "San Francisco",
+   "state": "CA",
+   "zips": [
+    "94102",
+    "94103",
+    "94104",
+    "94105",
+    "94107",
+    "94108",
+    "94109",
+    "94110",
+    "94111",
+    "94112",
+    "94114",
+    "94115",
+    "94116",
+    "94117",
+    "94118",
+    "94121",
+    "94122",
+    "94123",
+    "94124",
+    "94127",
+    "94129",
+    "94130",
+    "94131",
+    "94132",
+    "94133",
+    "94134",
+    "94141",
+    "94143",
+    "94158",
+    "94188"
+   ],
+   "names": [
+    "city of san francisco",
+    "san francisco",
+    "sf"
+   ],
+   "page": "laws/san-francisco-ca.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 small animals in any mix, including chickens",
+    "max": 4,
+    "note": "Dogs, cats, rabbits and other small animals count toward the 4."
+   },
+   "roosters": {
+    "rule": "unclear",
+    "src": "Not stated in the section we read; chickens of any kind count toward the limit"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "Coop approval by the Director of Public Health is required."
+   },
+   "nb": {
+    "ft": 20,
+    "src": "Section 37(b) says a coop outside or on top of a building must be at least 20 feet from any door or window of any building where people live.",
+    "note": "Measured to doors and windows."
+   },
+   "own": {
+    "ft": 20,
+    "src": "Section 37(b) says a coop outside or on top of a building must be at least 20 feet from any door or window of any building where people live.",
+    "note": "Measured to doors and windows, your own included."
+   }
+  },
+  {
+   "id": "seattle-wa",
+   "city": "Seattle",
+   "state": "WA",
+   "zips": [
+    "98101",
+    "98102",
+    "98103",
+    "98104",
+    "98105",
+    "98106",
+    "98107",
+    "98108",
+    "98109",
+    "98112",
+    "98115",
+    "98116",
+    "98117",
+    "98118",
+    "98119",
+    "98121",
+    "98122",
+    "98125",
+    "98126",
+    "98131",
+    "98133",
+    "98134",
+    "98136",
+    "98144",
+    "98146",
+    "98148",
+    "98154",
+    "98155",
+    "98158",
+    "98161",
+    "98164",
+    "98166",
+    "98168",
+    "98174",
+    "98177",
+    "98178",
+    "98188",
+    "98198",
+    "98199"
+   ],
+   "names": [
+    "city of seattle",
+    "seattle"
+   ],
+   "page": "laws/seattle-wa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 8 domestic fowl per lot, with more on some lots over 10,000 square feet",
+    "max": 8,
+    "note": "Lots over 10,000 square feet with a community garden or urban farm may have more."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "nb": {
+    "ft": 10,
+    "src": "The guide says a structure housing fowl must be at least 10 feet from any residential structure on an adjacent lot.",
+    "note": "Other limits on structures in yards may also apply."
+   }
+  },
+  {
+   "id": "sioux-falls-sd",
+   "city": "Sioux Falls",
+   "state": "SD",
+   "zips": [
+    "57103",
+    "57104",
+    "57105",
+    "57106",
+    "57107",
+    "57108",
+    "57110"
+   ],
+   "names": [
+    "city of sioux falls",
+    "sioux falls"
+   ],
+   "page": "laws/sioux-falls-sd.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens, counting any rabbits; more with a city license",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Permit required to place a coop."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "Section 160.093 and the city's Urban Livestock page say enclosures for small animals and fowl must be at least 25 feet from any dwelling on an adjacent lot."
+   },
+   "line": {
+    "ft": 2,
+    "src": "Section 160.507 lets a detached accessory building that is at least 10 feet from the main building sit 2 feet or more from the side and rear property lines, if it is also set back 60 feet from all front property lines.",
+    "note": "Applies when the coop is at least 10 feet from the house. Corner lots differ."
+   }
+  },
+  {
+   "id": "south-bend-in",
+   "city": "South Bend",
+   "state": "IN",
+   "zips": [
+    "46601",
+    "46613",
+    "46614",
+    "46615",
+    "46616",
+    "46617",
+    "46619",
+    "46628",
+    "46635",
+    "46637"
+   ],
+   "names": [
+    "city of south bend",
+    "south bend"
+   ],
+   "page": "laws/south-bend-in.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Urban Chicken Permit required ($20 a year)."
+   },
+   "nb": {
+    "ft": 20,
+    "src": "Section 5-37 says the coop and pen must be behind the residential structure, at least 15 feet from any property line and 20 feet from any residential dwelling."
+   },
+   "line": {
+    "ft": 15,
+    "src": "Section 5-37 says the coop and pen must be behind the residential structure, at least 15 feet from any property line and 20 feet from any residential dwelling."
+   },
+   "own": {
+    "ft": 20,
+    "src": "Measure for a spot behind the house, at least 15 feet from any property line and 20 feet from any home, your own included."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 5-37 says the coop and pen must be behind the residential structure, at least 15 feet from any property line and 20 feet from any residential dwelling."
+   }
+  },
+  {
+   "id": "spokane-wa",
+   "city": "Spokane",
+   "state": "WA",
+   "zips": [
+    "99201",
+    "99202",
+    "99203",
+    "99204",
+    "99205",
+    "99206",
+    "99207",
+    "99208",
+    "99212",
+    "99216",
+    "99217",
+    "99218",
+    "99223",
+    "99224"
+   ],
+   "names": [
+    "city of spokane",
+    "spokane"
+   ],
+   "page": "laws/spokane-wa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "1 chicken per 1,000 square feet of lot area",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "perAcre": 43.56,
+      "cap": null
+     }
+    ],
+    "note": "1 chicken per 1,000 square feet of lot area, so 5 on a 5,000 square foot lot."
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "Roosters allowed only in the RA zone"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read."
+   },
+   "line": {
+    "ft": 5,
+    "src": "Table 17C.111.205 puts those at least 5 feet from an interior side lot line, or 3 feet on lots 40 feet wide or less.",
+    "note": "3 feet on lots 40 feet wide or less. A neighbor's signed waiver can reduce the side distance."
+   },
+   "rear": {
+    "ft": 5,
+    "src": "Table 17C.111.205 puts accessory structures at least 5 feet from the rear lot line when there is no alley.",
+    "note": "Applies when there is no alley behind the lot."
+   }
+  },
+  {
+   "id": "springfield-mo",
+   "city": "Springfield",
+   "state": "MO",
+   "zips": [
+    "65802",
+    "65803",
+    "65804",
+    "65806",
+    "65807",
+    "65809",
+    "65810"
+   ],
+   "names": [
+    "city of springfield",
+    "springfield"
+   ],
+   "page": "laws/springfield-mo.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens per tract of land",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited at residences inside city limits"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the city page we read."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "The city page says enclosures must be at least 3 feet from property lines and at least 25 feet from another residence or business."
+   },
+   "line": {
+    "ft": 3,
+    "src": "The city page says enclosures must be at least 3 feet from property lines and at least 25 feet from another residence or business."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The city page says the enclosure must be to the rear of the dwelling or other main structure."
+   }
+  },
+  {
+   "id": "st-cloud-mn",
+   "city": "St. Cloud",
+   "state": "MN",
+   "zips": [
+    "56301",
+    "56303",
+    "56304"
+   ],
+   "names": [
+    "city of st. cloud",
+    "saint cloud",
+    "st cloud",
+    "st. cloud"
+   ],
+   "page": "laws/st-cloud-mn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed in regular residential zones",
+    "max": 0
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters are not allowed in regular residential zones; the documents we read give no separate rooster rule"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No backyard chicken permit is stated in the documents we read."
+   }
+  },
+  {
+   "id": "st-louis-mo",
+   "city": "St. Louis",
+   "state": "MO",
+   "zips": [
+    "63101",
+    "63102",
+    "63103",
+    "63104",
+    "63106",
+    "63107",
+    "63108",
+    "63109",
+    "63110",
+    "63111",
+    "63112",
+    "63113",
+    "63115",
+    "63116",
+    "63118",
+    "63120",
+    "63139",
+    "63147",
+    "63155",
+    "63180"
+   ],
+   "names": [
+    "city of st. louis",
+    "saint louis",
+    "st louis",
+    "st. louis",
+    "st. louis city"
+   ],
+   "page": "laws/st-louis-mo.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 8 hens per parcel, based on coop and run space",
+    "max": 8
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "City permit required only for more than 8 birds."
+   },
+   "nb": {
+    "ft": 10,
+    "src": "Where a solid fence keeps the birds and their waste from getting through, the coop must instead be at least 10 feet from homes on adjacent parcels.",
+    "note": "Applies where there is a solid fence"
+   },
+   "line": {
+    "ft": 1.5,
+    "src": "Section 10.20.016 says a coop must be at least 1.5 feet from any property line.",
+    "note": "Applies where there is no solid fence. Meeting both distances is safest."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 10.20.016 does not allow coops in front yards."
+   }
+  },
+  {
+   "id": "st-louis-park-mn",
+   "city": "St. Louis Park",
+   "state": "MN",
+   "zips": [
+    "55416",
+    "55426"
+   ],
+   "names": [
+    "city of st. louis park",
+    "saint louis park",
+    "st louis park",
+    "st. louis park"
+   ],
+   "page": "laws/st-louis-park-mn.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 4 hens",
+    "max": 4
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Written city permission required (no fee is stated for the chicken permit; the 2026 fee on the shed and chicken coop form is $55)."
+   },
+   "line": {
+    "ft": 10,
+    "src": "The policy suggests at least 10 feet from property lines.",
+    "note": "The policy suggests 10 feet. The city reviews your site plan."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "The coop and fenced run must be in the backyard and as far as reasonably possible from neighboring properties."
+   },
+   "renters": {
+    "src": "If you rent, get a letter of permission from the property owner."
+   }
+  },
+  {
+   "id": "st-petersburg-fl",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "zips": [
+    "33701",
+    "33702",
+    "33703",
+    "33704",
+    "33705",
+    "33706",
+    "33707",
+    "33708",
+    "33709",
+    "33710",
+    "33711",
+    "33712",
+    "33713",
+    "33714",
+    "33715",
+    "33716",
+    "33730"
+   ],
+   "names": [
+    "city of st. petersburg",
+    "saint petersburg",
+    "st pete",
+    "st petersburg",
+    "st. petersburg"
+   ],
+   "page": "laws/st-petersburg-fl.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 10 fowl in total (chickens, turkeys, ducks, geese and guinea fowl all count)",
+    "max": 10
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Crowing roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the city guide we read"
+   },
+   "nb": {
+    "ft": 50,
+    "src": "The city's Good Neighbor Guide says coops must be kept 50 feet from neighboring residences unless the neighbor gives written consent.",
+    "note": "A closer coop is allowed with the neighbor's written consent."
+   }
+  },
+  {
+   "id": "tacoma-wa",
+   "city": "Tacoma",
+   "state": "WA",
+   "zips": [
+    "98402",
+    "98403",
+    "98404",
+    "98405",
+    "98406",
+    "98407",
+    "98408",
+    "98409",
+    "98413",
+    "98418",
+    "98421",
+    "98422",
+    "98433",
+    "98443",
+    "98444",
+    "98445",
+    "98446",
+    "98465",
+    "98466"
+   ],
+   "names": [
+    "city of tacoma",
+    "tacoma"
+   ],
+   "page": "laws/tacoma-wa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 adult poultry per parcel, or up to 10 with written consent from nearby owners",
+    "max": 6,
+    "note": "Up to 10 with written consent from owners of other homes within 50 feet. Lots over 10,000 square feet may have 1 more bird for each extra 5,000 square feet."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read."
+   },
+   "nb": {
+    "ft": 12,
+    "src": "Chapter 5.30 says a coop must be at least 12 feet from the nearest part of any residence, and the text we read makes no exception for your own home."
+   },
+   "own": {
+    "ft": 12,
+    "src": "Chapter 5.30 says a coop must be at least 12 feet from the nearest part of any residence, and the text we read makes no exception for your own home."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Chapter 5.30 says the enclosure must be behind the front wall of the main building and outside the required side yard setback."
+   }
+  },
+  {
+   "id": "tallahassee-fl",
+   "city": "Tallahassee",
+   "state": "FL",
+   "zips": [
+    "32301",
+    "32303",
+    "32304",
+    "32305",
+    "32308",
+    "32309",
+    "32310",
+    "32311",
+    "32312",
+    "32317"
+   ],
+   "names": [
+    "city of tallahassee",
+    "tallahassee"
+   ],
+   "page": "laws/tallahassee-fl.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "No maximum number of hens is stated in the section we read",
+    "max": null
+   },
+   "roosters": {
+    "rule": "limited",
+    "src": "One rooster allowed along with hens, for flock sustainability"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the section we read"
+   },
+   "nb": {
+    "ft": 20,
+    "src": "Section 4-5(d)(2) says hens must be kept in a securely enclosed yard or pen at all times, no closer than 20 feet to neighboring dwellings."
+   }
+  },
+  {
+   "id": "toledo-oh",
+   "city": "Toledo",
+   "state": "OH",
+   "zips": [
+    "43601",
+    "43604",
+    "43605",
+    "43606",
+    "43607",
+    "43608",
+    "43609",
+    "43610",
+    "43611",
+    "43612",
+    "43613",
+    "43614",
+    "43615",
+    "43617",
+    "43620",
+    "43623"
+   ],
+   "names": [
+    "city of toledo",
+    "toledo"
+   ],
+   "page": "laws/toledo-oh.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 6 hens per single-family dwelling",
+    "max": 6
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "No permit required if you meet all the standard rules."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "Section 1705.11 requires coops and cages to be at least 25 feet from the door or window of any dwelling or occupied structure other than the owner's dwelling.",
+    "note": "Measured from a neighbor's door or window, not the wall."
+   },
+   "line": {
+    "ft": 5,
+    "src": "Section 1705.11 says coops and cages may not be within 5 feet of a side lot line or within 18 inches (1.5 feet) of a rear lot line.",
+    "note": "A health department permit may allow a different layout."
+   },
+   "rear": {
+    "ft": 1.5,
+    "src": "Section 1705.11 says coops and cages may not be within 5 feet of a side lot line or within 18 inches (1.5 feet) of a rear lot line.",
+    "note": "18 inches"
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Section 1705.11 does not allow coops or cages in the front yard."
+   }
+  },
+  {
+   "id": "tucson-az",
+   "city": "Tucson",
+   "state": "AZ",
+   "zips": [
+    "85701",
+    "85704",
+    "85705",
+    "85706",
+    "85708",
+    "85710",
+    "85711",
+    "85712",
+    "85713",
+    "85714",
+    "85715",
+    "85716",
+    "85718",
+    "85719",
+    "85730",
+    "85735",
+    "85736",
+    "85737",
+    "85739",
+    "85741",
+    "85742",
+    "85743",
+    "85745",
+    "85746",
+    "85747",
+    "85748",
+    "85749",
+    "85750",
+    "85755",
+    "85756",
+    "85757"
+   ],
+   "names": [
+    "city of tucson",
+    "tucson"
+   ],
+   "page": "laws/tucson-az.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "2 birds for each 1,000 sq ft of lot (at most 24 on lots under 16,000 sq ft, 36 from 16,000 to 143,999 sq ft, 48 at 144,000 sq ft or more)",
+    "tiers": [
+     {
+      "minSqft": 0,
+      "perAcre": 87.121,
+      "cap": 24
+     },
+     {
+      "minSqft": 16000,
+      "perAcre": 87.121,
+      "cap": 36
+     },
+     {
+      "minSqft": 144000,
+      "hens": 48
+     }
+    ]
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read."
+   },
+   "nb": {
+    "ft": 20,
+    "src": "The city's urban agriculture sheet says all pens must be at least 20 feet from an adjacent property's single-family dwelling.",
+    "note": "City Code Section 4-57 still says 50 feet; the Unified Development Code says its own standards control."
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Animals and their shelters may not be kept in the front yard area between the main building and the front lot line.",
+    "note": "Small shelters (6 feet tall, 16 square feet) must be behind the main building."
+   }
+  },
+  {
+   "id": "vancouver-wa",
+   "city": "Vancouver",
+   "state": "WA",
+   "zips": [
+    "98660",
+    "98661",
+    "98662",
+    "98663",
+    "98664",
+    "98665",
+    "98682",
+    "98683",
+    "98684",
+    "98685",
+    "98686"
+   ],
+   "names": [
+    "city of vancouver",
+    "vancouver"
+   ],
+   "page": "laws/vancouver-wa.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Chickens allowed with no minimum lot size; no maximum number is stated in the section we read",
+    "max": null,
+    "note": "The section we read does not state a maximum."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in the sections we read"
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Section 20.430.060 says shelters for livestock must be in the rear yard and meet the same side and rear setbacks as the home."
+   }
+  },
+  {
+   "id": "virginia-beach-va",
+   "city": "Virginia Beach",
+   "state": "VA",
+   "zips": [
+    "23451",
+    "23452",
+    "23453",
+    "23454",
+    "23455",
+    "23456",
+    "23457",
+    "23459",
+    "23460",
+    "23461",
+    "23462",
+    "23464"
+   ],
+   "names": [
+    "city of virginia beach",
+    "virginia beach"
+   ],
+   "page": "laws/virginia-beach-va.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Not allowed in residential areas (agricultural areas only)",
+    "max": 0
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Not allowed in residential areas, the same as hens"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated on the page we read."
+   }
+  },
+  {
+   "id": "wichita-ks",
+   "city": "Wichita",
+   "state": "KS",
+   "zips": [
+    "67202",
+    "67203",
+    "67204",
+    "67205",
+    "67206",
+    "67207",
+    "67208",
+    "67209",
+    "67210",
+    "67211",
+    "67212",
+    "67213",
+    "67214",
+    "67215",
+    "67216",
+    "67217",
+    "67218",
+    "67219",
+    "67220",
+    "67223",
+    "67226",
+    "67227",
+    "67228",
+    "67230",
+    "67232",
+    "67235",
+    "67276"
+   ],
+   "names": [
+    "city of wichita",
+    "wichita"
+   ],
+   "page": "laws/wichita-ks.html",
+   "checked": "2026-12-24",
+   "hens": {
+    "src": "Up to 3 fowl without a permit, up to 12 with a permit (lots under 5 acres)",
+    "max": 3,
+    "note": "Up to 12 with a $25 yearly permit."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "sometimes",
+    "src": "Permit required for more than 3 fowl ($25 a year)"
+   },
+   "line": {
+    "ft": 10,
+    "src": "The city's permit information sheet says enclosures for smaller animals must be 10 feet from the property line if they are within 50 feet of an adjacent dwelling.",
+    "note": "Applies when the enclosure is within 50 feet of an adjacent dwelling."
    }
   }
  ]

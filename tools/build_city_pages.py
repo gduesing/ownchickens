@@ -301,7 +301,7 @@ def refresh_laws_cards(records) -> None:
         )
     parts.append('\n          <p class="city-filter-empty" id="cityFilterEmpty" hidden>No verified city matches that name yet. Try the ZIP lookup above for official sources.</p>')
     cards = "".join(parts)
-    html = re.sub(r"\(\d+ verified cities", f"({len(records)} verified cities", html)
+    html = re.sub(r"\(\d+ verified cities in \d+ states", f"({len(records)} verified cities in {len(groups)} states", html)
     a, b = html.index(start) + len(start), html.index(end)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html[:a] + cards + html[b:])
