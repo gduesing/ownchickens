@@ -100,5 +100,5 @@ Hosted on GitHub Pages from `main`. Work happens on branches and is merged by th
 - [ ] **Amazon Associates:** apply, then set `affiliates.amazonTag`. Add specific product picks only after hands-on use.
 - [ ] **Ads:** hold off until traffic justifies it; ads would need a privacy/consent review.
 - [ ] Optional corrections inbox (`corrections.email`).
-- [ ] More verified cities (Waukesha, Chicago, other Midwest metros) and a yearly re-check of all city sources.
+- [ ] More verified cities and a yearly re-check of all city sources. Checked on 2026-12-24 but left out because no official text we could read settled the rules: see the list in the pull request that added 80 cities.
 - [ ] A larger-flock (12–20 birds) supply list.
