@@ -578,7 +578,7 @@ export async function mountCoop(box, { city = null, hens = null } = {}) {
   inBtn.setAttribute("aria-pressed", "false");
   tools.append(coopBtn, inBtn, yardBtn);
   const help = el("p", "pc-help", window.matchMedia?.("(pointer: coarse)").matches ? "Drag sideways to turn, pinch to zoom" : "Drag to turn. Click, then scroll to zoom.");
-  const fallback = el("p", "pc-fallback", "Your browser couldn't start the 3D view. Turning on hardware acceleration or trying another browser usually fixes it. The coop is described below.");
+  const fallback = el("p", "pc-fallback", "Your browser couldn't start the 3D view. Turning on hardware acceleration or trying another browser usually fixes it. The coop is still described here.");
   fallback.hidden = true;
   stage.append(canvas, tools, help, fallback);
 
