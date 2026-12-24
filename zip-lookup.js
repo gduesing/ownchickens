@@ -269,14 +269,21 @@
     }));
   }
 
+  // The county is a nice extra, and the results wait for it. Stop after
+  // COUNTY_WAIT_MS so a slow or hung FCC server never holds up the rules.
+  const COUNTY_WAIT_MS = 2500;
   async function lookupCounty(place) {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), COUNTY_WAIT_MS);
     try {
-      const r = await fetch(`https://geo.fcc.gov/api/census/area?lat=${encodeURIComponent(place.lat)}&lon=${encodeURIComponent(place.lon)}&format=json`);
+      const r = await fetch(`https://geo.fcc.gov/api/census/area?lat=${encodeURIComponent(place.lat)}&lon=${encodeURIComponent(place.lon)}&format=json`, { signal: stop.signal });
       if (!r.ok) return "";
       const data = await r.json();
       return (data.results && data.results[0] && data.results[0].county_name) || "";
     } catch (e) {
       return "";
+    } finally {
+      clearTimeout(timer);
     }
   }
 
