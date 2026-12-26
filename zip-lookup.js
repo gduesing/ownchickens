@@ -468,16 +468,31 @@
     return /prohibit|not allowed|\bbanned\b|hens only/i.test(s);
   }
 
-  // First numeric flock ceiling in the opening clause. "2 to 6" uses the
-  // maximum. "Up to 4 (6 on larger parcels)" and school exceptions stay on
-  // the leading number. "Up to 6 on smaller lots, and 2 per acre on larger
-  // lots" keeps 6. A per-acre rate with no household ceiling, fee tiers, and
-  // space formulas are not a bird count. Square-foot and decimal figures
-  // are ignored.
+  // A full ban is "0 chickens" or "not allowed" with no exception.
+  // "Not allowed, except on lots of at least 1 acre" is conditional, not a ban.
+  function conditionalLimit(text) {
+    return /not allowed/i.test(text) && /\b(except|unless|under \d|at least|acre)\b/i.test(text);
+  }
+
+  // Household flock ceiling. "2 to 6" uses the maximum. Lot-tiered rules such
+  // as "Up to 2 hens on lots up to 5,009 sq ft (4 hens …, 6 hens …)" use the
+  // highest stated household number, not the first small-lot figure.
+  // "Up to 4 (6 on larger parcels)" stays on the leading number unless the
+  // sentence is lot-tiered. A per-acre rate with no household ceiling, fee
+  // tiers, and space formulas are not a bird count.
   function flockCap(limit) {
     const text = String(limit || "");
+    if (conditionalLimit(text)) {
+      const more = text.match(/\bno more than\s+(\d+)/i);
+      if (more) return Number(more[1]);
+      const tiered = [...text.matchAll(/\b(\d+)\s+(?:hens?|chickens?|fowl|birds?)\b/gi)].map((m) => Number(m[1]));
+      if (tiered.length) return Math.max(...tiered);
+      return null;
+    }
     if (/not allowed|\b0 chickens\b/i.test(text)) return 0;
     if (/no numeric limit|no city cap|determined by|permit fee tiers/i.test(text)) return null;
+    const henCounts = [...text.matchAll(/\b(\d+)\s+hens?\b/gi)].map((m) => Number(m[1]));
+    if (henCounts.length >= 2 && /\blots?\b/i.test(text)) return Math.max(...henCounts);
     const clause = text.split(/[;(]/)[0];
     const range = clause.match(/^\s*(\d+)\s+to\s+(\d+)\b/i);
     if (range) return Math.max(Number(range[1]), Number(range[2]));
@@ -487,8 +502,9 @@
     return null;
   }
 
-  // Same ban test as flockCap: "not allowed" or "0 chickens" is a ban.
-  // Hens-only, a numeric cap, and "no single bird count" all still allow a flock.
+  // Same ban test as flockCap. Conditional "not allowed, except …" still allows
+  // a flock on some lots. Hens-only, a numeric cap, and "no single bird count"
+  // all still allow a flock.
   function chickensAllowed(rec) {
     return flockCap(rec && rec.chickenLimit) !== 0;
   }
@@ -497,7 +513,6 @@
   // rules to use when a ZIP matches more than one city.
   function planHref(zip, rec) {
     const params = new URLSearchParams();
-    if (/^\d{5}$/.test(String(zip || ""))) params.set("zip", zip);
     if (rec && rec.id) params.set("city", rec.id);
     const query = params.toString();
     return `cost-calculator.html${query ? `?${query}` : ""}`;
@@ -741,7 +756,8 @@
 
   function setUrl(zip) {
     const url = new URL(window.location.href);
-    if (zip) url.searchParams.set("zip", zip); else url.searchParams.delete("zip");
+    // ZIP stays out of the query string so analytics never receive it.
+    url.searchParams.delete("zip");
     history.replaceState(null, "", url.toString());
   }
 
@@ -788,7 +804,9 @@
     render(zip, places, county, matchRecords(laws, zip, places));
     results.removeAttribute("aria-busy");
     if (focus) results.focus();
-    if (window.goatcounter && window.goatcounter.count) {
+    if (typeof countGoatcounterEvent === "function") {
+      countGoatcounterEvent("zip-lookup", "ZIP lookup");
+    } else if (window.goatcounter && window.goatcounter.count) {
       window.goatcounter.count({ path: "zip-lookup", title: "ZIP lookup", event: true });
     }
   }
@@ -817,7 +835,7 @@
     run(input.value);
   });
 
-  const initial = new URLSearchParams(window.location.search).get("zip");
+  const initial = window.OWN_CHICKENS_ZIP || new URLSearchParams(window.location.search).get("zip");
   if (initial) {
     input.value = initial;
     run(initial, { focus: false });

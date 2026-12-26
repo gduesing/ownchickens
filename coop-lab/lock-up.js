@@ -213,16 +213,6 @@ function clockText(h) {
 /* Three.js setup                                                      */
 /* ------------------------------------------------------------------ */
 
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-} catch (err) {
-  $("labFallback").hidden = false;
-  buildPanel();
-  syncDefensesUIOnly();
-  throw err;
-}
-
 function syncDefensesUIOnly() {
   DEFENSES.forEach((d) => {
     const row = document.querySelector(`.lab-defense[data-def="${d.key}"]`);
@@ -230,6 +220,18 @@ function syncDefensesUIOnly() {
   });
   $("playBtn").disabled = true;
 }
+
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (err) {
+  renderer = null;
+  $("labFallback").hidden = false;
+  buildPanel();
+  syncDefensesUIOnly();
+}
+
+if (renderer) {
 
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
@@ -1822,3 +1824,4 @@ setHour(10);
 placeHensInRun();
 resize();
 requestAnimationFrame(frame);
+}

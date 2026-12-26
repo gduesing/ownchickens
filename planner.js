@@ -129,8 +129,8 @@ function setCity(next) {
 
 function setUrl(zip) {
   const url = new URL(window.location.href);
-  if (zip) url.searchParams.set("zip", zip);
-  else url.searchParams.delete("zip");
+  // Keep the ZIP out of the address bar. GoatCounter would otherwise store it.
+  url.searchParams.delete("zip");
   if (city) url.searchParams.set("city", city.id);
   else url.searchParams.delete("city");
   try {
@@ -234,7 +234,8 @@ form.addEventListener("input", (event) => {
 });
 
 const start = new URLSearchParams(window.location.search);
-const startZip = /^\d{5}$/.test(start.get("zip") || "") ? start.get("zip") : "";
+const startZipRaw = window.OWN_CHICKENS_ZIP || start.get("zip") || "";
+const startZip = /^\d{5}$/.test(startZipRaw) ? startZipRaw : "";
 const startCity = start.get("city") || "";
 if (startZip) zipInput.value = startZip;
 const ready = startZip || startCity ? lookup(startZip, startCity) : Promise.resolve();

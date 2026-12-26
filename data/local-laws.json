@@ -1301,21 +1301,21 @@
       {
         "label": "City of De Pere Chicken License page",
         "detail": "Official city instructions, online application link, and rules summary.",
-        "href": "https://www.deperewi.gov/topic/index.php?structureid=7&topicid=153"
+        "href": "https://www.deperewi.gov/departments-services/licenses-permits/chicken-license/"
       },
       {
-        "label": "Keeping Chickens in De Pere guide PDF",
-        "detail": "Official city guide summarizing permit steps, coop standards, and setbacks.",
-        "href": "https://www.deperewi.gov/egov/documents/1748900052_99445.pdf"
+        "label": "Keeping of Chickens in De Pere brochure",
+        "detail": "Official city Health Department brochure on permit steps, coop standards, and setbacks.",
+        "href": "https://www.deperewi.gov/media/jqgaado1/document-7799.pdf"
       },
       {
-        "label": "De Pere Ordinance #12-14 (Chapter 86) PDF",
-        "detail": "Full text of the ordinance amending Chapter 86 of the De Pere Municipal Code to allow keeping chickens.",
-        "href": "https://www.deperewi.gov/egov/documents/1343747695_490142.pdf"
+        "label": "City of De Pere online chicken permit application",
+        "detail": "Official city application for the calendar-year chicken permit.",
+        "href": "https://deperewi.seamlessdocs.com/f/chickenpermit"
       }
     ],
-    "sourceLastChecked": "2026-10-25",
-    "verified": "2026-10-25",
+    "sourceLastChecked": "2026-12-26",
+    "verified": "2026-12-26",
     "page": "laws/de-pere-wi.html"
   },
   {
@@ -6190,9 +6190,9 @@
     ],
     "links": [
       {
-        "label": "Baltimore City Health Department animal regulation (13.03.01)",
-        "detail": "States the hen numbers by lot size, permits, the $80 application fee, the rooster ban and the 15-foot coop distance.",
-        "href": "https://law.baltimorecity.gov/sites/default/files/AC%20Reg%20-%20Wild%20Exotic%20Hybrid%20Livestock%20Animals%20Final%202-23-22%20.pdf"
+        "label": "Baltimore City Health Department animal regulation (13.03.01.04)",
+        "detail": "Official city code text for keeping hens, including the permit, hen numbers, and conditions.",
+        "href": "https://codes.baltimorecity.gov/us/md/cities/baltimore/cobra/13.03.01.04"
       },
       {
         "label": "City of Baltimore: Animal permits",
@@ -6200,9 +6200,9 @@
         "href": "https://www.baltimorecity.gov/permits-and-licensing/animal"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2026-12-26",
     "page": "laws/baltimore-md.html",
-    "verified": "2026-12-24"
+    "verified": "2026-12-26"
   },
   {
     "id": "bellingham-wa",
@@ -6992,14 +6992,14 @@
         "href": "https://www.charlottenc.gov/Animal-Care-and-Control/Pet-Resources/Permits-and-Citations"
       },
       {
-        "label": "Charlotte Code Chapter 3 excerpt (city report, December 2019)",
-        "detail": "Reprints Section 3-102 with the 25-foot property line distance, 20 birds per acre and coop size.",
-        "href": "https://gis.charlottenc.gov/static/PublicRecords/3224.pdf"
+        "label": "City of Charlotte: City Codes, Ordinances and Resolutions",
+        "detail": "Official city page for the Charlotte Code of Ordinances, including Chapter 3 animal rules.",
+        "href": "https://www.charlottenc.gov/City-Government/City-Codes-Ordinances"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2026-12-26",
     "page": "laws/charlotte-nc.html",
-    "verified": "2026-12-24"
+    "verified": "2026-12-26"
   },
   {
     "id": "cleveland-oh",
@@ -8008,24 +8008,24 @@
     ],
     "links": [
       {
-        "label": "City of Jacksonville: Backyard hen permit questions",
-        "detail": "States the hen limits by lot size, the seminar, the $25 fee and the coop rules.",
-        "href": "https://jacksonville.gov/departments/planning-and-development/docs/current-planning-division/backyard-residential-hen-permit-questions.aspx"
+        "label": "City of Jacksonville Planning Department",
+        "detail": "States that Current Planning administers backyard hen permits.",
+        "href": "https://www.jacksonville.gov/departments/planning-department"
       },
       {
-        "label": "City of Jacksonville: Hen permit application (2025)",
-        "detail": "States the 5 foot side and rear setbacks, rooster ban, screening and coop size rules.",
-        "href": "https://www.jacksonville.gov/getattachment/Departments/Planning-and-Development/Current-Planning-Division/Hen-Permit-Application-2025.pdf.aspx?lang=en-US"
+        "label": "City of Jacksonville Current Planning Division",
+        "detail": "Administers Chapter 656 of the zoning code, including backyard hen permits.",
+        "href": "https://www.jacksonville.gov/departments/planning-department/current-planning-division"
       },
       {
-        "label": "Ordinance 2015-337-E (UF/IFAS Extension copy)",
-        "detail": "The text of Section 656.422, including the one-time permit fee and the rule for extra hens on larger lots.",
-        "href": "https://extadmin.ifas.ufl.edu/media/sfylifasufledu/duval/agriculture/livestockx2fforages/COJ-Ordinance---Legal.pdf"
+        "label": "City of Jacksonville city fees",
+        "detail": "Lists the $25 permit fee for chickens allowed by permit under Section 656.422.",
+        "href": "https://www.jacksonville.gov/departments/finance/city-fees"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2026-12-26",
     "page": "laws/jacksonville-fl.html",
-    "verified": "2026-12-24"
+    "verified": "2026-12-26"
   },
   {
     "id": "joliet-il",
@@ -8672,27 +8672,22 @@
       {
         "label": "Missoula Ordinance 3711 (2023)",
         "detail": "Contains the current text of Section 6.07.1010 on chickens, ducks and quail.",
-        "href": "http://www.missoula.gov/DocumentCenter/View/64502/Ordinance-3711"
+        "href": "https://www.missoula.gov/DocumentCenter/View/64502/Ordinance-3711"
       },
       {
         "label": "Missoula Municipal Code Title 6, Animals",
         "detail": "The city's posted copy of the animal code, including Section 6.07.1010.",
-        "href": "https://mt-missoula3.civicplus.com/DocumentView.aspx?DID=1028"
+        "href": "https://www.missoula.gov/DocumentCenter/Home/View/1028"
       },
       {
         "label": "City of Missoula Licenses page",
         "detail": "States that residents may keep up to 6 hens with a permit.",
-        "href": "http://www.missoula.gov/127/Licenses"
-      },
-      {
-        "label": "Missoula Public Health animal licenses and permits",
-        "detail": "Lists the city chicken permit at $30.",
-        "href": "https://missoulapublichealth.org/animals/licenses-permits-animals-missoula-public-health/"
+        "href": "https://www.missoula.gov/127/Licenses"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2026-12-26",
     "page": "laws/missoula-mt.html",
-    "verified": "2026-12-24"
+    "verified": "2026-12-26"
   },
   {
     "id": "nashville-tn",
@@ -11155,14 +11150,19 @@
     ],
     "links": [
       {
-        "label": "City of St. Louis Park: Keeping of Chickens Policy and applications",
-        "detail": "States the 4 hen limit, written permission, the two year term, the backyard rule, the suggested 10 feet and the 2026 coop form fee.",
-        "href": "https://www.stlouisparkmn.gov/home/showpublisheddocument/31584/639132307133070000"
+        "label": "City of St. Louis Park: Keeping of Chickens Policy and application",
+        "detail": "Official 2026 city policy and application: 4 hens, no roosters, written permission, backyard coop rules.",
+        "href": "https://www.stlouisparkmn.gov/files/assets/main/v/2/permit-and-licenses/permits/keeping-chickens-policy_2026.pdf"
+      },
+      {
+        "label": "City of St. Louis Park City Code",
+        "detail": "Official city page linking Chapter 4, Animals.",
+        "href": "https://www.stlouisparkmn.gov/Government/City-Code"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2026-12-26",
     "page": "laws/st-louis-park-mn.html",
-    "verified": "2026-12-24"
+    "verified": "2026-12-26"
   },
   {
     "id": "st-petersburg-fl",
