@@ -16,6 +16,14 @@ if (navToggle && mainNav) {
       navToggle.setAttribute("aria-expanded", "false");
     }
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!mainNav.classList.contains("is-open")) return;
+    mainNav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.focus();
+  });
 }
 
 /* ---------- Affiliate-ready Amazon links ----------

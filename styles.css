@@ -116,8 +116,8 @@ a {
 
 .nav-toggle {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--field);
@@ -1199,7 +1199,7 @@ main:focus {
 
 .data-table input {
   width: 6.5em;
-  min-height: 36px;
+  min-height: 44px;
   padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -1791,6 +1791,7 @@ main:focus {
 .button.secondary-dark { background: var(--leaf-dark); color: #fff; }
 .site-footer-slim { padding: 22px 20px; text-align: center; }
 .site-footer-slim nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
+.site-footer-slim nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; }
 .site-footer-slim p { font-size: 0.88rem; margin: 0 auto; max-width: 46em; }
 @media (max-width: 520px) { .zip-row { flex-direction: column; } .zip-row .button { padding: 14px; } }
 @media (max-width: 960px) { .home-simple .zip-hero { padding-top: 110px; } }
@@ -2268,7 +2269,7 @@ a.premium-forget {
 .pc-stage.is-fallback { aspect-ratio: auto; min-height: 0; padding: 14px; }
 .pc-tools { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .pc-chip {
-  min-height: 34px;
+  min-height: 44px;
   padding: 0 12px;
   border: 1px solid rgba(30, 33, 28, 0.15);
   border-radius: 999px;
@@ -2319,3 +2320,13 @@ a.premium-forget {
 /* Long web addresses inside law text wrap instead of widening the page */
 .guide-content li, .guide-content p, .guide-content dd,
 .zip-card li, .zip-card p, .zip-card dd { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

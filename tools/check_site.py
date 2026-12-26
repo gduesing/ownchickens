@@ -57,7 +57,7 @@ class PageParser(HTMLParser):
                 self.has_skip = True
         if tag in ("img", "script", "source") and a.get("src"):
             self.links.append(("src", a["src"], line))
-        if tag == "link" and a.get("href") and a.get("rel") in ("stylesheet", "icon", "preload"):
+        if tag == "link" and a.get("href") and a.get("rel") in ("stylesheet", "icon", "preload", "apple-touch-icon", "manifest"):
             self.links.append(("href", a["href"], line))
         if tag == "form" and a.get("action"):
             self.links.append(("href", a["action"], line))
@@ -258,6 +258,14 @@ def main() -> int:
                 errors.append(f"{where}: referrer meta is missing from <head>")
             if 'http-equiv="Content-Security-Policy"' not in head:
                 errors.append(f"{where}: Content-Security-Policy meta is missing from <head>")
+            if 'rel="apple-touch-icon"' not in head:
+                errors.append(f"{where}: apple-touch-icon link is missing from <head>")
+            if 'rel="manifest"' not in head:
+                errors.append(f"{where}: manifest link is missing from <head>")
+            if 'name="apple-mobile-web-app-title"' not in head:
+                errors.append(f"{where}: apple-mobile-web-app-title meta is missing from <head>")
+            if "url-privacy.js" not in head:
+                errors.append(f"{where}: url-privacy.js is missing from <head>")
         if p.meta.get("referrer") != layout.REFERRER_POLICY:
             errors.append(
                 f"{where}: referrer meta is {p.meta.get('referrer')!r}, expected {layout.REFERRER_POLICY!r}"
@@ -336,6 +344,10 @@ def main() -> int:
                 errors.append(f"local-laws.json: {rec.get('id')} needs zipCodes or zipPrefixes")
             if rec.get("page") and not os.path.exists(os.path.join(ROOT, rec["page"])):
                 errors.append(f"local-laws.json: {rec.get('id')} page {rec['page']} missing")
+
+    for asset in ("apple-touch-icon.png", "manifest.json", "url-privacy.js", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-512-maskable.png"):
+        if not os.path.exists(os.path.join(ROOT, asset)):
+            errors.append(f"missing {asset}")
 
     sitemap = os.path.join(ROOT, "sitemap.xml")
     with open(sitemap, encoding="utf-8") as fh:

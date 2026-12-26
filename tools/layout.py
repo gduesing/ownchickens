@@ -484,8 +484,12 @@ def page(
     <meta name="twitter:description" content="{esc(description)}" />
     <meta name="twitter:image" content="{OG_IMAGE}" />
     <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png" />
+    <link rel="manifest" href="{prefix}manifest.json" />
+    <meta name="apple-mobile-web-app-title" content="Own Chickens" />
     <link rel="stylesheet" href="{prefix}styles.css" />
-    <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{extra_head}
+    <script src="{prefix}url-privacy.js"></script>
+    <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{extra_head}
     {ld}
   </head>
   <body{body_attr}>

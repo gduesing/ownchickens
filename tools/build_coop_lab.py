@@ -103,8 +103,12 @@ def render(lesson: dict) -> str:
     <meta name="twitter:description" content="{esc(desc)}" />
     <meta name="twitter:image" content="{OG_IMAGE}" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="apple-mobile-web-app-title" content="Own Chickens" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="lab.css" />
+    <script src="../url-privacy.js"></script>
   </head>
   <body class="lab-body">
     <a class="skip-link" href="#main">Skip to main content</a>

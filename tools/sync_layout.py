@@ -29,7 +29,7 @@ HEADER_RE = re.compile(r'<header class="site-header".*?</header>', re.S)
 FOOTER_RE = re.compile(r'<footer class="site-footer(?:\s[^"]*)?">.*?</footer>', re.S)
 GOATCOUNTER_TAG = (
     '<script data-goatcounter="https://ownchickens.goatcounter.com/count" '
-    'async src="//gc.zgo.at/count.js"></script>'
+    'async src="https://gc.zgo.at/count.js"></script>'
 )
 # GitHub Pages serves 404.html at the URL that was requested and this page has
 # no canonical link, so count.js would otherwise record location.pathname with
@@ -50,7 +50,7 @@ GOATCOUNTER_404_BLOCK = """\
         }
       };
     </script>
-    <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>"""
+    <script data-goatcounter="https://ownchickens.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>"""
 GOATCOUNTER_SCRIPT_RE = re.compile(
     r"[ \t]*<script\b[^>]*\bdata-goatcounter\b[^>]*>\s*</script>[ \t]*\n?"
 )
@@ -172,6 +172,46 @@ def ensure_security_meta(text: str) -> str:
     return text.replace(VIEWPORT_META, VIEWPORT_META + "\n" + block, 1)
 
 
+def pwa_head(prefix: str) -> str:
+    return (
+        f'    <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png" />\n'
+        f'    <link rel="manifest" href="{prefix}manifest.json" />\n'
+        f'    <meta name="apple-mobile-web-app-title" content="Own Chickens" />'
+    )
+
+
+def ensure_pwa_meta(text: str, prefix: str) -> str:
+    """Keep the home-screen icon, manifest, and short name on every page."""
+    text = re.sub(r"[ \t]*<link\b[^>]*\brel=[\"']apple-touch-icon[\"'][^>]*>[ \t]*\n?", "", text, flags=re.I)
+    text = re.sub(r"[ \t]*<link\b[^>]*\brel=[\"']manifest[\"'][^>]*>[ \t]*\n?", "", text, flags=re.I)
+    text = re.sub(
+        r"[ \t]*<meta\b[^>]*\bname=[\"']apple-mobile-web-app-title[\"'][^>]*>[ \t]*\n?",
+        "",
+        text,
+        flags=re.I,
+    )
+    block = pwa_head(prefix)
+    icon = re.search(r"[ \t]*<link\b[^>]*\brel=[\"']icon[\"'][^>]*>", text, re.I)
+    if icon:
+        return text[: icon.end()] + "\n" + block + text[icon.end() :]
+    return text.replace("</head>", block + "\n  </head>", 1)
+
+
+def ensure_url_privacy(text: str, prefix: str) -> str:
+    """Load the ZIP-stripping script before GoatCounter reads the query string."""
+    tag = f'<script src="{prefix}url-privacy.js"></script>'
+    if tag in text:
+        return text
+    text = re.sub(r"[ \t]*<script\b[^>]*url-privacy\.js[^>]*>\s*</script>[ \t]*\n?", "", text)
+    goat = re.search(r"[ \t]*<script\b[^>]*\bdata-goatcounter\b", text)
+    if goat:
+        return text[: goat.start()] + f"    {tag}\n" + text[goat.start() :]
+    config = re.search(r"[ \t]*<script>\s*window\.goatcounter\s*=", text)
+    if config:
+        return text[: config.start()] + f"    {tag}\n" + text[config.start() :]
+    return text.replace("</head>", f"    {tag}\n  </head>", 1)
+
+
 def ensure_goatcounter(text: str, rel: str) -> str:
     """Add the GoatCounter tag, and keep 404.html counting under /404.
 
@@ -205,6 +245,8 @@ def sync(rel: str) -> bool:
     text = HEADER_RE.sub(lambda _m: layout.header(key, prefix), text, count=1)
     text = FOOTER_RE.sub(lambda _m: layout.footer(key, prefix), text, count=1)
     text = replace_all_guides_nav(text, rel, prefix)
+    text = ensure_pwa_meta(text, prefix)
+    text = ensure_url_privacy(text, prefix)
     text = ensure_goatcounter(text, rel)
     text = ensure_security_meta(text)
     config_tag = f'<script src="{prefix}site-config.js"></script>'

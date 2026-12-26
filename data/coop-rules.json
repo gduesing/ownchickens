@@ -938,7 +938,7 @@
     "depere"
    ],
    "page": "laws/de-pere-wi.html",
-   "checked": "2026-10-25",
+   "checked": "2026-12-26",
    "hens": {
     "src": "Up to 4 chickens (combined dogs, cats, and chickens cannot exceed 6 animals)",
     "max": 4
@@ -4893,7 +4893,7 @@
     "city of baltimore"
    ],
    "page": "laws/baltimore-md.html",
-   "checked": "2026-12-24",
+   "checked": "2026-12-26",
    "hens": {
     "src": "Up to 4 hens on small lots (5 at 3,000 sq ft, 6 at 4,000, 7 at 5,000, 8 at 6,000, 9 at 7,000, and 10 at 8,000 or more)",
     "tiers": [
@@ -5515,7 +5515,7 @@
     "city of charlotte"
    ],
    "page": "laws/charlotte-nc.html",
-   "checked": "2026-12-24",
+   "checked": "2026-12-26",
    "hens": {
     "src": "No more than 20 fowl per acre, scaled to your lot size (a quarter acre works out to 5)",
     "tiers": [
@@ -6305,7 +6305,7 @@
     "jacksonville"
    ],
    "page": "laws/jacksonville-fl.html",
-   "checked": "2026-12-24",
+   "checked": "2026-12-26",
    "hens": {
     "src": "Up to 5 hens on lots up to 1 acre; up to 10 on 1 to 2 acres; up to 15 on more than 2 acres",
     "tiers": [
@@ -6845,7 +6845,7 @@
     "missoula"
    ],
    "page": "laws/missoula-mt.html",
-   "checked": "2026-12-24",
+   "checked": "2026-12-26",
    "hens": {
     "src": "Up to 6 hens",
     "max": 6
