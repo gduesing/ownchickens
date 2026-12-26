@@ -6,6 +6,9 @@
   const hint = document.querySelector("#quizHint");
   if (!breeds || !form || !out) return;
 
+  const esc = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
   const LAYING = { Excellent: 4, "Very good": 3, Good: 2, Fair: 1 };
   const BROODY_PENALTY = { Rarely: 0, Sometimes: 1, Often: 3, "Very often": 5 };
 
@@ -72,9 +75,9 @@
         const reasons = why.length ? `Why it fits: ${why.join(", ")}.` : "A solid, well-rounded fit for your answers.";
         const note = caution(b, a);
         return `<article class="quiz-result">
-          <h3>${i + 1}. ${b.name}</h3>
-          <p>${reasons}</p>
-          <p><small>${b.egg} eggs &middot; ${b.laying} layer &middot; ${b.temper}${note ? ` &middot; ${note}` : ""}</small></p>
+          <h3>${i + 1}. ${esc(b.name)}</h3>
+          <p>${esc(reasons)}</p>
+          <p><small>${esc(b.egg)} eggs &middot; ${esc(b.laying)} layer &middot; ${esc(b.temper)}${note ? ` &middot; ${esc(note)}` : ""}</small></p>
         </article>`;
       })
       .join("");

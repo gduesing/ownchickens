@@ -340,8 +340,8 @@ def main() -> int:
                     errors.append(f"local-laws.json: {rec.get('id')} missing {key}")
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", rec.get("sourceLastChecked", "")):
                 errors.append(f"local-laws.json: {rec.get('id')} bad sourceLastChecked")
-            if not (rec.get("zipCodes") or rec.get("zipPrefixes")):
-                errors.append(f"local-laws.json: {rec.get('id')} needs zipCodes or zipPrefixes")
+            if not rec.get("zipCodes"):
+                errors.append(f"local-laws.json: {rec.get('id')} needs zipCodes")
             if rec.get("page") and not os.path.exists(os.path.join(ROOT, rec["page"])):
                 errors.append(f"local-laws.json: {rec.get('id')} page {rec['page']} missing")
 

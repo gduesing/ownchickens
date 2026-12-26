@@ -1,19 +1,20 @@
 :root {
   color-scheme: light;
-  --ink: #1e211c;
-  --muted: #60675b;
-  --paper: #fbfaf5;
+  --ink: #2a2118;
+  --muted: #5f5446;
+  --paper: #fbf6ec;
   --field: #ffffff;
-  --line: #d9d3c6;
-  --leaf: #476c3b;
-  --leaf-dark: #284a2d;
+  --line: #e4d8c3;
+  --leaf: #3f6b34;
+  --leaf-dark: #26442a;
   --gold: #c68f2e;
   --gold-text: #7f5509;
   --gold-light: #e8c06f;
-  --clay: #a75535;
-  --sky: #e7f1f0;
-  --shadow: 0 20px 55px rgba(40, 38, 28, 0.14);
-  --radius: 8px;
+  --clay: #a24a2a;
+  --sky: #eef3e4;
+  --cream: #fff9ee;
+  --shadow: 0 14px 40px rgba(74, 52, 24, 0.12);
+  --radius: 12px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -133,37 +134,6 @@ a {
   background: currentColor;
 }
 
-.hero {
-  position: relative;
-  min-height: 92svh;
-  display: grid;
-  align-items: end;
-  overflow: hidden;
-  padding: 128px clamp(20px, 5vw, 64px) 72px;
-}
-
-.hero img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(20, 28, 19, 0.82), rgba(20, 28, 19, 0.48) 42%, rgba(20, 28, 19, 0.16)),
-    linear-gradient(0deg, rgba(20, 28, 19, 0.34), rgba(20, 28, 19, 0.02) 45%);
-}
-
-.hero-content {
-  position: relative;
-  max-width: 760px;
-  color: #fffdf6;
-}
-
 .eyebrow {
   margin: 0 0 12px;
   color: var(--gold-text);
@@ -173,27 +143,11 @@ a {
   text-transform: uppercase;
 }
 
-.hero .eyebrow,
 .page-hero .eyebrow {
   color: var(--gold-light);
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: clamp(4rem, 9vw, 8rem);
-  line-height: 0.9;
-  letter-spacing: 0;
-}
-
-.hero-copy {
-  max-width: 620px;
-  margin: 24px 0 0;
-  font-size: clamp(1.08rem, 2vw, 1.35rem);
-  line-height: 1.55;
-}
-
-.hero-actions,
-.law-form {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -254,7 +208,6 @@ a {
 .next-steps li,
 .basics-list p,
 .supply-card small,
-.setup-table span,
 .site-footer p,
 .results-heading p {
   color: var(--muted);
@@ -266,12 +219,6 @@ a {
   border-left: 4px solid var(--gold);
   background: rgba(255, 255, 255, 0.58);
   font-size: 0.94rem;
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(320px, 1.18fr);
-  gap: clamp(28px, 5vw, 68px);
 }
 
 .basics-list {
@@ -313,12 +260,6 @@ a {
   gap: clamp(28px, 5vw, 64px);
 }
 
-.supply-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
 .supply-card {
   display: block;
   min-height: 168px;
@@ -342,28 +283,6 @@ a {
   text-transform: uppercase;
 }
 
-.setup-table {
-  margin-top: 30px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--field);
-}
-
-.setup-table [role="row"] {
-  display: grid;
-  grid-template-columns: 0.58fr 1fr 1.2fr;
-  border-top: 1px solid var(--line);
-}
-
-.setup-table [role="row"]:first-child {
-  border-top: 0;
-}
-
-.setup-table span {
-  padding: 16px;
-}
-
 .table-head {
   background: var(--leaf-dark);
 }
@@ -383,42 +302,6 @@ a {
   grid-template-columns: minmax(0, 0.84fr) minmax(340px, 1.16fr);
   gap: clamp(28px, 5vw, 64px);
   align-items: start;
-}
-
-.law-form {
-  margin-top: 0;
-  padding: 22px;
-  background: var(--field);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.law-form label {
-  flex: 1 1 160px;
-  display: grid;
-  gap: 8px;
-  color: var(--ink);
-  font-weight: 800;
-}
-
-.law-form label span {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.law-form input {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink);
-  font: inherit;
-  background: #fff;
-}
-
-.law-form button {
-  flex: 1 1 100%;
 }
 
 .results-panel {
@@ -530,51 +413,6 @@ a {
 
 .law-detail-grid li + li {
   margin-top: 6px;
-}
-
-.start-path {
-  display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: start-path;
-}
-
-.start-path li {
-  counter-increment: start-path;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px;
-  padding: 22px;
-  background: var(--field);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 32px rgba(40, 38, 28, 0.06);
-}
-
-.start-path li::before {
-  content: counter(start-path, decimal-leading-zero);
-  color: var(--clay);
-  font-weight: 900;
-}
-
-.start-path h2 {
-  margin: 0;
-  font-size: clamp(1.35rem, 3vw, 2.1rem);
-  line-height: 1.12;
-  letter-spacing: 0;
-}
-
-.start-path p {
-  margin: 8px 0 16px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.start-path a {
-  color: var(--leaf-dark);
-  font-weight: 800;
 }
 
 .next-steps {
@@ -887,49 +725,6 @@ a {
 }
 
 @media (max-width: 960px) {
-  .site-header {
-    position: absolute;
-    align-items: center;
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-
-  .nav-links {
-    grid-column: 1 / -1;
-    display: none;
-    align-items: stretch;
-    gap: 0;
-    margin-top: 14px;
-    padding: 8px;
-    background: var(--field);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: 0 12px 32px rgba(40, 38, 28, 0.1);
-  }
-
-  .nav-links.is-open {
-    display: grid;
-  }
-
-  .nav-links a {
-    padding: 12px;
-  }
-
-  .nav-links a.nav-cta {
-    min-height: 44px;
-    padding: 0 12px;
-  }
-
-  .nav-toggle {
-    display: block;
-  }
-
-  .hero {
-    min-height: 88svh;
-    padding-top: 144px;
-  }
-
-  .intro-grid,
   .two-column,
   .law-layout,
   .next-steps,
@@ -941,9 +736,7 @@ a {
   }
 
   .basics-list,
-  .supply-grid,
-  .checklist,
-  .start-path li {
+  .checklist {
     grid-template-columns: 1fr;
   }
 
@@ -963,16 +756,6 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .setup-table,
-  .setup-table [role="row"],
-  .setup-table span {
-    display: block;
-  }
-
-  .setup-table span {
-    padding: 12px 16px;
-  }
-
   .table-head {
     display: none !important;
   }
@@ -990,15 +773,6 @@ a {
   .brand-mark {
     width: 32px;
     height: 32px;
-  }
-
-  .hero {
-    min-height: 94svh;
-    padding-bottom: 42px;
-  }
-
-  .hero h1 {
-    font-size: 3.65rem;
   }
 
   .button {
@@ -1028,7 +802,6 @@ a {
   outline-offset: 3px;
 }
 
-.hero :focus-visible,
 .page-hero :focus-visible,
 .site-footer :focus-visible,
 .skip-link:focus-visible {
@@ -1039,11 +812,6 @@ a {
 .nav-cta:focus-visible {
   outline-color: var(--ink);
   box-shadow: 0 0 0 2px #fff;
-}
-
-.law-form input:focus-visible {
-  outline-offset: 0;
-  border-color: var(--leaf-dark);
 }
 
 main:focus {
@@ -1823,12 +1591,6 @@ main:focus {
   .home-simple .zip-hero-photo-wrap .zip-hero-panel { box-shadow: 0 -6px 20px rgba(0,0,0,.12); }
 }
 /* ---------- Design polish (warm farm palette) ---------- */
-:root {
-  --ink: #2a2118; --muted: #5f5446; --paper: #fbf6ec; --line: #e4d8c3;
-  --leaf: #3f6b34; --leaf-dark: #26442a; --clay: #a24a2a; --sky: #eef3e4;
-  --cream: #fff9ee; --radius: 12px;
-  --shadow: 0 14px 40px rgba(74, 52, 24, 0.12);
-}
 body { background: var(--paper) radial-gradient(circle at 20% 0, #fff3d6 0, transparent 45%); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, .zip-results-title { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: -0.01em; }
 .brand-mark { background: var(--clay); }
@@ -1960,37 +1722,6 @@ h1, h2, h3, .zip-results-title { font-family: "Iowan Old Style", "Palatino Linot
 .page-hero .checkout-note {
   color: rgba(255, 253, 246, 0.88);
 }
-.starter-promo {
-  width: min(1160px, calc(100% - 40px));
-  margin: 0 auto 28px;
-  padding: 20px 22px;
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--clay);
-  border-radius: var(--radius);
-}
-.starter-promo h2 {
-  margin: 0 0 8px;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-  line-height: 1.15;
-}
-.starter-promo p {
-  margin: 0 0 14px;
-  max-width: 62em;
-  color: var(--muted);
-}
-.guide-content .starter-promo {
-  width: auto;
-  margin: 0;
-}
-.zip-results .starter-promo {
-  width: auto;
-  margin: 0 0 16px;
-}
-.zip-results .starter-promo h2 {
-  margin-bottom: 14px;
-}
-
 .premium-price {
   margin: 0;
   color: var(--clay);

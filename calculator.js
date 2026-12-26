@@ -20,6 +20,8 @@
   // the fixed path and title: flock size, prices, and other inputs stay here.
   let countedCalculatorFinish = false;
 
+  const esc = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const money = (n) => `$${(Math.round(n / 10) * 10).toLocaleString("en-US")}`;
   const moneyWhole = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
   const range = (pair) => (pair[0] === pair[1] ? money(pair[0]) : `${money(pair[0])} to ${money(pair[1])}`);
@@ -72,9 +74,9 @@
     results.innerHTML = TIERS.map((tier) => {
       const t = totals(tier.key, s);
       byTier[tier.key] = t;
-      return `<article class="tier-result tier-${tier.key}">
-        <h3>${tier.name}</h3>
-        <p>${tier.blurb}</p>
+      return `<article class="tier-result tier-${esc(tier.key)}">
+        <h3>${esc(tier.name)}</h3>
+        <p>${esc(tier.blurb)}</p>
         <span class="big">${range(t.firstYear)}</span>
         <p><strong>First year</strong>, including setup and about a year of feed and supplies.</p>
         <p style="margin-top:10px">Setup: ${range(t.setup)}<br />Each year after: ${range(t.yearly)} (about ${perMonth(t.yearly)}/mo)</p>
@@ -119,12 +121,12 @@
         [0, 1]
           .map(
             (i) =>
-              `<input type="number" min="0" step="1" inputmode="decimal" value="${item[tier.key][i]}" data-index="${index}" data-tier="${tier.key}" data-i="${i}" aria-label="${item.label}, ${tier.name} ${i === 0 ? "low" : "high"}" />`,
+              `<input type="number" min="0" step="1" inputmode="decimal" value="${esc(item[tier.key][i])}" data-index="${index}" data-tier="${esc(tier.key)}" data-i="${i}" aria-label="${esc(item.label)}, ${esc(tier.name)} ${i === 0 ? "low" : "high"}" />`,
           )
           .join(" to "),
       );
-      const when = item.when ? ` <em>(${item.when === "freezing" ? "freezing winters only" : `${item.when} only`})</em>` : "";
-      row.innerHTML = `<th scope="row">${item.label}${when}<br /><small>${item.help}</small></th>${cells.map((c) => `<td>${c}</td>`).join("")}`;
+      const when = item.when ? ` <em>(${item.when === "freezing" ? "freezing winters only" : `${esc(item.when)} only`})</em>` : "";
+      row.innerHTML = `<th scope="row">${esc(item.label)}${when}<br /><small>${esc(item.help)}</small></th>${cells.map((c) => `<td>${c}</td>`).join("")}`;
       tableBody.append(row);
     });
   }
