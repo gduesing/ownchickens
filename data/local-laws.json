@@ -10955,5 +10955,1367 @@
     "sourceLastChecked": "2026-12-24",
     "page": "laws/wichita-ks.html",
     "verified": "2026-12-24"
+  },
+  {
+    "id": "columbia-mo",
+    "city": "Columbia",
+    "state": "MO",
+    "stateName": "Missouri",
+    "zipCodes": [
+      "65201",
+      "65202",
+      "65203",
+      "65299"
+    ],
+    "aliases": [
+      "columbia",
+      "city of columbia"
+    ],
+    "summary": "Columbia allows up to 6 hens on a property, no matter how many homes are on it. Roosters are not allowed. The henhouse and pen must be behind the house, at least 10 feet from the property line and at least 25 feet from a neighbor's home. The sections we read do not state a chicken permit.",
+    "chickenLimit": "Up to 6 hens",
+    "roosterRule": "Roosters prohibited (only female chickens are allowed)",
+    "permitRequired": "No chicken permit is stated in the sections we read",
+    "prerequisites": [
+      "Pick a spot behind your house that is at least 10 feet from the property line and at least 25 feet from any neighboring home, church, school, or business.",
+      "Plan a henhouse with a roof, walls on all sides, and doors that lock at night, plus a covered pen. Scrap wood and sheet metal are not allowed as building materials.",
+      "Have a lidded place for manure. You may store no more than 3 cubic feet of it."
+    ],
+    "rules": [
+      "Section 5-91 allows at most 6 chickens per tract of land, however many homes are on it, and only female chickens.",
+      "Section 5-93 says henhouses, chicken tractors, and pens must be at least 10 feet from the property line.",
+      "Section 5-93 also requires at least 25 feet from any adjacent home, church, school, or business.",
+      "Section 5-93 says henhouses and pens may only be located to the rear of the house or other main building.",
+      "Section 5-93 says chickens must be in an enclosure or fenced area at all times and shut in the henhouse or chicken tractor when it is dark.",
+      "Section 5-92 bans chicken breeding or fertilizer production for commercial purposes."
+    ],
+    "links": [
+      {
+        "label": "Columbia City Code, Chapter 5 (Municode)",
+        "detail": "Sections 5-91 to 5-99 state the hen limit, the coop rules, and the distances.",
+        "href": "https://library.municode.com/mo/columbia/codes/code_of_ordinances?nodeId=PTIICOOR_CH5ANFO"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/columbia-mo.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "houston-tx",
+    "city": "Houston",
+    "state": "TX",
+    "stateName": "Texas",
+    "zipCodes": [
+      "77002",
+      "77003",
+      "77004",
+      "77005",
+      "77006",
+      "77007",
+      "77008",
+      "77009",
+      "77010",
+      "77011",
+      "77012",
+      "77013",
+      "77014",
+      "77015",
+      "77016",
+      "77017",
+      "77018",
+      "77019",
+      "77020",
+      "77021",
+      "77022",
+      "77023",
+      "77024",
+      "77025",
+      "77026",
+      "77027",
+      "77028",
+      "77029",
+      "77030",
+      "77031",
+      "77032",
+      "77033",
+      "77034",
+      "77035",
+      "77036",
+      "77037",
+      "77038",
+      "77039",
+      "77040",
+      "77041",
+      "77042",
+      "77043",
+      "77044",
+      "77045",
+      "77046",
+      "77047",
+      "77048",
+      "77049",
+      "77050",
+      "77051",
+      "77053",
+      "77054",
+      "77055",
+      "77056",
+      "77057",
+      "77058",
+      "77059",
+      "77060",
+      "77061",
+      "77062",
+      "77063",
+      "77064",
+      "77065",
+      "77066",
+      "77067",
+      "77068",
+      "77069",
+      "77070",
+      "77071",
+      "77072",
+      "77073",
+      "77074",
+      "77075",
+      "77076",
+      "77077",
+      "77078",
+      "77079",
+      "77080",
+      "77081",
+      "77082",
+      "77083",
+      "77084",
+      "77085",
+      "77086",
+      "77087",
+      "77088",
+      "77089",
+      "77090",
+      "77091",
+      "77092",
+      "77093",
+      "77094",
+      "77095",
+      "77096",
+      "77098",
+      "77099"
+    ],
+    "aliases": [
+      "houston",
+      "city of houston"
+    ],
+    "summary": "Houston allows hens only when the coop and pen are at least 100 feet from every home but your own, and from any church, school, or hospital. Many city lots are too small for that. Where it fits, you may keep up to 30 chickens on a typical lot. Roosters are not allowed. The sections we read do not state a chicken permit. Some Houston mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "Up to 30 chickens on lots of 65 by 125 feet or smaller (more on larger lots)",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "No chicken permit is stated in the sections we read",
+    "prerequisites": [
+      "Measure in a straight line from your planned coop or pen to the nearest other home, church, school, and hospital. Each one must be at least 100 feet away.",
+      "Plan on cleaning every day. The code asks for daily cleaning and disinfecting, and for droppings to go in a flytight container.",
+      "Ask the city whether your coop needs a building permit, because outdoor enclosures must meet the Building Code where it applies."
+    ],
+    "rules": [
+      "Section 6-31 says chickens and their pens must be at least 100 feet from any home other than the keeper's own, measured in a straight line from the nearest point of the pen.",
+      "Section 6-31 sets the same 100 feet from any church, school, or hospital.",
+      "Section 6-35 allows no more than 30 chickens, and no more than 40 fowl, rabbits, and guinea pigs of all kinds together, on a lot or enclosure of 65 by 125 feet or less. Larger enclosures may have more in proportion to their size.",
+      "Section 6-38 makes it unlawful to have or sell a rooster. The city may seize one.",
+      "Section 6-37 bans guinea fowl.",
+      "Section 6-36 requires daily cleaning, lime every two days, and droppings hauled away at least every seven days."
+    ],
+    "links": [
+      {
+        "label": "Houston Code of Ordinances, Chapter 6, Article II (Municode)",
+        "detail": "Sections 6-31 to 6-39 state the 100 foot distance, the number of birds, and the rooster ban.",
+        "href": "https://library.municode.com/tx/houston/codes/code_of_ordinances?nodeId=COOR_CH6ANFO_ARTIIKEFORAGUPI_S6-31LOREFO"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/houston-tx.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "atlanta-ga",
+    "city": "Atlanta",
+    "state": "GA",
+    "stateName": "Georgia",
+    "zipCodes": [
+      "30303",
+      "30304",
+      "30305",
+      "30306",
+      "30307",
+      "30308",
+      "30309",
+      "30310",
+      "30311",
+      "30312",
+      "30313",
+      "30314",
+      "30315",
+      "30316",
+      "30317",
+      "30318",
+      "30324",
+      "30326",
+      "30327",
+      "30331",
+      "30334",
+      "30336",
+      "30342",
+      "30354",
+      "30361",
+      "30363"
+    ],
+    "aliases": [
+      "atlanta",
+      "city of atlanta"
+    ],
+    "summary": "Atlanta allows up to 25 chickens. Pens must be at least 50 feet from any home but your own and from any business, and at least 5 feet from your own house. The sections we read do not state a rooster ban or a chicken permit, but there is a rule against animals that crow for a long time. Some Atlanta mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "Up to 25 chickens (turkeys, bantams, and similar fowl count too)",
+    "roosterRule": "The sections we read do not state a rooster ban, but long crowing can bring a fine",
+    "permitRequired": "No chicken permit is stated in the sections we read",
+    "prerequisites": [
+      "Measure from your planned pen to each neighboring home and business. Each must be at least 50 feet away.",
+      "Plan at least 4 square feet per bird. The city's general rule is 2 square feet per grown chicken, but the rule for the Fulton County part of the city asks for 4.",
+      "Plan a floor you can wash, such as concrete, unless the pen is 75 feet or more from the nearest neighbor's home or business.",
+      "Think hard before keeping a rooster. The noise rule can bring fines that start at $150."
+    ],
+    "rules": [
+      "Section 18-7 allows at most 25 turkeys, chickens, bantams, or similar fowl on one property.",
+      "Section 18-7 says pens and yards must be at least 50 feet from any home except the owner's, and from any business.",
+      "Section 18-7 says pens and yards must be at least 5 feet from the owner's own house.",
+      "Section 18-7 requires a solid, washable floor unless the pen is 75 feet or more from the nearest neighbor's home or business.",
+      "Section 18-11 bans animals that crow or make other noise for 10 minutes or longer unless they are kept in an enclosure that muffles the sound.",
+      "Section 18-129, for the part of the city in Fulton County, has looser limits of 75 birds and 25 feet from other occupied buildings. Follow the stricter numbers above."
+    ],
+    "links": [
+      {
+        "label": "Atlanta Code of Ordinances, Chapter 18 (Municode)",
+        "detail": "Section 18-7 states the number, the distances, and the floor space. Sections 18-11 and 18-129 cover noise and the Fulton County rules.",
+        "href": "https://library.municode.com/ga/atlanta/codes/code_of_ordinances?nodeId=PTIICOORENOR_CH18AN"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/atlanta-ga.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "austin-tx",
+    "city": "Austin",
+    "state": "TX",
+    "stateName": "Texas",
+    "zipCodes": [
+      "78701",
+      "78702",
+      "78703",
+      "78704",
+      "78705",
+      "78712",
+      "78717",
+      "78719",
+      "78721",
+      "78722",
+      "78723",
+      "78724",
+      "78725",
+      "78726",
+      "78727",
+      "78728",
+      "78729",
+      "78730",
+      "78731",
+      "78732",
+      "78733",
+      "78734",
+      "78735",
+      "78736",
+      "78737",
+      "78738",
+      "78739",
+      "78741",
+      "78742",
+      "78744",
+      "78745",
+      "78746",
+      "78747",
+      "78748",
+      "78749",
+      "78750",
+      "78751",
+      "78752",
+      "78753",
+      "78754",
+      "78756",
+      "78757",
+      "78758",
+      "78759"
+    ],
+    "aliases": [
+      "austin",
+      "city of austin",
+      "atx"
+    ],
+    "summary": "Austin allows chickens and its animal code does not state a number limit, a rooster ban, or a chicken permit. The coop or pen must be at least 30 feet from a neighboring home or business, or 50 feet if the birds or the pen are a health hazard. Noisy animals are not allowed. Some Austin mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "No number stated in the city's animal code",
+    "roosterRule": "The city's animal code does not state a rooster ban, but noisy animals are not allowed",
+    "permitRequired": "No chicken permit is stated in the city's animal code",
+    "prerequisites": [
+      "Measure from your planned coop to each neighboring home and business. It must be at least 30 feet away. Your own home does not count.",
+      "Plan an enclosure with four secure sides and overhead cover that is no taller than a fence is allowed to be on your property.",
+      "Ask Austin 3-1-1 about flock size for your lot. The city's web page says the code limits how many animals may be kept, but we found no number for chickens in the animal code."
+    ],
+    "rules": [
+      "Section 3-2-16 says an enclosure for fowl must be at least 30 feet from an adjacent residence or business structure, not counting the keeper's own.",
+      "Section 3-2-16 raises that to at least 50 feet from an adjacent residence or business structure if the fowl or the enclosure creates a health hazard.",
+      "Section 3-2-16 requires four secure sides with overhead cover, and the enclosure may not be taller than the height limit for a fence on the property.",
+      "Section 3-2-1 says fowl may not run at large.",
+      "Section 3-2-2 bans animals that make frequent or long, continued noise that disturbs a person of normal sensibilities.",
+      "Section 3-2-5 requires animals to be kept clean, sanitary, and healthy, with shelter, food, and water."
+    ],
+    "links": [
+      {
+        "label": "Austin City Code, Title 3 (Municode)",
+        "detail": "Section 3-2-16 states the coop distances and the enclosure rules. Sections 3-2-1, 3-2-2, and 3-2-5 cover roaming, noise, and care.",
+        "href": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT3ANRE_CH3-2REAN_ART2ENRE_S3-2-16ENFO"
+      },
+      {
+        "label": "City of Austin: Chickens, bees, goats, and more",
+        "detail": "City page stating that chickens are allowed in most residential areas and that coops should be at least 30 feet from adjacent homes or businesses.",
+        "href": "https://austintexas.gov/node/48823"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/austin-tx.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "charleston-sc",
+    "city": "Charleston",
+    "state": "SC",
+    "stateName": "South Carolina",
+    "zipCodes": [
+      "29401",
+      "29403",
+      "29407",
+      "29412",
+      "29414",
+      "29492"
+    ],
+    "aliases": [
+      "charleston",
+      "city of charleston"
+    ],
+    "summary": "Charleston requires a poultry permit, with a fee, before you keep chickens. The coop must be at least 50 feet from any home but your own unless the people living there give written permission. Roosters are not allowed. The section we read does not state how many hens you may keep. Some Charleston mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "No number stated in the city code",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "City poultry permit required, with a fee. The section we read does not state the amount",
+    "prerequisites": [
+      "Get the city poultry permit and pay the fee before you bring birds home. Ask whether the permit sets a number of hens.",
+      "Measure from your planned coop to each neighboring home. If one is closer than 50 feet, get written permission from the people who live there.",
+      "Plan a pen or run, because free-roaming birds are not permitted."
+    ],
+    "rules": [
+      "Section 5-8 makes it unlawful to keep poultry in the city without a poultry permit and a permit fee.",
+      "Section 5-8 says the place where the birds are housed must be at least 50 feet from any home other than the keeper's own, unless the residents of the homes inside that distance give written permission.",
+      "Section 5-8 makes it unlawful to keep a rooster anywhere in the city.",
+      "Section 5-8 does not permit free-roaming poultry.",
+      "Section 5-7 requires shade, food, water, and ventilation for birds."
+    ],
+    "links": [
+      {
+        "label": "Charleston City Code, Chapter 5 (Municode)",
+        "detail": "Section 5-8, last changed in August 2025, states the permit, the 50 foot distance, and the rooster ban.",
+        "href": "https://library.municode.com/sc/charleston/codes/code_of_ordinances?nodeId=CICO_CH5AN_ARTIINGE_S5-8KELIPOPRWIPE"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/charleston-sc.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "chattanooga-tn",
+    "city": "Chattanooga",
+    "state": "TN",
+    "stateName": "Tennessee",
+    "zipCodes": [
+      "37402",
+      "37403",
+      "37404",
+      "37405",
+      "37406",
+      "37407",
+      "37408",
+      "37409",
+      "37410",
+      "37411",
+      "37412",
+      "37415",
+      "37416",
+      "37419",
+      "37421"
+    ],
+    "aliases": [
+      "chattanooga",
+      "city of chattanooga"
+    ],
+    "summary": "Chattanooga allows up to 8 laying hens at a single-family home. Roosters are not allowed in residential zones. The coop and pen must be in the rear yard and at least 5 feet from the neighbors' property lines, and zoning setbacks for sheds apply too. The section we read does not state a chicken permit.",
+    "chickenLimit": "Up to 8 laying hens at a single-family home (10 for a whole multifamily complex)",
+    "roosterRule": "Roosters prohibited, except on land zoned A-1 for farming",
+    "permitRequired": "No chicken permit is stated in the section we read",
+    "prerequisites": [
+      "Check your subdivision or homeowner association rules first. The city rule does not override them.",
+      "Pick a rear yard spot at least 5 feet from any abutting property line and at least 50 feet from any stream, then ask the city for the accessory building setbacks in your zone.",
+      "Plan at least 2 square feet per hen in the henhouse and 6 square feet per hen in the fenced pen.",
+      "Count chicks too. They count toward the 8, and you may not hatch chicks at home outside the A-1 zone."
+    ],
+    "rules": [
+      "Section 7-145 allows up to 8 laying hens on a single-family lot, up to 10 for a whole multifamily complex, and up to 20 per acre in the A-1 farming zone.",
+      "Section 7-145 says the henhouse and the fenced pen must be at least 5 feet from any abutting property line, and henhouses must also meet the zoning setbacks for accessory structures.",
+      "Section 7-145 requires at least 50 feet from any stream or running surface water.",
+      "Section 7-145 says hens must be kept in a fenced enclosure in the rear yard at all times. Front and side yards are not allowed.",
+      "Section 7-145 says the pen must be covered, or at least 42 inches high with the hens' wings clipped. Only one enclosure is allowed per lot, up to 8 feet tall.",
+      "Section 7-145 bans selling eggs, breeding for sale, and outdoor slaughter."
+    ],
+    "links": [
+      {
+        "label": "Chattanooga City Code, Section 7-145 (Municode)",
+        "detail": "The July 2025 urban chicken rule: hen limits, rear yard, distances, and coop sizes. The city planned to review it after a year.",
+        "href": "https://library.municode.com/tn/chattanooga/codes/code_of_ordinances?nodeId=CH7ANFO_ARTXIIMI_S7-145URCH"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/chattanooga-tn.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "cincinnati-oh",
+    "city": "Cincinnati",
+    "state": "OH",
+    "stateName": "Ohio",
+    "zipCodes": [
+      "45202",
+      "45203",
+      "45204",
+      "45205",
+      "45206",
+      "45207",
+      "45208",
+      "45209",
+      "45211",
+      "45212",
+      "45213",
+      "45214",
+      "45215",
+      "45216",
+      "45217",
+      "45218",
+      "45219",
+      "45220",
+      "45223",
+      "45224",
+      "45225",
+      "45226",
+      "45227",
+      "45229",
+      "45230",
+      "45231",
+      "45232",
+      "45233",
+      "45234",
+      "45235",
+      "45236",
+      "45237",
+      "45238",
+      "45239",
+      "45240",
+      "45241",
+      "45242",
+      "45243",
+      "45244",
+      "45245",
+      "45246",
+      "45247",
+      "45248",
+      "45249",
+      "45251",
+      "45252",
+      "45255"
+    ],
+    "aliases": [
+      "cincinnati",
+      "city of cincinnati"
+    ],
+    "summary": "Cincinnati sets the flock size by lot: 6 hens under 10,000 square feet, 12 from 10,000 to 20,000, and 24 above that. The coop must be at least 10 feet from every property line. Coops need a zoning certificate from the city. A rooster is allowed only if you have 15 hens for each one. Some Cincinnati mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "Up to 6 hens on lots under 10,000 sq ft (12 hens on 10,000 to 20,000 sq ft, 24 hens on lots over 20,000 sq ft)",
+    "roosterRule": "One rooster allowed for every 15 hens, kept at least 50 feet from all property lines",
+    "permitRequired": "Zoning Certificate of Compliance required for a coop. A structure over 200 square feet also needs a building permit",
+    "prerequisites": [
+      "Look up your lot size, because it sets how many birds you may keep.",
+      "Apply to the city for a Zoning Certificate of Compliance before you build the coop.",
+      "Pick a coop spot at least 10 feet from all property lines, and keep feeders and waterers inside that line too.",
+      "Plan at least 4 square feet of shelter per grown bird."
+    ],
+    "rules": [
+      "Section 1422-05 allows 6 chickens, ducks, or similar birds on lots under 10,000 square feet, 12 on lots of 10,000 to 20,000 square feet, and at most 24 on lots over 20,000 square feet.",
+      "Section 1422-05 says shelters, feeders, and water stations must be at least 10 feet from all property lines.",
+      "Section 1422-05 allows 1 rooster per 15 hens and says roosters must be at least 50 feet from all property lines. Only lots over 20,000 square feet can have 15 hens.",
+      "Section 1422-05 requires at least 4 square feet of shelter per adult bird and containment if birds go outside the shelter.",
+      "Section 1422-03 says all agricultural structures need at least a Zoning Certificate of Compliance and any required building permits.",
+      "Section 1422-05 says keeping more than two kinds of animals takes more land."
+    ],
+    "links": [
+      {
+        "label": "Cincinnati Zoning Code, Chapter 1422 (Municode)",
+        "detail": "Sections 1422-03 and 1422-05 state the lot sizes, the distances, the rooster rule, and the zoning certificate.",
+        "href": "https://library.municode.com/oh/cincinnati/codes/code_of_ordinances?nodeId=xA25B1C2E1992"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/cincinnati-oh.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "akron-oh",
+    "city": "Akron",
+    "state": "OH",
+    "stateName": "Ohio",
+    "zipCodes": [
+      "44301",
+      "44302",
+      "44303",
+      "44304",
+      "44305",
+      "44306",
+      "44307",
+      "44308",
+      "44310",
+      "44311",
+      "44312",
+      "44313",
+      "44314",
+      "44319",
+      "44320",
+      "44321",
+      "44333"
+    ],
+    "aliases": [
+      "akron",
+      "city of akron"
+    ],
+    "summary": "Akron does not allow chickens within 100 feet of any home, and the rule does not leave out your own house. That rules out most city lots. The section we read does not state a number limit, a rooster rule, or a chicken permit.",
+    "chickenLimit": "No number stated, but no chickens within 100 feet of any home",
+    "roosterRule": "The section we read does not state a rooster rule",
+    "permitRequired": "No chicken permit is stated in the section we read",
+    "prerequisites": [
+      "Measure from your planned coop to every home around it, your own included. Each must be at least 100 feet away.",
+      "If your lot has no such spot, chickens are not allowed there. Ask the city before you buy birds or a coop."
+    ],
+    "rules": [
+      "Section 92.18 says no one may keep chickens or other poultry in any dwelling or within 100 feet of any dwelling. It makes no exception for the keeper's own house, so plan on 100 feet from your own house too.",
+      "Section 92.01 says fowl may not run at large on public ground or on someone else's property.",
+      "Section 92.06 says poultry younger than four weeks may not be sold or given away in groups of fewer than six."
+    ],
+    "links": [
+      {
+        "label": "Akron Code of Ordinances, Chapter 92 (Municode)",
+        "detail": "Section 92.18 states the 100 foot rule for chickens.",
+        "href": "https://library.municode.com/oh/akron/codes/code_of_ordinances?nodeId=TIT9GEPR_CH92AN_92.18RECEAN"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/akron-oh.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "el-paso-tx",
+    "city": "El Paso",
+    "state": "TX",
+    "stateName": "Texas",
+    "zipCodes": [
+      "79901",
+      "79902",
+      "79903",
+      "79904",
+      "79905",
+      "79906",
+      "79907",
+      "79908",
+      "79910",
+      "79911",
+      "79912",
+      "79915",
+      "79922",
+      "79924",
+      "79925",
+      "79927",
+      "79928",
+      "79930",
+      "79932",
+      "79934",
+      "79935",
+      "79936",
+      "79938"
+    ],
+    "aliases": [
+      "el paso",
+      "city of el paso"
+    ],
+    "summary": "El Paso lets you keep up to 5 chickens as household pets without a permit. With 6 or more you need a city permit, and pens must then be at least 30 feet from other people's homes. You may keep no more than 3 roosters. The sections we read do not state a total limit on hens.",
+    "chickenLimit": "No total limit stated (6 or more birds need a permit)",
+    "roosterRule": "No more than 3 roosters",
+    "permitRequired": "City permit required for 6 or more birds. Fewer than 6 kept as household pets need no permit. Permits are renewed every year for a fee",
+    "prerequisites": [
+      "Decide on your flock size. Rabbits and fowl kept as household pets in numbers under 6 need no permit.",
+      "For 6 or more, apply for the permit with the size of the area, the number of birds and roosters, and the kind of pen. The city can set a number for your property.",
+      "Check your zoning, because the permit section says no animal may be kept in violation of the zoning ordinance."
+    ],
+    "rules": [
+      "Section 7.24.020 says no one may keep fowl without a permit, except in farm-ranch districts or as household pets in quantities under six.",
+      "Section 7.24.020 says that where fowl are allowed, no one may keep more than three roosters.",
+      "Section 7.24.030 says fowl that need a permit must be in a secure pen at least 30 feet from any private residence other than the keeper's own, and from any hotel, apartment house, hospital, church, or school.",
+      "Section 7.24.030 allows 20 feet where a public alley and a solid fence or wall at least 6 feet high separate the pen from those buildings.",
+      "Section 7.24.030 requires manure to be removed from permitted pens at least twice a week.",
+      "Section 7.24.050 lets the city's veterinary officer set conditions on a permit, including the total number of animals."
+    ],
+    "links": [
+      {
+        "label": "El Paso Code of Ordinances, Title 7 (Municode)",
+        "detail": "Sections 7.24.020, 7.24.030, and 7.24.050 state the permit rule, the rooster limit, and the pen distances.",
+        "href": "https://library.municode.com/tx/el_paso/codes/code_of_ordinances?nodeId=TIT7AN_CH7.24LIOTAN_7.24.020OTANESERRE"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/el-paso-tx.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "fort-collins-co",
+    "city": "Fort Collins",
+    "state": "CO",
+    "stateName": "Colorado",
+    "zipCodes": [
+      "80521",
+      "80524",
+      "80525",
+      "80526",
+      "80528"
+    ],
+    "aliases": [
+      "fort collins",
+      "city of fort collins"
+    ],
+    "summary": "Fort Collins allows up to 8 hens on lots under half an acre and 12 on lots up to 1 acre. You need a permit from the Humane Society, which visits your property first. Roosters are not allowed. The coop and pen must be at least 15 feet from the neighbors' property lines unless those neighbors agree in writing.",
+    "chickenLimit": "Up to 8 hens on lots under half an acre (12 hens on lots of half an acre to 1 acre, then 6 more for each extra half acre)",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "Humane Society permit required, with a site inspection first. The section we read does not state a fee",
+    "prerequisites": [
+      "Apply to the Humane Society for the permit and set up your coop for the inspection before you get birds.",
+      "Pick a spot at least 15 feet from any abutting property line, or get written consent from the owners next door.",
+      "Plan a covered, predator-resistant henhouse with at least 4 square feet per bird, plus a fenced outdoor pen.",
+      "If your lot has more than one home, get written consent from all adult residents and the owners."
+    ],
+    "rules": [
+      "Section 4-117 allows up to 8 chickens and ducks on lots under one-half acre and up to 12 on lots of one-half acre to 1 acre.",
+      "Section 4-117 allows up to 6 more for every extra half acre above 1 acre. Going over 12 birds means notifying all abutting property owners in writing first.",
+      "Section 4-117 says neither the henhouse nor the outdoor pen may be less than 15 feet from any abutting property line, unless the owners of the abutting properties consent in writing.",
+      "Section 4-117 requires a permit from the Humane Society and a site inspection before it is issued.",
+      "Section 4-117 says birds must be closed in the henhouse from dusk to dawn.",
+      "Section 4-117 bans roosters and drakes, and does not allow owners to slaughter their birds."
+    ],
+    "links": [
+      {
+        "label": "Fort Collins Municipal Code, Section 4-117 (Municode)",
+        "detail": "States the permit, the numbers by lot size, the 15 foot distance, and the coop rules. Last changed in August 2026.",
+        "href": "https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH4ANIN_ARTIIAN_DIV6RE_S4-117SACHDUQUREKECHDU"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/fort-collins-co.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "little-rock-ar",
+    "city": "Little Rock",
+    "state": "AR",
+    "stateName": "Arkansas",
+    "zipCodes": [
+      "72201",
+      "72202",
+      "72204",
+      "72205",
+      "72206",
+      "72207",
+      "72209",
+      "72210",
+      "72211",
+      "72212",
+      "72223",
+      "72227"
+    ],
+    "aliases": [
+      "little rock",
+      "city of little rock"
+    ],
+    "summary": "Little Rock allows chickens and does not state a number limit in the section we read. Pens must be at least 25 feet from the nearest neighbor's house and at least 5 feet from your own. The sections we read do not state a rooster rule or a chicken permit.",
+    "chickenLimit": "No number stated in the city code",
+    "roosterRule": "The sections we read do not state a rooster rule",
+    "permitRequired": "No chicken permit is stated in the sections we read",
+    "prerequisites": [
+      "Pick a pen spot at least 25 feet from the nearest neighbor's house or business and at least 5 feet from your own house.",
+      "Plan at least 3 square feet of floor space for each grown chicken.",
+      "Ask the city about roosters before you get one, because the animal chapter does not mention them."
+    ],
+    "rules": [
+      "Section 6-44 allows chickens, guineas, turkeys, and similar fowl within the city limits.",
+      "Section 6-44 says chickens must be kept at least 25 feet from the house of the nearest neighbor, and from any business.",
+      "Section 6-44 says chickens must be kept at least 5 feet from the owner's own house.",
+      "Section 6-44 requires at least 3 square feet of floor space per chicken over four months old.",
+      "Section 6-48 makes it unlawful to let chickens run at large."
+    ],
+    "links": [
+      {
+        "label": "Little Rock Code of Ordinances, Chapter 6 (Municode)",
+        "detail": "Section 6-44 states the pen distances and floor space. Section 6-48 covers roaming birds.",
+        "href": "https://library.municode.com/ar/little_rock/codes/code_of_ordinances?nodeId=COOR_CH6AN_ARTIVMIPR_S6-44KESMANFOLOPEET"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/little-rock-ar.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "maple-grove-mn",
+    "city": "Maple Grove",
+    "state": "MN",
+    "stateName": "Minnesota",
+    "zipCodes": [
+      "55311",
+      "55369"
+    ],
+    "aliases": [
+      "maple grove",
+      "city of maple grove"
+    ],
+    "summary": "Maple Grove does not allow hens on most home lots. The R-2 to R-5 zones allow only house pets, and the R-1 zone lists poultry only on lots of 1 acre or more. Where poultry is allowed, shelters and pens must be at least 75 feet from other people's homes.",
+    "chickenLimit": "Not allowed on most home lots (the R-2 to R-5 zones allow only house pets)",
+    "roosterRule": "The section we read does not state a rooster rule",
+    "permitRequired": "No chicken permit is stated in the sections we read. Ask the city to confirm that your lot qualifies first.",
+    "prerequisites": [
+      "Look up your zoning district and lot size. R-2, R-3, R-4, and R-5 lots can't have chickens.",
+      "If you have an R-1 lot of 1 acre or more, or R-A land, ask the city how many birds your acreage allows.",
+      "Measure for a shelter and pen spot at least 75 feet from any home but your own."
+    ],
+    "rules": [
+      "Section 6-30 limits animals in the R-2, R-3, R-4, and R-5 zones to traditional house pets that would normally live inside the home.",
+      "Section 6-30 lists poultry in the R-1 zone only on lots of at least 1 acre. Its table counts 6 birds as half an animal unit from 1 to 1.5 acres and 25 birds as half a unit from 1.5 to 2 acres.",
+      "Section 6-30 counts 25 birds as one animal unit in the R-A zone and allows one unit per acre. R-A land of 10 acres or more is exempt.",
+      "Section 6-28 says fences for roaming fowl and any animal shelter must be at least 75 feet from any home that is not the keeper's own."
+    ],
+    "links": [
+      {
+        "label": "Maple Grove City Code, Chapter 6 (Municode)",
+        "detail": "Section 6-30 states which zones and lot sizes allow poultry. Section 6-28 states the 75 foot distance.",
+        "href": "https://library.municode.com/mn/maple_grove/codes/code_of_ordinances?nodeId=COOR_CH6AN_ARTIICACO_S6-30ANREAPSPZODI"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/maple-grove-mn.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "miami-fl",
+    "city": "Miami",
+    "state": "FL",
+    "stateName": "Florida",
+    "zipCodes": [
+      "33125",
+      "33126",
+      "33127",
+      "33128",
+      "33129",
+      "33130",
+      "33131",
+      "33132",
+      "33133",
+      "33134",
+      "33135",
+      "33136",
+      "33137",
+      "33138",
+      "33142",
+      "33144",
+      "33145",
+      "33146",
+      "33150"
+    ],
+    "aliases": [
+      "miami",
+      "city of miami"
+    ],
+    "summary": "Miami allows up to 15 hens, but pens must be at least 100 feet from any home, and the rule does not leave out your own. Many city lots are too small for that. You need a permit from the county health unit. Roosters are not allowed. Some Miami mailing addresses are in other cities or in unincorporated Miami-Dade County, where other rules apply.",
+    "chickenLimit": "Up to 15 hens (plus up to 30 growing chicks)",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "County health unit permit required. The section we read does not state a fee",
+    "prerequisites": [
+      "Measure from your planned pen to every home around it, your own included. Each must be at least 100 feet away.",
+      "Get the permit from the county health unit before you bring birds home.",
+      "Get covered feed containers that rats can't open, and plan to clear droppings at least twice a week."
+    ],
+    "rules": [
+      "Section 6-1 allows no more than 15 hens and 30 growing chicks at one time, and no roosters at any time.",
+      "Section 6-1 says pens and coops may not be less than 100 feet from any human dwelling. It makes no exception for the keeper's own house, so plan on 100 feet from your own house too.",
+      "Section 6-1 requires a permit from the county health unit for the property.",
+      "Section 6-1 says poultry may not run at large.",
+      "Section 6-1 requires droppings to be removed at least twice a week, wrapped, and put in covered garbage cans."
+    ],
+    "links": [
+      {
+        "label": "Miami City Code, Section 6-1 (Municode)",
+        "detail": "States the hen limit, the permit, the 100 foot distance, and the rooster ban.",
+        "href": "https://library.municode.com/fl/miami/codes/code_of_ordinances?nodeId=PTIITHCO_CH6AN_ARTIINGE_S6-1REKEPOFOGRAN"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/miami-fl.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "oakland-ca",
+    "city": "Oakland",
+    "state": "CA",
+    "stateName": "California",
+    "zipCodes": [
+      "94601",
+      "94602",
+      "94603",
+      "94605",
+      "94606",
+      "94607",
+      "94609",
+      "94610",
+      "94611",
+      "94612",
+      "94617",
+      "94618",
+      "94619",
+      "94621"
+    ],
+    "aliases": [
+      "oakland",
+      "city of oakland"
+    ],
+    "summary": "Oakland allows hens, and the animal code does not state a number limit or a chicken permit. The pen must be more than 20 feet from any home, church, or school, and the rule does not leave out your own house. Roosters are not allowed. Chickens may not be kept at apartment houses, at hotels, or in business districts.",
+    "chickenLimit": "No number stated in the city's animal code",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "No chicken permit is stated in the city's animal code",
+    "prerequisites": [
+      "Measure from the outside edge of your planned pen. It must be more than 20 feet from any home, your own included, and from any church or school.",
+      "Check your property type. Apartment houses, hotels, and business districts can't have chickens.",
+      "Ask Oakland Planning whether zoning rules add anything for your lot."
+    ],
+    "rules": [
+      "Section 6.04.320 says the outside edge of a chicken enclosure must be more than 20 feet from any dwelling, church, or school. It makes no exception for the keeper's own house, so plan on more than 20 feet from your own house too.",
+      "Section 6.04.320 makes it unlawful to keep roosters or other male fowl in the city.",
+      "Section 6.04.290 bans live chickens in a yard or pen at an apartment house or hotel, or in a business district.",
+      "Section 6.04.300 requires animal quarters and yards to be kept reasonably clean and sanitary at all times.",
+      "Section 6.04.310 treats animals that cause excessive noise, bad odors, or unsanitary conditions as a public nuisance."
+    ],
+    "links": [
+      {
+        "label": "Oakland Municipal Code, Chapter 6.04 (Municode)",
+        "detail": "Sections 6.04.290 and 6.04.320, updated in September 2025, state the 20 foot distance, the rooster ban, and where chickens are not allowed.",
+        "href": "https://library.municode.com/ca/oakland/codes/code_of_ordinances?nodeId=TIT6AN_CH6.04ANCOREGE_6.04.320KEFO"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/oakland-ca.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "san-jose-ca",
+    "city": "San Jose",
+    "state": "CA",
+    "stateName": "California",
+    "zipCodes": [
+      "95101",
+      "95110",
+      "95111",
+      "95112",
+      "95113",
+      "95116",
+      "95117",
+      "95118",
+      "95119",
+      "95120",
+      "95121",
+      "95122",
+      "95123",
+      "95124",
+      "95125",
+      "95126",
+      "95127",
+      "95128",
+      "95129",
+      "95130",
+      "95131",
+      "95132",
+      "95133",
+      "95134",
+      "95135",
+      "95136",
+      "95138",
+      "95139",
+      "95141",
+      "95148"
+    ],
+    "aliases": [
+      "san jose",
+      "city of san jose",
+      "san josé"
+    ],
+    "summary": "San Jose allows up to 6 hens without a permit if the coop is at least 20 feet from the nearest neighbor's home. More hens need a 2-year city permit and more distance: up to 10 at 40 feet and up to 20 beyond 50 feet. Roosters over 4 months old are not allowed.",
+    "chickenLimit": "Up to 6 hens without a permit (with a permit, up to 20 if the coop is more than 50 feet from neighbors' homes)",
+    "roosterRule": "Roosters over 4 months old prohibited",
+    "permitRequired": "City permit required for 7 or more small animals, including chickens. It lasts 2 years and needs an inspection and a fee. Up to 6 need no permit",
+    "prerequisites": [
+      "Measure from your coop to the nearest home other than your own. Closer than 20 feet means no chickens at all.",
+      "Count rabbits and other small animals along with your chickens, because the limits are for the total.",
+      "If you want 7 or more, apply for the city permit and be ready for an inspection."
+    ],
+    "rules": [
+      "Section 7.60.815 allows no small animals in a coop less than 20 feet from the nearest neighboring home, 6 from 20 to 40 feet, 10 from 40 to 50 feet, and 20 at more than 50 feet.",
+      "Section 7.60.700 requires a permit for more than six small animals. The city can also ask for one with fewer animals if its rules are broken.",
+      "Section 7.60.710 says a permit is issued after an inspection and lasts two years.",
+      "Section 7.60.810 bans animals that need a permit from the side setback area.",
+      "Section 7.60.820 makes it unlawful to keep a rooster over four months old.",
+      "Section 7.60.750 requires fencing that keeps the animals on your property."
+    ],
+    "links": [
+      {
+        "label": "San Jose Municipal Code, Title 7 (Municode)",
+        "detail": "Sections 7.60.700 to 7.60.820 state the permit, the numbers by distance, and the rooster rule.",
+        "href": "https://library.municode.com/ca/san_jose/codes/code_of_ordinances?nodeId=TIT7ANCACO"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/san-jose-ca.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "tampa-fl",
+    "city": "Tampa",
+    "state": "FL",
+    "stateName": "Florida",
+    "zipCodes": [
+      "33602",
+      "33603",
+      "33604",
+      "33605",
+      "33606",
+      "33607",
+      "33609",
+      "33610",
+      "33611",
+      "33612",
+      "33613",
+      "33614",
+      "33616",
+      "33617",
+      "33619",
+      "33621",
+      "33629",
+      "33634",
+      "33637",
+      "33647"
+    ],
+    "aliases": [
+      "tampa",
+      "city of tampa"
+    ],
+    "summary": "Tampa allows 1 hen for every 1,000 square feet of land, rounded down, so a 6,000 square foot lot may have 6. Roosters are not allowed. You must have a coop, and it must be at least 3 feet from the side and rear lot lines and 60 feet from the front lot line. The sections we read do not state a chicken permit. Some Tampa mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "1 hen per 1,000 sq ft of land, rounded down",
+    "roosterRule": "Roosters prohibited (hens only)",
+    "permitRequired": "No chicken permit is stated in the sections we read",
+    "prerequisites": [
+      "Divide your lot's square feet by 1,000 and round down to get your hen limit.",
+      "Pick a coop spot at least 3 feet from the side and rear lot lines, at least 60 feet from the front lot line, and at least 5 feet from your house.",
+      "Keep the coop to 6 feet tall and 125 square feet at most.",
+      "Look up your zoning district. RS-75, RS-100, and RS-150 lots need 10 feet between the coop and the house, and corner lots have an extra setback."
+    ],
+    "rules": [
+      "Section 27-282.28 allows 1 chicken per 1,000 square feet of land, rounded down, and hens only.",
+      "Section 27-282.28 says a coop must be on the property and chickens must be kept in a fenced or walled area at all times.",
+      "Section 27-282.28 limits a coop to 6 feet in height and 125 square feet.",
+      "Section 27-290, which coops must follow, requires at least 3 feet from the side and rear lot lines and at least 60 feet from the front lot line.",
+      "Section 27-290 requires at least 5 feet between the coop and your own house, or 10 feet in the RS-75, RS-100, and RS-150 districts.",
+      "Section 27-290 requires 7 feet from a corner lot line in most districts, or 15 feet in the RS-75, RS-100, and RS-150 districts."
+    ],
+    "links": [
+      {
+        "label": "Tampa Code of Ordinances, Section 27-282.28 (Municode)",
+        "detail": "States the number of chickens by lot size, the rooster ban, and the coop size.",
+        "href": "https://library.municode.com/fl/tampa/codes/code_of_ordinances?nodeId=COOR_CH27ZOLADE_ARTVISURE_DIV2RESPUS_S27-282.28CHACUS"
+      },
+      {
+        "label": "Tampa Code of Ordinances, Section 27-290 (Municode)",
+        "detail": "States the lot line distances for sheds and coops.",
+        "href": "https://library.municode.com/fl/tampa/codes/code_of_ordinances?nodeId=COOR_CH27ZOLADE_ARTVISURE_DIV7MIST_S27-290ACST"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/tampa-fl.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "tulsa-ok",
+    "city": "Tulsa",
+    "state": "OK",
+    "stateName": "Oklahoma",
+    "zipCodes": [
+      "74103",
+      "74104",
+      "74105",
+      "74106",
+      "74107",
+      "74108",
+      "74110",
+      "74112",
+      "74114",
+      "74115",
+      "74116",
+      "74117",
+      "74119",
+      "74120",
+      "74126",
+      "74127",
+      "74128",
+      "74129",
+      "74130",
+      "74131",
+      "74132",
+      "74133",
+      "74134",
+      "74135",
+      "74136",
+      "74137",
+      "74145",
+      "74146",
+      "74172"
+    ],
+    "aliases": [
+      "tulsa",
+      "city of tulsa"
+    ],
+    "summary": "Tulsa allows up to 6 adult chickens, plus 14 chicks under 8 weeks old, outside farm zones. The birds must be kept in a building at least 50 feet from any neighboring home. The section we read does not state a rooster rule or a chicken permit. Some Tulsa mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "Up to 6 adult chickens (plus up to 14 chicks under 8 weeks old)",
+    "roosterRule": "The section we read does not state a rooster rule",
+    "permitRequired": "No chicken permit is stated in the section we read",
+    "prerequisites": [
+      "Measure from your planned coop to the nearest neighboring home. It must be at least 50 feet away.",
+      "Plan a coop with a floor that is easy to clean and screens over the outside openings.",
+      "Ask the city about roosters before you get one, because the section does not mention them."
+    ],
+    "rules": [
+      "Title 2, Section 200 limits poultry outside agricultural zones to 6 adults and 14 chicks under eight weeks old.",
+      "Section 200 says the birds must be kept in a building at least 50 feet from any adjoining residence at its nearest point.",
+      "Section 200 requires a floor that is easy to clean and regular removal of droppings.",
+      "Section 200 requires screens on the building's outside openings to keep out flies and vermin.",
+      "On land zoned for agriculture, Section 200 instead requires pens and buildings to be at least 100 feet from an adjoining property line."
+    ],
+    "links": [
+      {
+        "label": "Tulsa Code of Ordinances, Title 2 (Municode)",
+        "detail": "Section 200 states the number of birds, the 50 foot distance, and the coop rules.",
+        "href": "https://library.municode.com/ok/tulsa/codes/code_of_ordinances?nodeId=COOR_TIT2AN"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/tulsa-ok.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "baton-rouge-la",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "stateName": "Louisiana",
+    "zipCodes": [
+      "70801",
+      "70802",
+      "70805",
+      "70806",
+      "70807",
+      "70808",
+      "70809",
+      "70810",
+      "70811",
+      "70812",
+      "70814",
+      "70815",
+      "70816",
+      "70817",
+      "70818",
+      "70819",
+      "70820",
+      "70825",
+      "70827",
+      "70836"
+    ],
+    "aliases": [
+      "baton rouge",
+      "city of baton rouge",
+      "east baton rouge",
+      "east baton rouge parish"
+    ],
+    "summary": "Baton Rouge and East Baton Rouge Parish allow up to 3 chickens on a subdivision lot under 1 acre. Roosters are not allowed on subdivision lots of 2 acres or less. Coops and pens must be at least 10 feet from the nearest property line and at least 50 feet from any home but your own. The section we read does not state a chicken permit.",
+    "chickenLimit": "Up to 3 chickens on subdivision lots under 1 acre (no number stated for larger lots)",
+    "roosterRule": "Roosters prohibited on subdivision lots of 2 acres or less",
+    "permitRequired": "No chicken permit is stated in the section we read",
+    "prerequisites": [
+      "Check whether your lot is in a recognized residential subdivision and whether it is under 1 acre.",
+      "Pick a coop spot at least 10 feet from the nearest property line and at least 50 feet from any home but your own.",
+      "Children in 4-H or FFA may be allowed more kinds of fowl with written approval from all adjoining owners or residents."
+    ],
+    "rules": [
+      "Section 14:224 bans keeping more than 3 chickens on a lot of less than 1 acre in a recognized residential subdivision.",
+      "Section 14:224 bans roosters, geese, guinea fowl, ducks, turkeys, and peacocks on subdivision lots of 2 acres or less.",
+      "Section 14:224 says coops and pens must be at least 10 feet from the nearest property line.",
+      "Section 14:224 also requires at least 50 feet from any residence other than the owner's.",
+      "Section 14:224 says birds must stay on the owner's property at all times.",
+      "Section 14:224 is enforced when the city-parish gets a written, signed complaint. Owners then have 72 hours to fix the problem."
+    ],
+    "links": [
+      {
+        "label": "Baton Rouge and East Baton Rouge Parish Code, Title 14 (Municode)",
+        "detail": "Section 14:224 states the number of chickens, the rooster rule, and the coop distances.",
+        "href": "https://library.municode.com/la/baton_rouge,_east_baton_rouge_parish/codes/code_of_ordinances?nodeId=TIT14AN_CH2KEDOAN_PTIILIRAKERE_S14_224CHOTFOBI"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/baton-rouge-la.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "champaign-il",
+    "city": "Champaign",
+    "state": "IL",
+    "stateName": "Illinois",
+    "zipCodes": [
+      "61820",
+      "61821",
+      "61822"
+    ],
+    "aliases": [
+      "champaign",
+      "city of champaign"
+    ],
+    "summary": "Champaign allows up to 6 hens at single-family and two-family homes with a city coop license that costs $25. Roosters are not allowed. The coop and run must be in the rear yard, at least 5 feet from the property line and at least 20 feet from any neighboring home.",
+    "chickenLimit": "Up to 6 hens",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "City coop license required ($25). It lasts one year and renews at no charge if you follow the rules",
+    "prerequisites": [
+      "Get the city coop license before you get any hens.",
+      "Make sure your home is a single-family or two-family home, because only those residents can get a license.",
+      "Pick a rear yard spot at least 5 feet from the property line and at least 20 feet from any neighboring home.",
+      "Register your property with the Illinois Department of Agriculture. The city says this is free."
+    ],
+    "rules": [
+      "Section 7-19 allows at most 6 hens per property, bans roosters, and requires a license before you have a hen.",
+      "Section 7-19 says the coop and run must be at least 5 feet from the property line and at least 20 feet from any neighboring dwelling.",
+      "Section 7-19 allows the coop and run in the rear yard, but not in the side or front yards.",
+      "Section 7-19 requires at least 4 square feet of coop and 8 square feet of run per hen. The run must be enclosed on all sides, including the top.",
+      "Section 7-19 says a coop over 120 square feet needs a building permit, and coops must meet the zoning standards for accessory structures.",
+      "Section 7-19 lets hens exercise in a rear yard with a fence at least 6 feet high while someone watches them."
+    ],
+    "links": [
+      {
+        "label": "Champaign Municipal Code, Section 7-19 (Municode)",
+        "detail": "States the hen limit, the $25 license, the yard rule, and the distances.",
+        "href": "https://library.municode.com/il/champaign/codes/code_of_ordinances?nodeId=MUCO_CH7AN_ARTIINGE_S7-19HE"
+      },
+      {
+        "label": "City of Champaign: Backyard Hens",
+        "detail": "City page on the license, coop sizes, and state registration.",
+        "href": "http://champaignil.gov/planning/zoning/backyard-hens/"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/champaign-il.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "salem-or",
+    "city": "Salem",
+    "state": "OR",
+    "stateName": "Oregon",
+    "zipCodes": [
+      "97301",
+      "97302",
+      "97303",
+      "97304",
+      "97305",
+      "97306",
+      "97317"
+    ],
+    "aliases": [
+      "salem",
+      "city of salem"
+    ],
+    "summary": "Salem allows up to 12 poultry in total per property, and the city says no permit or license is needed. Roosters are not allowed. The coop and run must be in the rear yard, at least 25 feet from a residence on an adjacent property and at least 3 feet from any other building on your property.",
+    "chickenLimit": "Up to 12 poultry per property",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "No permit or license required",
+    "prerequisites": [
+      "Count all of your poultry together, such as chickens, ducks, and quail, toward the limit of 12.",
+      "Pick a rear yard spot at least 25 feet from a residence on an adjacent property and at least 3 feet from any other building on your property.",
+      "Plan at least 3 square feet of coop space and 6 square feet of run space for each chicken.",
+      "Ask the city's planning office for the setbacks in your zone, because the coop and run must meet them too."
+    ],
+    "rules": [
+      "Salem Revised Code 50.710 allows a maximum total of 12 poultry per property and bans roosters.",
+      "Section 50.710 says the coop and run may not be within 25 feet of a residence on an adjacent property.",
+      "Section 50.710 says the coop and run may not be within 3 feet of any other building on the same property.",
+      "Section 50.710 says the coop and run must be in the rear yard and must meet the setbacks of the zone.",
+      "Section 50.710 limits a coop to 120 square feet and keeps birds inside the coop and run unless someone is controlling them.",
+      "Section 50.710 does not apply these limits where the zoning code allows livestock."
+    ],
+    "links": [
+      {
+        "label": "Salem Revised Code 50.710 (Municode)",
+        "detail": "States the 12 bird limit, the rooster ban, and the coop location rules.",
+        "href": "https://library.municode.com/or/salem/codes/code_of_ordinances?nodeId=PTIICOOR_TITIVHESA_CH50PRMA_S50.710KEPO"
+      },
+      {
+        "label": "City of Salem: Poultry keeping rules",
+        "detail": "City page that says no permit or license is needed.",
+        "href": "https://www.cityofsalem.net/community/household/animals-pets/poultry-keeping-rules"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/salem-or.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "providence-ri",
+    "city": "Providence",
+    "state": "RI",
+    "stateName": "Rhode Island",
+    "zipCodes": [
+      "02903",
+      "02904",
+      "02905",
+      "02906",
+      "02907",
+      "02908",
+      "02909"
+    ],
+    "aliases": [
+      "providence",
+      "city of providence"
+    ],
+    "summary": "Providence allows one hen for every 800 square feet of your lot, up to 6 hens. Roosters are not allowed. The coop must be in the back yard, at least 20 feet from any home and at least 3 feet from any lot line. The coop does not need a building permit, and the sections we read do not state a chicken permit.",
+    "chickenLimit": "1 hen per 800 sq ft of lot, up to 6 hens",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "No building permit is needed for a chicken coop. No chicken permit is stated in the sections we read",
+    "prerequisites": [
+      "Divide your lot's square feet by 800 to find how many hens you may keep, up to 6.",
+      "Make sure the hens' owner lives in the home on the lot.",
+      "Measure for a back yard spot at least 20 feet from any home, your own included, and at least 3 feet from any lot line.",
+      "Plan enclosed bins for composting manure, and don't build the coop onto a shared fence."
+    ],
+    "rules": [
+      "City Code Section 4-37.3 and Zoning Ordinance Section 1302.F allow one hen per 800 square feet of total lot area, up to 6 hens on any lot, and no roosters. The owner of the hens must live there.",
+      "Section 4-37.3 says the hen house must be at least 20 feet from any dwelling. It makes no exception for the keeper's own house, so plan on 20 feet from your own house too.",
+      "Section 1302.F allows chicken coops in the rear yard only.",
+      "Section 1302.A says accessory structures in rear yards must be at least 3 feet from any lot line.",
+      "Section 4-37.3 requires both a hen house with at least 2 square feet per hen and a fenced outdoor area. Hens must be confined from 9:00 p.m. to 8:00 a.m.",
+      "The two codes differ on the base under the coop. The zoning rule asks for a surface water can't soak through, and the city code asks for one that prevents waste run-off. Ask the city which it wants."
+    ],
+    "links": [
+      {
+        "label": "Providence Code of Ordinances, Section 4-37.3 (Municode)",
+        "detail": "States the hen limit, the 20 foot distance, and the hen house rules.",
+        "href": "https://library.municode.com/ri/providence/codes/code_of_ordinances?nodeId=PTIICOOR_CH4ANFO_ARTIIICODOOTAN_S4-37.3MACHHEAL"
+      },
+      {
+        "label": "Providence Zoning Ordinance, Article 13",
+        "detail": "Pages 13-4 and 13-5 (Section 1302) state the hen limit, the rear yard rule, and the lot line distance.",
+        "href": "https://www.providenceri.gov/wp-content/uploads/2026/10/26.07.22-Official-Zoning-Ordinance.pdf"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/providence-ri.html",
+    "verified": "2026-12-28"
+  },
+  {
+    "id": "omaha-ne",
+    "city": "Omaha",
+    "state": "NE",
+    "stateName": "Nebraska",
+    "zipCodes": [
+      "68102",
+      "68104",
+      "68105",
+      "68106",
+      "68107",
+      "68108",
+      "68110",
+      "68111",
+      "68112",
+      "68114",
+      "68116",
+      "68117",
+      "68118",
+      "68122",
+      "68124",
+      "68127",
+      "68130",
+      "68131",
+      "68132",
+      "68134",
+      "68135",
+      "68136",
+      "68137",
+      "68138",
+      "68142",
+      "68144",
+      "68152",
+      "68154",
+      "68157",
+      "68164",
+      "68176"
+    ],
+    "aliases": [
+      "omaha",
+      "city of omaha"
+    ],
+    "summary": "Omaha allows up to 10 fowl, counting chickens and ducks together. On lots under 2 acres you need a permit from the Douglas County Health Department. Roosters are not allowed. Pens must be at least 30 feet from homes next door, 4 feet from the side and rear lot lines, and 60 feet from the front lot line. Some Omaha mailing addresses are outside the city limits, where other rules apply.",
+    "chickenLimit": "Up to 10 chickens (all fowl count together)",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "Douglas County Health Department permit required on lots under 2 acres. It runs from January 1 to December 31, and the county sets the fee",
+    "prerequisites": [
+      "Apply to the Douglas County Health Department for the fowl permit if your lot is under 2 acres and not zoned for agriculture. Someone will look at the property first.",
+      "If you rent, get your landlord's written permission.",
+      "Pick a spot at least 30 feet from any lived-in building next door, at least 4 feet from the side and rear lines, and at least 60 feet from the front lot line.",
+      "Plan at least 4 square feet per bird and a fully enclosed pen with netting or a roof."
+    ],
+    "rules": [
+      "Section 6-263 sets the maximum at 10 fowl of all kinds unless the health officer grants a variance.",
+      "Section 6-263.1 allows only female chickens and bans roosters.",
+      "Section 6-266 requires a special permit from the Douglas County Health Department on sites under 2 acres. Sites of more than 2 acres or zoned for agriculture need none.",
+      "Section 6-263 says pens, coops, and runs must be at least 4 feet from the rear and side property lines and at least 60 feet from the front lot line.",
+      "Section 6-263 also requires at least 30 feet from any inhabited structure on a neighboring property.",
+      "Section 6-263 says a tenant must have the landlord's written permission to keep fowl and to put up a pen."
+    ],
+    "links": [
+      {
+        "label": "Omaha Municipal Code, Chapter 6 (Municode)",
+        "detail": "Sections 6-263 to 6-273, updated in December 2025, state the limit, the permit, and the pen distances.",
+        "href": "https://library.municode.com/ne/omaha/codes/code_of_ordinances?nodeId=PTIIMUCO_CH6AN_ARTXLI_DIV1GE_S6-263.1CH"
+      }
+    ],
+    "sourceLastChecked": "2026-12-28",
+    "page": "laws/omaha-ne.html",
+    "verified": "2026-12-28"
   }
 ]
