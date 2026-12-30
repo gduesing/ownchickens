@@ -469,6 +469,23 @@ a {
   gap: clamp(20px, 2.2vw, 36px);
 }
 
+/* A page with no side columns (privacy.html): one readable column, centered. */
+.guide-layout-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guide-layout-solo > .guide-content {
+  width: min(52rem, 100%);
+  justify-self: center;
+}
+
+/* Small date note under the last card of a page. */
+.page-updated {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .guide-nav {
   position: sticky;
   top: 96px;
