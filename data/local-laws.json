@@ -59,9 +59,9 @@
         "href": "https://datcp.wi.gov/Pages/Programs_Services/PremisesRegistration.aspx"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/madison-wi.html",
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "milwaukee-wi",
@@ -122,7 +122,7 @@
       {
         "label": "City of Milwaukee chicken keeping page",
         "detail": "Official city permit process, rules, fee, and contact information.",
-        "href": "https://city.milwaukee.gov/chickenkeeping"
+        "href": "https://city.milwaukee.gov/dns/directory/residential/animals/chickenkeeping"
       },
       {
         "label": "Chicken Coop Site Plan form PDF",
@@ -140,9 +140,9 @@
         "href": "https://city.milwaukee.gov/DNS-361_V6aChickenBrochurewb.pdf"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/milwaukee-wi.html",
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "green-bay-wi",
@@ -184,7 +184,7 @@
         "href": "https://library.municode.com/wi/green_bay/codes/code_of_ordinances?nodeId=COOR_CH6AN_S6-3LIKEHE"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/green-bay-wi.html",
     "zipCodes": [
       "54301",
@@ -200,7 +200,7 @@
       "54324",
       "54344"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "appleton-wi",
@@ -214,7 +214,7 @@
     "summary": "City of Appleton allows up to 6 hens on single-family or two-family properties with an annual Health Department permit and a pre-license inspection. Roosters are not allowed.",
     "chickenLimit": "Up to 6 chickens (hens only)",
     "roosterRule": "Roosters not allowed (the rules define chickens as hens only)",
-    "permitRequired": "Annual Health Department permit; the 2026 application lists an $81 pre-inspection fee and a $28 annual license",
+    "permitRequired": "Annual Health Department permit; the 2027 application lists a $90 pre-inspection fee and a $31 annual license",
     "prerequisites": [
       "Read the city's Chicken Keeping Rules and Regulations.",
       "Register your premises with the Wisconsin Livestock Identification Consortium (free).",
@@ -241,9 +241,9 @@
         "href": "https://appletonwi.gov/Documents/Health/Environmental%20Health/Applications/Steps%20Obtaining%20Backyard%20Chicken%20Permit.pdf"
       },
       {
-        "label": "Chicken and pigeon keeping license application (2026) PDF",
-        "detail": "Application form with 2026 fees and required attachments.",
-        "href": "https://appletonwi.gov/Documents/Health/Environmental%20Health/Applications/Chicken%20%26%20Pigeon%20Keeping%20License%20Application_2026.pdf"
+        "label": "Chicken and pigeon keeping license application (2027) PDF",
+        "detail": "Application form with 2027 fees and required attachments.",
+        "href": "https://appletonwi.gov/Documents/Health/Environmental%20Health/Applications/2027/Chicken%20%26%20Pigeon%20Keeping%20License%20Application_2027.pdf"
       },
       {
         "label": "Appleton Health Department license applications",
@@ -251,7 +251,7 @@
         "href": "https://appletonwi.gov/government/departments/health/environmental_health/licenses.php"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/appleton-wi.html",
     "zipCodes": [
       "54911",
@@ -261,7 +261,7 @@
       "54915",
       "54919"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "eau-claire-wi",
@@ -312,14 +312,14 @@
         "href": "https://www.eauclairewi.gov/DocumentCenter/View/650/Owners-Authorization-PDF"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/eau-claire-wi.html",
     "zipCodes": [
       "54701",
       "54702",
       "54703"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "la-crosse-wi",
@@ -364,14 +364,14 @@
         "href": "https://www.cityoflacrosse.org/Your-Government/Departments/City-Clerk/Licenses-Permits"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/la-crosse-wi.html",
     "zipCodes": [
       "54601",
       "54602",
       "54603"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "oshkosh-wi",
@@ -463,7 +463,7 @@
         "href": "https://library.municode.com/wi/kenosha/codes/code_of_ordinances"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/kenosha-wi.html",
     "zipCodes": [
       "53140",
@@ -472,7 +472,7 @@
       "53143",
       "53144"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "columbus-wi",
@@ -620,8 +620,8 @@
         "href": "https://www.waukesha-wi.gov/residents/licenses/index.php"
       }
     ],
-    "sourceLastChecked": "2026-10-25",
-    "verified": "2026-10-25",
+    "sourceLastChecked": "2027-01-01",
+    "verified": "2027-01-01",
     "page": "laws/waukesha-wi.html"
   },
   {
@@ -815,8 +815,8 @@
         "href": "https://library.municode.com/wi/wausau/codes/code_of_ordinances"
       }
     ],
-    "sourceLastChecked": "2026-10-25",
-    "verified": "2026-10-25",
+    "sourceLastChecked": "2027-01-01",
+    "verified": "2027-01-01",
     "page": "laws/wausau-wi.html"
   },
   {
@@ -866,8 +866,8 @@
         "href": "https://library.municode.com/wi/sun_prairie/codes/code_of_ordinances?nodeId=TIT17ZO_CH17.16LAUSRE_17.16.030TALAUS"
       }
     ],
-    "sourceLastChecked": "2026-10-25",
-    "verified": "2026-10-25",
+    "sourceLastChecked": "2027-01-01",
+    "verified": "2027-01-01",
     "page": "laws/sun-prairie-wi.html"
   },
   {
@@ -1211,7 +1211,7 @@
     "summary": "City of De Pere allows up to 4 hens on R-1 and R-2 residential parcels with an annual permit from the Clerk-Treasurer. Roosters, on-site slaughter, and egg sales are prohibited.",
     "chickenLimit": "Up to 4 chickens (combined dogs, cats, and chickens cannot exceed 6 animals)",
     "roosterRule": "Roosters prohibited",
-    "permitRequired": "Annual chicken permit from the Clerk-Treasurer (valid Jan. 1 to Dec. 31; fee matches spayed/neutered dog/cat fee)",
+    "permitRequired": "Annual chicken permit from the Clerk-Treasurer (valid Jan. 1 to Dec. 31). The online application lists a $10 fee, plus postage and a card-processing fee.",
     "prerequisites": [
       "Register the proposed location with Wisconsin DATCP (Wis. Stat. 95.51) and include proof with your application.",
       "Renters must include written consent from the record title owner of the property.",
@@ -1238,11 +1238,11 @@
       {
         "label": "City of De Pere online chicken permit application",
         "detail": "Official city application for the calendar-year chicken permit.",
-        "href": "https://deperewi.seamlessdocs.com/f/chickenpermit"
+        "href": "https://deperewi.seamlessdocs.com/ng/fa/chickenpermit"
       }
     ],
-    "sourceLastChecked": "2026-12-26",
-    "verified": "2026-12-26",
+    "sourceLastChecked": "2027-01-01",
+    "verified": "2027-01-01",
     "page": "laws/de-pere-wi.html"
   },
   {
@@ -1277,7 +1277,7 @@
         "href": "https://www.minneapolismn.gov/resident-services/animals-pets/pet-licenses-animal-permits/"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/minneapolis-mn.html",
     "zipCodes": [
       "55400",
@@ -1352,7 +1352,7 @@
       "55487",
       "55488"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "saint-paul-mn",
@@ -1391,7 +1391,7 @@
         "href": "https://www.stpaul.gov/sites/default/files/2024-04/Application%20Backyard%20Chicken%20Keeping%20Permit%204%202%2024.pdf"
       }
     ],
-    "sourceLastChecked": "2026-10-18",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/saint-paul-mn.html",
     "zipCodes": [
       "55071",
@@ -1450,7 +1450,7 @@
       "55191",
       "55199"
     ],
-    "verified": "2026-10-18"
+    "verified": "2027-01-01"
   },
   {
     "id": "chicago-il",
@@ -1628,8 +1628,8 @@
         "href": "https://cityofevanston.civicweb.net/document/96948/Ordinance%2022-O-23,%20Amending%20the%20City%20Code%20of%20Ev.pdf?handle=CE8B1639A13740288A2259B214D46D01"
       }
     ],
-    "sourceLastChecked": "2026-10-25",
-    "verified": "2026-10-25",
+    "sourceLastChecked": "2027-01-01",
+    "verified": "2027-01-01",
     "page": "laws/evanston-il.html",
     "zipCodes": [
       "60201",
@@ -3568,9 +3568,9 @@
     ],
     "links": [
       {
-        "label": "City of Worthington domestic fowl page",
-        "detail": "Official page stating the 8-fowl limit, rooster ban, 3-foot rear-yard setback, and Columbus Public Health permit fees.",
-        "href": "https://www.worthington.org/2345/Domestic-Fowl"
+        "label": "City of Worthington Planning page (domestic fowl rules)",
+        "detail": "Official city page. The old /2345/Domestic-Fowl URL now returns 404. The Planning page still lists the same domestic-fowl limits, setbacks, and fees.",
+        "href": "https://www.worthington.org/161/Planning"
       },
       {
         "label": "Worthington Ordinance No. 29-2024 (PDF)",
@@ -3578,9 +3578,9 @@
         "href": "https://www.worthington.org/Archive/ViewFile/Item/6034"
       }
     ],
-    "sourceLastChecked": "2026-11-16",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/worthington-oh.html",
-    "verified": "2026-11-16"
+    "verified": "2027-01-01"
   },
   {
     "id": "bexley-oh",
@@ -4387,9 +4387,9 @@
         "href": "https://cityofeagan.com/licenses-permits"
       }
     ],
-    "sourceLastChecked": "2026-11-22",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/eagan-mn.html",
-    "verified": "2026-11-22"
+    "verified": "2027-01-01"
   },
   {
     "id": "mendota-heights-mn",
@@ -5360,12 +5360,12 @@
       {
         "label": "Beaverton common code violations: chickens",
         "detail": "City summary of the 4-hen limit, the 20-foot setback, and the rooster ban, with a link to BC 5.09.",
-        "href": "https://www.beavertonoregon.gov/1029/Common-Code-Violations"
+        "href": "https://www.beavertonoregon.gov/common-code-violations"
       }
     ],
-    "sourceLastChecked": "2026-12-03",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/beaverton-or.html",
-    "verified": "2026-12-03"
+    "verified": "2027-01-01"
   },
   {
     "id": "cedar-park-tx",
@@ -6002,7 +6002,7 @@
       {
         "label": "City of Bloomington: chicken flocks",
         "detail": "States the 5-hen limit, the rooster ban, the free yearly permit, zoning districts, and distances.",
-        "href": "https://www.bloomington.in.gov/node/311"
+        "href": "https://www.bloomington.in.gov/animal-shelter/chicken-flocks"
       },
       {
         "label": "Bloomington Municipal Code, Chapter 7.21",
@@ -6012,12 +6012,12 @@
       {
         "label": "Chicken flock permit application (March 2026)",
         "detail": "The form asks for each bird's breed, age, sex, and color, and the zoning district.",
-        "href": "https://www.bloomington.in.gov/sites/default/files/2026-03/Chicken%20Flock%20Permit%20Revised%20March%202026_0.pdf"
+        "href": "https://www.bloomington.in.gov/sites/default/files/2026-04/Chicken%20Flock%20Permit%20Revised%20March%202026%20%281%29.pdf"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/bloomington-in.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "boise-id",
@@ -6147,12 +6147,12 @@
       {
         "label": "Boston.gov notice on keeping live chickens",
         "detail": "Explains the Use of Premises permit and the zoning board's role.",
-        "href": "https://www.boston.gov/node/16494991"
+        "href": "https://www.boston.gov/departments/inspectional-services/live-fowl-permit-information"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/boston-ma.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "brooklyn-park-mn",
@@ -6675,7 +6675,7 @@
       {
         "label": "City of Colorado Springs animal rules page",
         "detail": "States the limit of 10 chickens, the rooster ban and the coop size.",
-        "href": "https://coloradosprings.gov/node/38101"
+        "href": "https://coloradosprings.gov/planning/page/dab-401-city-regulations-animals"
       },
       {
         "label": "Colorado Springs City Code Section 7.3.304",
@@ -6683,9 +6683,9 @@
         "href": "https://codelibrary.amlegal.com/codes/coloradospringsco/latest/coloradosprings_co/0-0-0-51653"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/colorado-springs-co.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "denver-co",
@@ -6755,13 +6755,8 @@
       },
       {
         "label": "Denver Animal Protection ordinances page",
-        "detail": "States the limit of 8 hens, no roosters and the $25 one-time permit fee.",
+        "detail": "Official page. The old keeping-animals URL now redirects here. It covers Food Producing Animals and Livestock or Fowl permits.",
         "href": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Animal-Shelter/Animal-Protection/Animal-Ordinances-and-Legislation"
-      },
-      {
-        "label": "City of Denver keeping animals page",
-        "detail": "States the zoning permit rule and when the animal permit must be renewed.",
-        "href": "https://www.denvergov.org/content/denvergov/en/denver-development-services/home-projects/outside-the-home/keeping-animals.html"
       },
       {
         "label": "Denver Food Producing Animal rules",
@@ -6769,9 +6764,9 @@
         "href": "https://www.denvergov.org/content/dam/denvergov/Portals/771/documents/BEH/Rules-Regs-Governing-Food-Producing-Animals-Rev-12-09-11.pdf"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/denver-co.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "detroit-mi",
@@ -8819,12 +8814,12 @@
       {
         "label": "City of Orlando: Apply for a Backyard Chicken Permit",
         "detail": "States the 4 hen limit, rooster ban, class, $50 permit fee, coop size and distances.",
-        "href": "https://orlando.gov/Building-Development/Planning-Approvals/Apply-for-a-Backyard-Chicken-Permit"
+        "href": "https://www.orlando.gov/Our-Government/Departments-Offices/Economic-Development/City-Planning/City-Planning-Services/Apply-for-a-Backyard-Chicken-Permit"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/orlando-fl.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "overland-park-ks",
@@ -9385,12 +9380,12 @@
       {
         "label": "City of Portland: Chickens and fowl",
         "detail": "States that permits are not required and repeats the limits and distances.",
-        "href": "https://www.portland.gov/bps/guide-bees-and-livestock/chickens-and-fowl"
+        "href": "https://www.portland.gov/bps/sustainability/guide-bees-and-livestock/chickens-and-fowl"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/portland-or.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "richmond-va",
@@ -10149,9 +10144,9 @@
         "href": "https://docs.southbendin.gov/WebLink/0/edoc/412686/08-10-2026%20Council%20Meeting%20Minutes.pdf"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/south-bend-in.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "spokane-wa",
@@ -10825,13 +10820,13 @@
       },
       {
         "label": "City of Vancouver: Code compliance",
-        "detail": "States that chickens are allowed but roosters and peacocks are not.",
-        "href": "https://www.cityofvancouver.us/?p=4441"
+        "detail": "Official code-compliance page. The old ?p=4441 URL now redirects here. The page still answers whether chickens are allowed and notes that roosters are a common violation. The municipal code links remain the rule source.",
+        "href": "https://www.cityofvancouver.us/business/permits-licenses-and-inspections/code-compliance/"
       }
     ],
-    "sourceLastChecked": "2026-12-24",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/vancouver-wa.html",
-    "verified": "2026-12-24"
+    "verified": "2027-01-01"
   },
   {
     "id": "virginia-beach-va",
@@ -11280,14 +11275,14 @@
         "href": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT3ANRE_CH3-2REAN_ART2ENRE_S3-2-16ENFO"
       },
       {
-        "label": "City of Austin: Chickens, bees, goats, and more",
-        "detail": "City page stating that chickens are allowed in most residential areas and that coops should be at least 30 feet from adjacent homes or businesses.",
-        "href": "https://austintexas.gov/node/48823"
+        "label": "City of Austin: raising chickens, bees, goats, and more",
+        "detail": "Official city page. The old node/48823 URL no longer works. This page still states the 30-foot chicken enclosure guideline and points to Title 3.",
+        "href": "https://www.austintexas.gov/climate/food-resources-businesses-schools-and-communities"
       }
     ],
-    "sourceLastChecked": "2026-12-28",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/austin-tx.html",
-    "verified": "2026-12-28"
+    "verified": "2027-01-01"
   },
   {
     "id": "charleston-sc",
@@ -12134,14 +12129,14 @@
         "href": "https://library.municode.com/il/champaign/codes/code_of_ordinances?nodeId=MUCO_CH7AN_ARTIINGE_S7-19HE"
       },
       {
-        "label": "City of Champaign: Backyard Hens",
-        "detail": "City page on the license, coop sizes, and state registration.",
-        "href": "http://champaignil.gov/planning/zoning/backyard-hens/"
+        "label": "City of Champaign permits and licenses",
+        "detail": "Official Planning page. The old Backyard Hens URL now returns 404. This page describes the hen coop license and links the application.",
+        "href": "https://champaignil.gov/planning/permits-licenses"
       }
     ],
-    "sourceLastChecked": "2026-12-28",
+    "sourceLastChecked": "2027-01-01",
     "page": "laws/champaign-il.html",
-    "verified": "2026-12-28"
+    "verified": "2027-01-01"
   },
   {
     "id": "salem-or",
@@ -12317,5 +12312,215 @@
     "sourceLastChecked": "2026-12-28",
     "page": "laws/omaha-ne.html",
     "verified": "2026-12-28"
+  },
+  {
+    "id": "new-berlin-wi",
+    "city": "New Berlin",
+    "state": "WI",
+    "stateName": "Wisconsin",
+    "zipCodes": [
+      "53146",
+      "53151"
+    ],
+    "aliases": [
+      "new berlin",
+      "city of new berlin"
+    ],
+    "summary": "City of New Berlin allows up to 4 chickens and/or ducks per property in the R-2E, R-3, R-4, R-4.5, R-5, R-6, and R-7 districts. Roosters and slaughter are prohibited. Enclosures must be at least 25 feet from neighboring dwellings and 5 feet from the property line. Section 275-41 does not state a chicken permit.",
+    "chickenLimit": "Up to 4 chickens and/or ducks per property",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "No chicken permit is stated in Section 275-41",
+    "prerequisites": [
+      "Confirm the property is in the R-2E, R-3, R-4, R-4.5, R-5, R-6, or R-7 zoning district. The chicken rule we read is written for those districts.",
+      "Keep the birds for personal use.",
+      "Register with Wisconsin DATCP if the state premises rule applies to your flock."
+    ],
+    "rules": [
+      "Section 275-41 allows up to a total of four chickens and/or ducks per property in the listed residential districts.",
+      "Section 275-41 prohibits roosters and slaughtering.",
+      "Chickens and/or ducks shall be kept within a secure enclosure.",
+      "Enclosures shall be located no closer than 25 feet to neighboring dwellings and a minimum of 5 feet from the property line.",
+      "R-1/R-2 lots are covered by a separate animal-keeping rule in the same section. Ask the city which rule applies to your zoning district."
+    ],
+    "links": [
+      {
+        "label": "New Berlin Municipal Code, Chapter 275 Zoning (Municode)",
+        "detail": "Section 275-41 states the 4-bird limit, rooster ban, slaughter ban, and enclosure distances.",
+        "href": "https://library.municode.com/wi/new_berlin/codes/municipal_code?nodeId=PTIIGELE_CH275ZO_ARTVUSRE_S275-41UECRE"
+      }
+    ],
+    "sourceLastChecked": "2027-01-01",
+    "page": "laws/new-berlin-wi.html",
+    "verified": "2027-01-01"
+  },
+  {
+    "id": "edina-mn",
+    "city": "Edina",
+    "state": "MN",
+    "stateName": "Minnesota",
+    "zipCodes": [
+      "55424",
+      "55436",
+      "55439"
+    ],
+    "aliases": [
+      "edina",
+      "city of edina"
+    ],
+    "summary": "City of Edina allows up to 4 hens per household. Roosters are not allowed. The city FAQ says no license, registration, or permit is required. The FAQ does not state a coop setback, so ask the city before you place a coop. ZIP codes 55424, 55436, and 55439 are also listed for Minneapolis. Other Edina mailing addresses may use additional Minneapolis ZIP codes.",
+    "chickenLimit": "Up to 4 hens per household",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "No license, registration, or permit is required, per the city FAQ",
+    "prerequisites": [
+      "Keep hens on your property and do not let them wander off.",
+      "Up to 18 hen chicks may be raised for educational purposes, per the city FAQ.",
+      "Ask the city whether a zoning setback applies to your coop, because the FAQ does not state one."
+    ],
+    "rules": [
+      "The city FAQ says residents can keep up to four hens per household.",
+      "The city FAQ says no roosters are allowed due to noise concerns.",
+      "Hens must be properly cared for and not allowed to wander off the property.",
+      "The city FAQ does not state a coop distance from lot lines or neighboring homes."
+    ],
+    "links": [
+      {
+        "label": "City of Edina FAQ: Can I raise chickens on my property?",
+        "detail": "Official city answer: up to four hens, no roosters, and no permit.",
+        "href": "https://www.edinamn.gov/m/faq?cat=70#question-707"
+      }
+    ],
+    "sourceLastChecked": "2027-01-01",
+    "page": "laws/edina-mn.html",
+    "verified": "2027-01-01"
+  },
+  {
+    "id": "minnetonka-mn",
+    "city": "Minnetonka",
+    "state": "MN",
+    "stateName": "Minnesota",
+    "zipCodes": [
+      "55305",
+      "55343",
+      "55345"
+    ],
+    "aliases": [
+      "minnetonka",
+      "city of minnetonka"
+    ],
+    "summary": "City of Minnetonka allows chickens or other fowl at one bird per 1/10 acre, rounded down. Hens only; roosters are not allowed. Birds must not be kept in the front yard, must be fenced on the owner's property, and need a shelter of adequate size. The city page does not state a chicken permit or a foot setback. ZIP codes 55305 and 55343 are also used by Hopkins mailing addresses.",
+    "chickenLimit": "One bird per 1/10 acre, rounded down",
+    "roosterRule": "Hens only; no roosters",
+    "permitRequired": "No chicken permit is stated on the city animal-control page",
+    "prerequisites": [
+      "Count your lot acreage. The city allows one bird per 1/10 acre, rounded down.",
+      "Call the city at 952-939-8500 if you need the rule for your lot.",
+      "Keep birds out of the front yard and on your own property."
+    ],
+    "rules": [
+      "The city animal-control page allows chickens/fowl at one bird per 1/10 acre rounded down.",
+      "The city page says hens only (no roosters).",
+      "Birds must not be kept in the front yard.",
+      "The owner must have a fence and keep the animals on the owner's property.",
+      "A shelter of adequate size is required, and the area must be kept clean so smell does not leave the property.",
+      "The city page does not state a distance in feet from lot lines or neighboring homes."
+    ],
+    "links": [
+      {
+        "label": "City of Minnetonka animal control: chickens/fowl guidelines",
+        "detail": "Official city page stating the acreage limit, hen-only rule, front-yard ban, fence, and shelter rules.",
+        "href": "https://www.minnetonkamn.gov/government/departments/police-department/services/animal-control"
+      }
+    ],
+    "sourceLastChecked": "2027-01-01",
+    "page": "laws/minnetonka-mn.html",
+    "verified": "2027-01-01"
+  },
+  {
+    "id": "urbandale-ia",
+    "city": "Urbandale",
+    "state": "IA",
+    "stateName": "Iowa",
+    "zipCodes": [
+      "50322",
+      "50323"
+    ],
+    "aliases": [
+      "urbandale",
+      "city of urbandale"
+    ],
+    "summary": "City of Urbandale allows up to 2 female chickens on an owner-occupied single-family home with an annual permit. Roosters and slaughter are prohibited. The henhouse and pen must be in the rear yard, at least 10 feet from the property line and 25 feet from any adjacent residential principal structure.",
+    "chickenLimit": "Up to 2 female chickens",
+    "roosterRule": "Roosters prohibited",
+    "permitRequired": "Annual urban-chicken permit required. The fee is set by City Council resolution; Section 160.68 does not print a dollar amount.",
+    "prerequisites": [
+      "The property must contain only one single-family dwelling that the permittee owns and occupies.",
+      "Complete an approved class in raising chickens in an urban setting and give the certificate to the Code Enforcement Officer.",
+      "Pay the permit fee set by City Council resolution."
+    ],
+    "rules": [
+      "Section 160.68 allows a maximum of two female chickens.",
+      "Section 160.68 prohibits roosters and slaughter outside legally operating poultry facilities.",
+      "Henhouses and chicken pens shall only be located in the rear yard.",
+      "Henhouses and chicken pens must be located at least 10 feet from the property line and at least 25 feet from any adjacent residential principal structure.",
+      "A henhouse needs at least 4 square feet per bird. Chickens must be secured in the henhouse during non-daylight hours.",
+      "Permits may be granted in residential zoning districts, including R-1L, R-1I, R-1S, R-2, R-3, and R-4."
+    ],
+    "links": [
+      {
+        "label": "Urbandale Municipal Code § 160.68 Urban Chickens",
+        "detail": "Official code text for the permit, 2-hen limit, rooster ban, and coop distances.",
+        "href": "https://codelibrary.amlegal.com/codes/urbandale/latest/urbandale_ia/0-0-0-16912"
+      }
+    ],
+    "sourceLastChecked": "2027-01-01",
+    "page": "laws/urbandale-ia.html",
+    "verified": "2027-01-01"
+  },
+  {
+    "id": "troy-mi",
+    "city": "Troy",
+    "state": "MI",
+    "stateName": "Michigan",
+    "zipCodes": [
+      "48007",
+      "48083",
+      "48084",
+      "48085",
+      "48098"
+    ],
+    "aliases": [
+      "troy",
+      "city of troy"
+    ],
+    "summary": "City of Troy allows backyard chickens with an animal permit obtained before the birds are kept. Chapter 90 does not state a hen limit, a rooster ban, or a coop setback. The lot generally must be at least 3/4 acre, unless the Animal Control Appeal Board grants a waiver. The city page says waivers are not granted for animals that are loud or likely to be detrimental to the neighborhood.",
+    "chickenLimit": "No hen limit is stated in Chapter 90 or on the city animals page",
+    "roosterRule": "Chapter 90 does not state a rooster ban. The city page says waivers are not granted for animals that are loud.",
+    "permitRequired": "Animal permit required before keeping chickens. Chapter 90 says the permit expires 5 years from issuance. The fee is not printed on the pages we read.",
+    "prerequisites": [
+      "Apply for an animal permit before getting chickens.",
+      "The lot generally must be at least three-quarters of an acre, unless the Animal Control Appeal Board grants a waiver.",
+      "Show that the birds will be kept humanely, in quarters that prevent escape, and that the public is protected."
+    ],
+    "rules": [
+      "The city animals page says backyard chickens need an Animal Permit in advance.",
+      "Chapter 90 defines chickens as domestic animals and requires a permit for domestic animals other than dogs, cats, or house pets.",
+      "Chapter 90 requires the lot to be three-quarters of one acre or larger, unless the Animal Control Appeal Board waives that requirement.",
+      "Chapter 90 does not state a maximum number of chickens, a rooster rule, or a coop setback. Ask the Housing and Zoning Inspector before you build."
+    ],
+    "links": [
+      {
+        "label": "City of Troy animals page",
+        "detail": "Official page: backyard chickens need an animal permit, and lots under 3/4 acre need a waiver.",
+        "href": "https://troymi.gov/departments/code_enforcement/animals.php"
+      },
+      {
+        "label": "Troy City Code Chapter 90, Animals (PDF)",
+        "detail": "Official ordinance text for the domestic-animal permit, 3/4-acre rule, and 5-year permit term.",
+        "href": "https://troymi.gov/Departments/City%20Attorney/Code%20and%20Charter/Code%20Table%20of%20Contents/CH090.pdf"
+      }
+    ],
+    "sourceLastChecked": "2027-01-01",
+    "page": "laws/troy-mi.html",
+    "verified": "2027-01-01"
   }
 ]
