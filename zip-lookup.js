@@ -68,7 +68,7 @@
       ext: { label: "University of Delaware Cooperative Extension", href: "https://www.udel.edu/academics/colleges/canr/cooperative-extension/" },
     },
     FL: {
-      ag: { label: "Florida Department of Agriculture (FDACS): Division of Animal Industry", href: "https://www.fdacs.gov/Agriculture-Industry/Livestock/Poultry", detail: "State poultry programs, movement rules and disease reporting." },
+      ag: { label: "Florida Department of Agriculture (FDACS): Division of Animal Industry", href: "https://www.fdacs.gov/Agriculture-Industry/Livestock/Chickens-Poultry", detail: "State poultry programs, movement rules and disease reporting." },
       ext: { label: "UF/IFAS Extension county offices", href: "https://sfyl.ifas.ufl.edu/find-your-local-office/" },
     },
     GA: {
@@ -77,7 +77,7 @@
     },
     HI: {
       ag: { label: "Hawaii Department of Agriculture: Animal Industry Division", href: "https://dab.hawaii.gov/ai/", detail: "State animal and poultry health, import permits and disease reporting." },
-      ext: { label: "UH CTAHR Cooperative Extension Service", href: "https://cms.ctahr.hawaii.edu/ce/Find-Us" },
+      ext: { label: "UH CTAHR Cooperative Extension county programs", href: "https://www.ctahr.hawaii.edu/Site/Counties.aspx" },
     },
     ID: {
       ag: { label: "Idaho State Department of Agriculture: Animal Industries", href: "https://agri.idaho.gov/animals/", detail: "State poultry and livestock health programs." },

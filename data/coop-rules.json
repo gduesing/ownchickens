@@ -1,11 +1,11 @@
 {
  "about": "Built by tools/build_coop_rules.py from data/local-laws.json. Each value keeps the sentence it came from.",
  "fallback": {
-  "hens": 6,
+  "hens": 4,
   "nb": 25,
   "line": 10,
   "yard": "rear",
-  "basis": 209
+  "basis": 214
  },
  "cities": [
   {
@@ -31,7 +31,7 @@
     "madison"
    ],
    "page": "laws/madison-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 8 chickens",
     "max": 8
@@ -91,7 +91,7 @@
     "milwaukee"
    ],
    "page": "laws/milwaukee-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 chickens",
     "max": 4
@@ -136,7 +136,7 @@
     "green bay"
    ],
    "page": "laws/green-bay-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 5 hens",
     "max": 5
@@ -167,7 +167,7 @@
     "city of appleton"
    ],
    "page": "laws/appleton-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 6 chickens (hens only)",
     "max": 6
@@ -178,7 +178,7 @@
    },
    "permit": {
     "rule": "yes",
-    "src": "Annual Health Department permit; the 2026 application lists an $81 pre-inspection fee and a $28 annual license"
+    "src": "Annual Health Department permit; the 2027 application lists a $90 pre-inspection fee and a $31 annual license"
    },
    "nb": {
     "ft": 25,
@@ -215,7 +215,7 @@
     "eau claire"
    ],
    "page": "laws/eau-claire-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 5 poultry (hens; quail included)",
     "max": 5
@@ -264,7 +264,7 @@
     "lacrosse"
    ],
    "page": "laws/la-crosse-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 8 chickens",
     "max": 8
@@ -331,7 +331,7 @@
     "kenosha"
    ],
    "page": "laws/kenosha-wi.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 chickens",
     "max": 4
@@ -443,7 +443,7 @@
     "waukesha"
    ],
    "page": "laws/waukesha-wi.html",
-   "checked": "2026-10-25",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 chickens (6 on parcels over 1 acre)",
     "tiers": [
@@ -606,7 +606,7 @@
     "wausau"
    ],
    "page": "laws/wausau-wi.html",
-   "checked": "2026-10-25",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 hens or pullets",
     "max": 4
@@ -649,7 +649,7 @@
     "sun prairie"
    ],
    "page": "laws/sun-prairie-wi.html",
-   "checked": "2026-10-25",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 hens (up to 15 hens at permitted schools)",
     "max": 4
@@ -938,7 +938,7 @@
     "depere"
    ],
    "page": "laws/de-pere-wi.html",
-   "checked": "2026-12-26",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 chickens (combined dogs, cats, and chickens cannot exceed 6 animals)",
     "max": 4
@@ -949,7 +949,7 @@
    },
    "permit": {
     "rule": "yes",
-    "src": "Annual chicken permit from the Clerk-Treasurer (valid Jan. 1 to Dec. 31; fee matches spayed/neutered dog/cat fee)"
+    "src": "Annual chicken permit from the Clerk-Treasurer (valid Jan. 1 to Dec. 31)."
    },
    "nb": {
     "ft": 25,
@@ -1045,7 +1045,7 @@
     "minneapolis"
    ],
    "page": "laws/minneapolis-mn.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Permit fee tiers cover 1-6, 7-15, and 16-30 birds",
     "max": 30,
@@ -1128,7 +1128,7 @@
     "st. paul"
    ],
    "page": "laws/saint-paul-mn.html",
-   "checked": "2026-10-18",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 15 hens (Tier One: 1-6, Tier Two: 7-15)",
     "max": 15,
@@ -1288,7 +1288,7 @@
     "evanston"
    ],
    "page": "laws/evanston-il.html",
-   "checked": "2026-10-25",
+   "checked": "2027-01-01",
    "hens": {
     "src": "2 to 6 hens (minimum of 2, maximum of 6)",
     "max": 6,
@@ -2899,7 +2899,7 @@
     "worthington"
    ],
    "page": "laws/worthington-oh.html",
-   "checked": "2026-11-16",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 8 domestic fowl in the R and S-1 districts",
     "max": 8
@@ -3683,7 +3683,7 @@
     "eagan"
    ],
    "page": "laws/eagan-mn.html",
-   "checked": "2026-11-22",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 5 chickens",
     "max": 5
@@ -4567,7 +4567,7 @@
     "city of beaverton"
    ],
    "page": "laws/beaverton-or.html",
-   "checked": "2026-12-03",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 hens on a lot of at least 5,000 square feet with a detached single-family home or duplex (BC 5.09.020). Chicks up to 12 weeks old may also be kept indoors",
     "tiers": [
@@ -5119,7 +5119,7 @@
     "city of bloomington"
    ],
    "page": "laws/bloomington-in.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 5 hens",
     "max": 5
@@ -5228,7 +5228,7 @@
     "city of boston"
    ],
    "page": "laws/boston-ma.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 6 adult hens per lot, plus up to 6 replacement chicks or pullets",
     "max": 6
@@ -5658,7 +5658,7 @@
     "colorado springs"
    ],
    "page": "laws/colorado-springs-co.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 10 chickens",
     "max": 10
@@ -5719,7 +5719,7 @@
     "denver"
    ],
    "page": "laws/denver-co.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 8 hens, counting ducks",
     "max": 8,
@@ -7510,7 +7510,7 @@
     "orlando"
    ],
    "page": "laws/orlando-fl.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 hens",
     "max": 4
@@ -8038,7 +8038,7 @@
     "portland"
    ],
    "page": "laws/portland-or.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 4 chickens on any lot, or up to 6 on lots of 10,000 square feet or more",
     "tiers": [
@@ -8648,7 +8648,7 @@
     "south bend"
    ],
    "page": "laws/south-bend-in.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 6 hens",
     "max": 6
@@ -9220,7 +9220,7 @@
     "vancouver"
    ],
    "page": "laws/vancouver-wa.html",
-   "checked": "2026-12-24",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Chickens allowed with no minimum lot size; no maximum number is stated in the section we read",
     "max": null,
@@ -9617,7 +9617,7 @@
     "city of austin"
    ],
    "page": "laws/austin-tx.html",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "hens": {
     "src": "No number stated in the city's animal code",
     "max": null
@@ -10399,7 +10399,7 @@
     "city of champaign"
    ],
    "page": "laws/champaign-il.html",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "hens": {
     "src": "Up to 6 hens",
     "max": 6
@@ -10620,6 +10620,174 @@
    },
    "renters": {
     "src": "Section 6-263 says a tenant must have the landlord's written permission to keep fowl and to put up a pen."
+   }
+  },
+  {
+   "id": "new-berlin-wi",
+   "city": "New Berlin",
+   "state": "WI",
+   "zips": [
+    "53146",
+    "53151"
+   ],
+   "names": [
+    "city of new berlin",
+    "new berlin"
+   ],
+   "page": "laws/new-berlin-wi.html",
+   "checked": "2027-01-01",
+   "hens": {
+    "src": "Up to 4 chickens and/or ducks per property",
+    "max": 4,
+    "note": "Chickens and ducks count together toward the 4."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated in Section 275-41"
+   },
+   "nb": {
+    "ft": 25,
+    "src": "Enclosures shall be located no closer than 25 feet to neighboring dwellings and a minimum of 5 feet from the property line."
+   },
+   "line": {
+    "ft": 5,
+    "src": "Enclosures shall be located no closer than 25 feet to neighboring dwellings and a minimum of 5 feet from the property line."
+   }
+  },
+  {
+   "id": "edina-mn",
+   "city": "Edina",
+   "state": "MN",
+   "zips": [
+    "55424",
+    "55436",
+    "55439"
+   ],
+   "names": [
+    "city of edina",
+    "edina"
+   ],
+   "page": "laws/edina-mn.html",
+   "checked": "2027-01-01",
+   "hens": {
+    "src": "Up to 4 hens per household",
+    "max": 4,
+    "note": "The city FAQ does not state a coop setback."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No license, registration, or permit is required, per the city FAQ"
+   }
+  },
+  {
+   "id": "minnetonka-mn",
+   "city": "Minnetonka",
+   "state": "MN",
+   "zips": [
+    "55305",
+    "55343",
+    "55345"
+   ],
+   "names": [
+    "city of minnetonka",
+    "minnetonka"
+   ],
+   "page": "laws/minnetonka-mn.html",
+   "checked": "2027-01-01",
+   "hens": {
+    "src": "One bird per 1/10 acre, rounded down",
+    "max": null,
+    "note": "One bird per 1/10 acre, rounded down."
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Hens only; no roosters"
+   },
+   "permit": {
+    "rule": "no",
+    "src": "No chicken permit is stated on the city animal-control page"
+   },
+   "yard": {
+    "rule": "notFront",
+    "src": "Birds must not be kept in the front yard."
+   }
+  },
+  {
+   "id": "urbandale-ia",
+   "city": "Urbandale",
+   "state": "IA",
+   "zips": [
+    "50322",
+    "50323"
+   ],
+   "names": [
+    "city of urbandale",
+    "urbandale"
+   ],
+   "page": "laws/urbandale-ia.html",
+   "checked": "2027-01-01",
+   "hens": {
+    "src": "Up to 2 female chickens",
+    "max": 2
+   },
+   "roosters": {
+    "rule": "no",
+    "src": "Roosters prohibited"
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Annual urban-chicken permit required."
+   },
+   "nb": {
+    "ft": 25,
+    "src": "Henhouses and chicken pens must be located at least 10 feet from the property line and at least 25 feet from any adjacent residential principal structure."
+   },
+   "line": {
+    "ft": 10,
+    "src": "Henhouses and chicken pens must be located at least 10 feet from the property line and at least 25 feet from any adjacent residential principal structure."
+   },
+   "yard": {
+    "rule": "rear",
+    "src": "Henhouses and chicken pens shall only be located in the rear yard."
+   }
+  },
+  {
+   "id": "troy-mi",
+   "city": "Troy",
+   "state": "MI",
+   "zips": [
+    "48007",
+    "48083",
+    "48084",
+    "48085",
+    "48098"
+   ],
+   "names": [
+    "city of troy",
+    "troy"
+   ],
+   "page": "laws/troy-mi.html",
+   "checked": "2027-01-01",
+   "hens": {
+    "src": "No hen limit is stated in Chapter 90 or on the city animals page",
+    "max": null,
+    "note": "Chapter 90 does not state a hen limit. Lots under 3/4 acre need a waiver."
+   },
+   "roosters": {
+    "rule": "unclear",
+    "src": "Chapter 90 does not state a rooster ban. The city page says waivers are not granted for animals that are loud."
+   },
+   "permit": {
+    "rule": "yes",
+    "src": "Animal permit required before keeping chickens."
    }
   }
  ]
